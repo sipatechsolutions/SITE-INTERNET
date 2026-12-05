@@ -1,331 +1,238 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Gestionnaire de contacts — Démo (SIPA Tech Solutions)</title>
-<meta name="description" content="Démo interactive d'un gestionnaire de contacts web (PHP/MySQL) : connexion sécurisée, CRUD, recherche instantanée, import/export CSV." />
-<meta name="robots" content="noindex" />
-<style>
-  :root{
-    --navy:#0d2438;--navy2:#12324c;--gold:#e0a53f;--gold-d:#c58c22;
-    --bg:#f4f6f9;--card:#ffffff;--line:#e3e8ef;--ink:#1d2a36;--soft:#5b6b7a;
-    --ok:#1c9d6b;--danger:#d3455b;--radius:12px;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5}
-  button{font:inherit;cursor:pointer}
-  input,select,textarea{font:inherit}
-  .demo-flag{background:var(--gold-d);color:#fff;text-align:center;font-size:13px;font-weight:600;padding:7px}
-  .hidden{display:none!important}
-  /* ---- LOGIN ---- */
-  .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;
-    background:radial-gradient(1000px 500px at 80% -10%,rgba(224,165,63,.14),transparent 60%),
-      linear-gradient(160deg,#0d2438,#0a1c2c)}
-  .login-card{background:var(--card);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);
-    width:100%;max-width:390px;padding:38px 34px}
-  .brand{display:flex;align-items:center;gap:12px;margin-bottom:8px}
-  .brand .mark{width:44px;height:44px;border-radius:11px;background:linear-gradient(135deg,var(--navy),var(--navy2));
-    display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:20px}
-  .brand b{font-size:17px;letter-spacing:.5px}.brand span{display:block;font-size:11px;letter-spacing:2px;color:var(--soft)}
-  .login-card h1{font-size:20px;margin:18px 0 4px}
-  .login-card p.sub{color:var(--soft);font-size:13.5px;margin-bottom:22px}
-  .field{margin-bottom:15px}
-  label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:6px}
-  input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:9px;background:#fbfcfe}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(224,165,63,.18)}
-  .btn{border:0;border-radius:9px;padding:11px 18px;font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center}
-  .btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-d));color:#2b1e05}
-  .btn-primary:hover{filter:brightness(1.05)}
-  .btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
-  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
-  .btn-ghost:hover{border-color:var(--gold)}
-  .btn-block{width:100%}
-  .hint{font-size:12px;color:var(--soft);margin-top:14px;text-align:center}
-  /* ---- APP ---- */
-  .topbar{background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;
-    padding:0 20px;height:60px;position:sticky;top:0;z-index:10}
-  .topbar .brand b{color:#fff}.topbar .brand span{color:#9fb3c6}
-  .topbar .mark{background:rgba(255,255,255,.1)}
-  .who{display:flex;align-items:center;gap:14px;font-size:13.5px;color:#cdd9e5}
-  .who .avatar{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-d));
-    display:grid;place-items:center;color:#2b1e05;font-weight:700}
-  .container{max-width:1160px;margin:0 auto;padding:24px 20px 60px}
-  .page-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:18px}
-  .page-head h2{font-size:22px}.page-head p{color:var(--soft);font-size:13.5px;margin-top:3px}
-  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:20px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 18px;min-width:150px}
-  .stat .n{font-size:26px;font-weight:800;color:var(--navy)}
-  .stat .l{font-size:12.5px;color:var(--soft);text-transform:uppercase;letter-spacing:.5px}
-  .toolbar{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;
-    display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
-  .search{position:relative;flex:1;min-width:220px}
-  .search input{padding-left:38px}
-  .search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--soft)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .table-scroll{overflow-x:auto}
-  table{width:100%;border-collapse:collapse;min-width:720px}
-  th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);font-size:14px;white-space:nowrap}
-  th{background:#f7f9fc;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--soft);cursor:pointer;user-select:none}
-  th:hover{color:var(--navy)}
-  tbody tr:hover{background:#f9fbfd}
-  td .name{font-weight:600}
-  td.email{color:var(--navy)}
-  .tag{display:inline-block;background:#eef3f8;color:var(--soft);font-size:12px;padding:2px 9px;border-radius:20px}
-  .row-actions{display:flex;gap:6px}
-  .icon-btn{width:32px;height:32px;border-radius:8px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;color:var(--soft)}
-  .icon-btn:hover{border-color:var(--gold);color:var(--navy)}
-  .icon-btn.del:hover{border-color:var(--danger);color:var(--danger)}
-  .icon-btn svg{width:15px;height:15px}
-  .pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;flex-wrap:wrap}
-  .pager .info{font-size:13px;color:var(--soft)}
-  .pager .pages{display:flex;gap:6px}
-  .pg{min-width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:#fff;padding:0 8px}
-  .pg.active{background:var(--navy);color:#fff;border-color:var(--navy)}
-  .pg:disabled{opacity:.4;cursor:default}
-  .empty{padding:40px;text-align:center;color:var(--soft)}
-  /* modal */
-  .overlay{position:fixed;inset:0;background:rgba(13,36,56,.55);display:grid;place-items:center;padding:20px;z-index:50}
-  .modal{background:#fff;border-radius:14px;width:100%;max-width:520px;max-height:90vh;overflow:auto;box-shadow:0 30px 70px rgba(0,0,0,.35)}
-  .modal-head{padding:20px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-  .modal-head h3{font-size:18px}
-  .modal-body{padding:22px}
-  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .modal-foot{padding:16px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px}
-  .x{background:none;border:0;font-size:22px;color:var(--soft);line-height:1}
-  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;
-    padding:12px 20px;border-radius:10px;font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.3);z-index:100;opacity:0;transition:.25s;pointer-events:none}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
-  @media(max-width:560px){.grid2{grid-template-columns:1fr}.who .txt{display:none}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Carnet — Gestionnaire de contacts (démo)</title>
+  <meta name="description" content="Démo SIPA Tech Solutions : gestionnaire de contacts avec connexion, fiches, historique des échanges, relances, favoris, sélection multiple, import et export CSV." />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d6b5b'/%3E%3Cpath d='M10 7h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H10Z' fill='%23fff'/%3E%3Ccircle cx='17' cy='14' r='3' fill='%230d6b5b'/%3E%3Cpath d='M12.5 21a4.5 4.5 0 0 1 9 0' fill='%230d6b5b'/%3E%3C/svg%3E" />
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="app.css" />
 </head>
 <body>
-<div class="demo-flag">Démonstration interactive — données fictives · Version finale développée en PHP / MySQL</div>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h11a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a2 2 0 0 1-2-2Z"/><circle cx="12.5" cy="10" r="2.6"/><path d="M8.8 16.5a3.9 3.9 0 0 1 7.4 0"/><path d="M3 7h3"/><path d="M3 12h3"/><path d="M3 17h3"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="M5 12h14"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2.8 2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36 6.3 20.36l1.09-6.35-4.62-4.5 6.38-.93Z"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/></symbol>
+      <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M17 3a2.85 2.85 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/><path d="m15 5 4 4"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+      <symbol id="i-note" viewBox="0 0 24 24"><path d="M15.5 3H5a2 2 0 0 0-2 2v14c0 1.1.9 2 2 2h14a2 2 0 0 0 2-2V8.5Z"/><path d="M15 3v6h6"/><path d="M7 13h8"/><path d="M7 17h5"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M8 13h2"/><path d="M14 13h2"/><path d="M8 17h2"/><path d="M14 17h2"/></symbol>
+      <symbol id="i-meet" viewBox="0 0 24 24"><path d="M18 21a8 8 0 0 0-16 0"/><circle cx="10" cy="8" r="5"/><path d="M22 20c0-3.37-2-6.5-4-8a5 5 0 0 0-.45-8.3"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+      <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M9.9 4.24A9.1 9.1 0 0 1 12 4c6.5 0 10 8 10 8a13.2 13.2 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.53 13.53 0 0 0 2 12s3.5 8 10 8a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.59 2.59A2 2 0 0 0 11.17 2H4a2 2 0 0 0-2 2v7.17a2 2 0 0 0 .59 1.42l8.7 8.7a2.43 2.43 0 0 0 3.42 0l6.58-6.58a2.43 2.43 0 0 0 0-3.42Z"/><circle cx="7.5" cy="7.5" r=".9" fill="currentColor"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    </defs>
+  </svg>
 
-<!-- ============ LOGIN ============ -->
-<div class="login-wrap" id="loginView">
-  <form class="login-card" id="loginForm">
-    <div class="brand"><span class="mark">S</span><div><b>SIPA</b><span>TECH SOLUTIONS</span></div></div>
-    <h1>Gestionnaire de contacts</h1>
-    <p class="sub">Espace administrateur sécurisé</p>
-    <div class="field"><label for="user">Identifiant</label><input id="user" value="admin" autocomplete="username"></div>
-    <div class="field"><label for="pass">Mot de passe</label><input id="pass" type="password" value="demo1234" autocomplete="current-password"></div>
-    <button class="btn btn-primary btn-block" type="submit">Se connecter</button>
-    <p class="hint">Démo : identifiants pré-remplis, cliquez simplement sur « Se connecter ».</p>
-  </form>
-</div>
-
-<!-- ============ APP ============ -->
-<div id="appView" class="hidden">
-  <div class="topbar">
-    <div class="brand"><span class="mark">S</span><div><b>SIPA</b><span>GESTION CONTACTS</span></div></div>
-    <div class="who"><span class="txt">Administrateur</span><span class="avatar">A</span>
-      <button class="btn btn-ghost" id="logoutBtn" style="padding:8px 12px">Déconnexion</button></div>
+  <div class="demo-bar" role="note">
+    <a class="db-back" href="../#demos" target="_top">← SIPA Tech Solutions</a>
+    <span class="db-text">Application de démonstration · contacts fictifs, enregistrés dans votre navigateur</span>
+    <a class="db-cta" data-wa="Bonjour SIPA, j'ai vu la démo du gestionnaire de contacts et je veux un outil de ce type." href="https://wa.me/237655282559" target="_blank" rel="noopener">Je veux un outil comme celui-ci</a>
   </div>
 
-  <div class="container">
-    <div class="page-head">
-      <div><h2>Mes contacts</h2><p>Ajoutez, modifiez, recherchez et exportez vos contacts.</p></div>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="n" id="statTotal">0</div><div class="l">Contacts</div></div>
-      <div class="stat"><div class="n" id="statCompanies">0</div><div class="l">Entreprises</div></div>
-      <div class="stat"><div class="n" id="statShown">0</div><div class="l">Affichés (filtre)</div></div>
-    </div>
-
-    <div class="toolbar">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
-        <input id="searchInput" placeholder="Rechercher par nom ou entreprise…">
+  <!-- Connexion -->
+  <main class="login" id="login" hidden>
+    <figure class="login-photo">
+      <img src="img/equipe.webp" alt="Trois collègues consultent ensemble un ordinateur portable" width="1200" height="800" />
+      <figcaption>
+        <p>Clients, fournisseurs, partenaires : toute l'équipe travaille sur le même carnet d'adresses, toujours à jour.</p>
+      </figcaption>
+    </figure>
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <div class="login-box">
+        <p class="brand"><span class="brand-mark"><svg class="ic"><use href="#i-book"/></svg></span>Carnet</p>
+        <h1 id="loginTitle">Connexion</h1>
+        <p class="login-sub">Accédez au carnet d'adresses de votre entreprise.</p>
+        <form id="loginForm" novalidate>
+          <label class="field"><span>Adresse e-mail</span><input id="lgMail" type="email" autocomplete="username" value="demo@sipatech.cm" /></label>
+          <label class="field"><span>Mot de passe</span>
+            <span class="pw"><input id="lgPass" type="password" autocomplete="current-password" value="demo1234" /><button class="icon-btn" type="button" id="pwToggle" aria-label="Afficher le mot de passe" aria-pressed="false"><svg class="ic"><use href="#i-eye"/></svg></button></span>
+          </label>
+          <div class="login-row">
+            <label class="check"><input type="checkbox" id="lgStay" checked /><span>Rester connecté</span></label>
+            <button class="link-btn" type="button" id="forgot">Mot de passe oublié ?</button>
+          </div>
+          <p class="form-err" id="lgErr" role="alert" hidden></p>
+          <button class="btn btn-primary btn-block" type="submit" id="lgBtn"><span>Se connecter</span></button>
+        </form>
+        <p class="login-note"><svg class="ic"><use href="#i-lock"/></svg><span>Démo : les identifiants sont déjà remplis. Vos ajouts et modifications restent dans ce navigateur.</span></p>
       </div>
-      <button class="btn btn-navy" id="addBtn">+ Nouveau contact</button>
-      <button class="btn btn-ghost" id="importBtn">Importer CSV</button>
-      <button class="btn btn-ghost" id="exportBtn">Exporter CSV</button>
-      <input type="file" id="csvFile" accept=".csv" class="hidden">
-    </div>
+    </section>
+  </main>
 
-    <div class="card">
-      <div class="table-scroll">
-        <table>
+  <!-- Application -->
+  <div class="app" id="app" hidden>
+    <aside class="side" id="side" aria-label="Menu">
+      <div class="side-top">
+        <p class="brand"><span class="brand-mark"><svg class="ic"><use href="#i-book"/></svg></span>Carnet<button class="icon-btn side-close" type="button" id="sideClose" aria-label="Fermer le menu"><svg class="ic"><use href="#i-x"/></svg></button></p>
+        <button class="btn btn-primary btn-block" type="button" data-new><svg class="ic"><use href="#i-plus"/></svg>Nouveau contact<kbd>N</kbd></button>
+      </div>
+      <nav class="lists" aria-label="Listes">
+        <button type="button" data-list="all"><svg class="ic"><use href="#i-users"/></svg><span>Tous les contacts</span><b data-count="all"></b></button>
+        <button type="button" data-list="fav"><svg class="ic"><use href="#i-star"/></svg><span>Favoris</span><b data-count="fav"></b></button>
+        <button type="button" data-list="relance"><svg class="ic"><use href="#i-clock"/></svg><span>À relancer</span><b class="is-warn" data-count="relance"></b></button>
+        <p class="lists-h">Catégories</p>
+        <button type="button" data-list="client"><i class="dot cat-client"></i><span>Clients</span><b data-count="client"></b></button>
+        <button type="button" data-list="fournisseur"><i class="dot cat-fournisseur"></i><span>Fournisseurs</span><b data-count="fournisseur"></b></button>
+        <button type="button" data-list="partenaire"><i class="dot cat-partenaire"></i><span>Partenaires</span><b data-count="partenaire"></b></button>
+        <button type="button" data-list="prospect"><i class="dot cat-prospect"></i><span>Prospects</span><b data-count="prospect"></b></button>
+        <p class="lists-h">Fichier</p>
+        <button type="button" id="importBtn"><svg class="ic"><use href="#i-upload"/></svg><span>Importer un fichier CSV</span></button>
+        <button type="button" id="exportBtn"><svg class="ic"><use href="#i-download"/></svg><span>Exporter la liste</span></button>
+      </nav>
+      <div class="me">
+        <span class="av av-me" aria-hidden="true">AN</span>
+        <span class="me-txt"><b>Awa Ndiaye</b><small>Responsable commerciale</small></span>
+        <button class="icon-btn" type="button" id="resetBtn" aria-label="Réinitialiser la démo" title="Réinitialiser la démo"><svg class="ic"><use href="#i-refresh"/></svg></button>
+        <button class="icon-btn" type="button" id="logoutBtn" aria-label="Se déconnecter" title="Se déconnecter"><svg class="ic"><use href="#i-logout"/></svg></button>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="main">
+      <header class="top">
+        <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="side"><svg class="ic"><use href="#i-menu"/></svg></button>
+        <h1 class="title"><span id="listTitle">Tous les contacts</span> <small id="listCount"></small></h1>
+        <label class="search"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="q" placeholder="Nom, entreprise, ville, téléphone…" aria-label="Rechercher un contact" autocomplete="off" /><kbd>/</kbd></label>
+        <label class="sort"><span class="sr-only">Trier par</span><select id="sortSel">
+          <option value="name">Nom, de A à Z</option>
+          <option value="recent">Dernier échange</option>
+          <option value="company">Entreprise, de A à Z</option>
+          <option value="added">Ajout le plus récent</option>
+          <option value="follow" hidden>Date de relance</option>
+        </select></label>
+      </header>
+
+      <div class="bulk" id="bulk" hidden>
+        <b id="bulkCount"></b>
+        <button class="btn btn-ghost" type="button" id="bulkAll"></button>
+        <button class="btn btn-ghost" type="button" id="bulkFav"><svg class="ic"><use href="#i-star"/></svg><span>Ajouter aux favoris</span></button>
+        <label class="bulk-cat"><svg class="ic"><use href="#i-tag"/></svg><select id="bulkCat" aria-label="Changer la catégorie de la sélection">
+          <option value="">Changer de catégorie…</option>
+          <option value="client">Client</option>
+          <option value="fournisseur">Fournisseur</option>
+          <option value="partenaire">Partenaire</option>
+          <option value="prospect">Prospect</option>
+        </select></label>
+        <button class="btn btn-ghost" type="button" id="bulkExport"><svg class="ic"><use href="#i-download"/></svg><span>Exporter</span></button>
+        <button class="btn btn-danger-ghost" type="button" id="bulkDel"><svg class="ic"><use href="#i-trash"/></svg><span>Supprimer</span></button>
+        <button class="icon-btn bulk-x" type="button" id="bulkClear" aria-label="Annuler la sélection"><svg class="ic"><use href="#i-x"/></svg></button>
+      </div>
+
+      <section class="sheet" aria-labelledby="listTitle">
+        <table class="table" id="table">
           <thead><tr>
-            <th data-sort="name">Nom</th>
-            <th data-sort="company">Entreprise</th>
-            <th data-sort="email">Email</th>
-            <th data-sort="phone">Téléphone</th>
-            <th data-sort="city">Ville</th>
-            <th style="text-align:right">Actions</th>
+            <th class="c-chk"><input type="checkbox" id="chkAll" aria-label="Tout sélectionner" /></th>
+            <th>Contact</th>
+            <th class="c-co">Entreprise</th>
+            <th>Catégorie</th>
+            <th class="c-tel">Téléphone</th>
+            <th class="c-city">Ville</th>
+            <th class="c-last">Dernier échange</th>
+            <th class="c-act"><span class="sr-only">Actions</span></th>
           </tr></thead>
-          <tbody id="tbody"></tbody>
+          <tbody id="rows"></tbody>
         </table>
-      </div>
-      <div class="empty hidden" id="emptyState">Aucun contact ne correspond à votre recherche.</div>
-      <div class="pager">
-        <div class="info" id="pagerInfo"></div>
-        <div class="pages" id="pagerPages"></div>
-      </div>
+        <div class="empty" id="empty" hidden></div>
+      </section>
     </div>
+    <button class="fab" type="button" data-new aria-label="Nouveau contact"><svg class="ic"><use href="#i-plus"/></svg></button>
   </div>
-</div>
 
-<!-- modal -->
-<div class="overlay hidden" id="overlay">
-  <form class="modal" id="contactForm">
-    <div class="modal-head"><h3 id="modalTitle">Nouveau contact</h3><button type="button" class="x" id="closeModal">&times;</button></div>
-    <div class="modal-body">
-      <div class="grid2">
-        <div class="field"><label>Prénom & nom *</label><input id="f_name" required></div>
-        <div class="field"><label>Entreprise</label><input id="f_company"></div>
-        <div class="field"><label>Email</label><input id="f_email" type="email"></div>
-        <div class="field"><label>Téléphone</label><input id="f_phone"></div>
-        <div class="field"><label>Ville</label><input id="f_city"></div>
-        <div class="field"><label>Catégorie</label><select id="f_cat"><option>Personnel</option><option>Professionnel</option><option>Fournisseur</option><option>Client</option></select></div>
+  <!-- Fiche contact -->
+  <dialog class="drawer" id="drawer" aria-labelledby="dTitle">
+    <div class="dr-in" id="drBody"></div>
+  </dialog>
+
+  <!-- Ajout et modification -->
+  <dialog class="modal" id="editor" aria-labelledby="edTitle">
+    <form class="ed" id="edForm" novalidate>
+      <header class="ed-head"><h2 id="edTitle">Nouveau contact</h2><button class="icon-btn" type="button" data-close aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button></header>
+      <div class="ed-body">
+        <div class="row2">
+          <label class="field"><span>Prénom <i>obligatoire</i></span><input id="fFirst" autocomplete="off" /><em class="f-err"></em></label>
+          <label class="field"><span>Nom <i>obligatoire</i></span><input id="fLast" autocomplete="off" /><em class="f-err"></em></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>Entreprise</span><input id="fCompany" autocomplete="off" /></label>
+          <label class="field"><span>Fonction</span><input id="fJob" autocomplete="off" /></label>
+        </div>
+        <fieldset class="field">
+          <legend>Catégorie</legend>
+          <div class="cat-pick" id="fCat">
+            <label><input type="radio" name="cat" value="client" checked /><span class="cat-client"><i class="dot"></i>Client</span></label>
+            <label><input type="radio" name="cat" value="fournisseur" /><span class="cat-fournisseur"><i class="dot"></i>Fournisseur</span></label>
+            <label><input type="radio" name="cat" value="partenaire" /><span class="cat-partenaire"><i class="dot"></i>Partenaire</span></label>
+            <label><input type="radio" name="cat" value="prospect" /><span class="cat-prospect"><i class="dot"></i>Prospect</span></label>
+          </div>
+        </fieldset>
+        <div class="row2">
+          <label class="field"><span>Téléphone <i>obligatoire</i></span><input id="fPhone" type="tel" inputmode="tel" placeholder="+237 6XX XX XX XX" autocomplete="off" /><em class="f-err"></em></label>
+          <label class="field"><span>E-mail</span><input id="fMail" type="email" placeholder="nom@entreprise.cm" autocomplete="off" /><em class="f-err"></em></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>Ville</span><input id="fCity" list="cityList" autocomplete="off" /></label>
+          <label class="field"><span>Prochaine relance</span><input id="fFollow" type="date" /></label>
+        </div>
+        <datalist id="cityList"><option value="Douala"></option><option value="Yaoundé"></option><option value="Bafoussam"></option><option value="Kribi"></option><option value="Limbé"></option><option value="Buea"></option><option value="Garoua"></option><option value="Bamenda"></option><option value="Ngaoundéré"></option><option value="Bertoua"></option></datalist>
+        <label class="field" id="fNoteWrap"><span>Première note</span><textarea id="fNote" rows="2" placeholder="Comment vous êtes-vous connus, ce qu'il faut retenir…"></textarea></label>
       </div>
-      <div class="field"><label>Notes</label><textarea id="f_notes" rows="2"></textarea></div>
+      <footer class="ed-foot"><button class="btn btn-ghost" type="button" data-close>Annuler</button><button class="btn btn-primary" type="submit" id="edSave">Ajouter le contact</button></footer>
+    </form>
+  </dialog>
+
+  <!-- Confirmation -->
+  <dialog class="modal modal-sm" id="confirm" aria-labelledby="cfTitle" aria-describedby="cfText">
+    <div class="cf">
+      <span class="cf-ic"><svg class="ic"><use href="#i-alert"/></svg></span>
+      <h2 id="cfTitle"></h2>
+      <p id="cfText"></p>
+      <div class="cf-foot"><button class="btn btn-ghost" type="button" data-close>Annuler</button><button class="btn btn-danger" type="button" id="cfOk"></button></div>
     </div>
-    <div class="modal-foot">
-      <button type="button" class="btn btn-ghost" id="cancelModal">Annuler</button>
-      <button type="submit" class="btn btn-primary">Enregistrer</button>
+  </dialog>
+
+  <!-- Import -->
+  <dialog class="modal" id="importer" aria-labelledby="imTitle">
+    <div class="im">
+      <header class="ed-head"><h2 id="imTitle">Importer des contacts</h2><button class="icon-btn" type="button" data-close aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button></header>
+      <p class="im-sub">Un fichier CSV enregistré depuis Excel ou Google Sheets, avec une ligne par contact. Les colonnes reconnues : Prénom, Nom, Entreprise, Fonction, Catégorie, Téléphone, E-mail, Ville.</p>
+      <label class="drop" id="drop">
+        <input type="file" id="fileIn" accept=".csv,text/csv" />
+        <svg class="ic"><use href="#i-file"/></svg>
+        <b>Choisissez un fichier CSV</b>
+        <span>ou déposez-le ici</span>
+      </label>
+      <p class="form-err" id="imErr" role="alert" hidden></p>
+      <div class="im-foot"><button class="btn btn-ghost" type="button" id="tplBtn"><svg class="ic"><use href="#i-download"/></svg>Télécharger le modèle</button></div>
     </div>
-  </form>
-</div>
+  </dialog>
 
-<div class="toast" id="toast"></div>
-
-<script>
-(function(){
-  // ---------- données de démo ----------
-  const prenoms=["Jean","Awa","Paul","Marie","Éric","Nadia","Samuel","Christelle","Franck","Aïcha","Olivier","Bea","Hervé","Sandrine","Yves","Grace","Landry","Josiane","Cédric","Rachel","Bruno","Léa","Serge","Diane","Patrick","Nina","Alain","Flore","Roger","Chantal"];
-  const noms=["Mballa","Nguema","Fotso","Kamdem","Ndiaye","Tchoumi","Bekolo","Ngono","Owona","Fongang","Manga","Etoa","Njoya","Abena","Ekambi","Sipa","Talla","Mbenga","Ondoua","Essomba"];
-  const villes=["Douala","Yaoundé","Bafoussam","Kribi","Garoua","Buea","Limbé","Ebolowa","Bertoua","Ngaoundéré"];
-  const ents=["Nova Immobilier","Café des Arts","Studio Lumière","BTP Concept","Green Farm","Boutique Élégance","Auto Prestige","Clinique Espoir","Éditions Sahel","Tech Nkolo","—","—","—"];
-  function rnd(a){return a[Math.floor(Math.random()*a.length)];}
-  let seq=1, contacts=[];
-  for(let i=0;i<47;i++){
-    const p=rnd(prenoms),n=rnd(noms),c=rnd(ents);
-    contacts.push({id:seq++,name:p+" "+n,company:c==="—"?"":c,
-      email:(p+"."+n).toLowerCase().replace(/[éè]/g,"e")+"@mail.com",
-      phone:"+237 6"+Math.floor(50+Math.random()*49)+" "+Math.floor(100+Math.random()*899)+" "+Math.floor(100+Math.random()*899),
-      city:rnd(villes),cat:rnd(["Personnel","Professionnel","Client","Fournisseur"]),notes:""});
-  }
-
-  // ---------- état ----------
-  let filtered=contacts.slice(), page=1, per=10, sortKey="name", sortDir=1, editId=null;
-  const $=s=>document.querySelector(s);
-
-  // ---------- login ----------
-  $("#loginForm").addEventListener("submit",e=>{e.preventDefault();
-    $("#loginView").classList.add("hidden");$("#appView").classList.remove("hidden");render();});
-  $("#logoutBtn").addEventListener("click",()=>{location.reload();});
-
-  // ---------- rendu ----------
-  function applyFilter(){
-    const q=$("#searchInput").value.trim().toLowerCase();
-    filtered=contacts.filter(c=>!q||c.name.toLowerCase().includes(q)||c.company.toLowerCase().includes(q));
-    filtered.sort((a,b)=>{const x=(a[sortKey]||"").toString().toLowerCase(),y=(b[sortKey]||"").toString().toLowerCase();return x<y?-sortDir:x>y?sortDir:0;});
-    const maxPage=Math.max(1,Math.ceil(filtered.length/per)); if(page>maxPage)page=maxPage;
-  }
-  function esc(s){return (s||"").replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));}
-  function render(){
-    applyFilter();
-    const total=contacts.length;
-    $("#statTotal").textContent=total;
-    $("#statCompanies").textContent=new Set(contacts.filter(c=>c.company).map(c=>c.company)).size;
-    $("#statShown").textContent=filtered.length;
-    const start=(page-1)*per, rows=filtered.slice(start,start+per);
-    const tb=$("#tbody"); tb.innerHTML="";
-    $("#emptyState").classList.toggle("hidden",filtered.length>0);
-    rows.forEach(c=>{
-      const tr=document.createElement("tr");
-      tr.innerHTML=`<td><span class="name">${esc(c.name)}</span></td>
-        <td>${c.company?esc(c.company):'<span class="tag">Particulier</span>'}</td>
-        <td class="email">${esc(c.email)}</td>
-        <td>${esc(c.phone)}</td>
-        <td>${esc(c.city)}</td>
-        <td><div class="row-actions" style="justify-content:flex-end">
-          <button class="icon-btn" data-edit="${c.id}" title="Modifier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h4L18 10l-4-4L4 16z"/><path d="M13 5l4 4"/></svg></button>
-          <button class="icon-btn del" data-del="${c.id}" title="Supprimer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M9 7V5h6v2M7 7l1 13h8l1-13"/></svg></button>
-        </div></td>`;
-      tb.appendChild(tr);
-    });
-    // pager
-    const maxPage=Math.max(1,Math.ceil(filtered.length/per));
-    $("#pagerInfo").textContent=filtered.length?`Affichage ${start+1}–${Math.min(start+per,filtered.length)} sur ${filtered.length}`:"0 résultat";
-    const pp=$("#pagerPages"); pp.innerHTML="";
-    const mk=(lbl,pg,dis,act)=>{const b=document.createElement("button");b.className="pg"+(act?" active":"");b.textContent=lbl;b.disabled=dis;b.onclick=()=>{page=pg;render();};pp.appendChild(b);};
-    mk("‹",page-1,page<=1,false);
-    for(let i=1;i<=maxPage;i++){ if(maxPage>7 && (i>2 && i<maxPage-1) && Math.abs(i-page)>1){ if(i===3||i===maxPage-2){const s=document.createElement("span");s.textContent="…";s.style.padding="0 4px";s.style.color="#8290a0";pp.appendChild(s);} continue;} mk(i,i,false,i===page);}
-    mk("›",page+1,page>=maxPage,false);
-  }
-
-  $("#searchInput").addEventListener("input",()=>{page=1;render();});
-  document.querySelectorAll("th[data-sort]").forEach(th=>th.addEventListener("click",()=>{
-    const k=th.dataset.sort; if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=1;} render();
-  }));
-  document.addEventListener("click",e=>{
-    const ed=e.target.closest("[data-edit]"), dl=e.target.closest("[data-del]");
-    if(ed)openModal(+ed.dataset.edit);
-    if(dl){const id=+dl.dataset.del;const c=contacts.find(x=>x.id===id);
-      if(confirm("Supprimer le contact « "+c.name+" » ?")){contacts=contacts.filter(x=>x.id!==id);render();toast("Contact supprimé");}}
-  });
-
-  // ---------- modal ----------
-  function openModal(id){
-    editId=id||null;
-    $("#modalTitle").textContent=id?"Modifier le contact":"Nouveau contact";
-    const c=id?contacts.find(x=>x.id===id):{name:"",company:"",email:"",phone:"",city:"",cat:"Personnel",notes:""};
-    f_name.value=c.name;f_company.value=c.company;f_email.value=c.email;f_phone.value=c.phone;f_city.value=c.city;f_cat.value=c.cat||"Personnel";f_notes.value=c.notes||"";
-    $("#overlay").classList.remove("hidden");
-  }
-  function closeModal(){$("#overlay").classList.add("hidden");}
-  $("#addBtn").onclick=()=>openModal(null);
-  $("#closeModal").onclick=closeModal;$("#cancelModal").onclick=closeModal;
-  $("#overlay").addEventListener("click",e=>{if(e.target===$("#overlay"))closeModal();});
-  $("#contactForm").addEventListener("submit",e=>{e.preventDefault();
-    const data={name:f_name.value.trim(),company:f_company.value.trim(),email:f_email.value.trim(),phone:f_phone.value.trim(),city:f_city.value.trim(),cat:f_cat.value,notes:f_notes.value.trim()};
-    if(editId){Object.assign(contacts.find(x=>x.id===editId),data);toast("Contact mis à jour");}
-    else{contacts.unshift(Object.assign({id:seq++},data));toast("Contact ajouté");}
-    closeModal();page=1;render();
-  });
-
-  // ---------- CSV ----------
-  $("#exportBtn").onclick=()=>{
-    const head=["Nom","Entreprise","Email","Telephone","Ville","Categorie","Notes"];
-    const lines=[head.join(",")].concat(filtered.map(c=>[c.name,c.company,c.email,c.phone,c.city,c.cat,c.notes]
-      .map(v=>{v=(v||"").toString();return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(",")));
-    const blob=new Blob(["﻿"+lines.join("\n")],{type:"text/csv;charset=utf-8"});
-    const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="contacts.csv";a.click();
-    toast("Export CSV téléchargé ("+filtered.length+" contacts)");
-  };
-  $("#importBtn").onclick=()=>$("#csvFile").click();
-  $("#csvFile").addEventListener("change",e=>{
-    const file=e.target.files[0]; if(!file)return;
-    const r=new FileReader();
-    r.onload=()=>{
-      const rows=parseCSV(r.result); let n=0;
-      rows.forEach((row,i)=>{ if(i===0 && /nom|name/i.test(row[0]))return;
-        if(!row[0])return;
-        contacts.unshift({id:seq++,name:row[0]||"",company:row[1]||"",email:row[2]||"",phone:row[3]||"",city:row[4]||"",cat:row[5]||"Personnel",notes:row[6]||""});n++;});
-      page=1;render();toast(n+" contact(s) importé(s) depuis le CSV");
-    };
-    r.readAsText(file);$("#csvFile").value="";
-  });
-  function parseCSV(text){
-    const rows=[];let row=[],cur="",q=false;
-    for(let i=0;i<text.length;i++){const ch=text[i];
-      if(q){ if(ch==='"'){ if(text[i+1]==='"'){cur+='"';i++;}else q=false;} else cur+=ch; }
-      else{ if(ch==='"')q=true; else if(ch===','){row.push(cur);cur="";}
-        else if(ch==='\n'||ch==='\r'){ if(cur!==""||row.length){row.push(cur);rows.push(row);row=[];cur="";} if(ch==='\r'&&text[i+1]==='\n')i++; }
-        else cur+=ch; } }
-    if(cur!==""||row.length){row.push(cur);rows.push(row);}
-    return rows;
-  }
-
-  // ---------- toast ----------
-  let tt;
-  function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200);}
-})();
-</script>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
 </body>
 </html>
