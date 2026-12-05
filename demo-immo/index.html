@@ -1,261 +1,329 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Meridian — Gestion immobilière à Douala</title>
-<meta name="description" content="Meridian Gestion Immobilière — une gestion de confiance et des biens d'exception à Douala. Parcourez les biens sur une carte interactive, lisez les avis clients et contactez-nous." />
-<meta name="robots" content="noindex" />
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-<style>
-  @font-face{font-family:'Sora';src:url('../assets/fonts/sora.woff2') format('woff2');font-weight:100 800;font-display:swap}
-  @font-face{font-family:'Manrope';src:url('../assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
-  :root{
-    --navy:#12263f;--navy2:#1c3a5e;--gold:#c79a4b;--gold-d:#a97f2f;
-    --paper:#ffffff;--mist:#f4f6f9;--ink:#1a2433;--soft:#5d6b7d;--line:#e4e8ee;--radius:14px;
-    --serif:'Sora',system-ui,sans-serif;--sans:'Manrope',system-ui,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.6;font-size:16.5px;-webkit-font-smoothing:antialiased}
-  h1,h2,h3{font-family:var(--serif);font-weight:800;line-height:1.08;letter-spacing:-.01em}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-  .demo-flag{background:var(--navy);color:var(--gold);text-align:center;font-size:13px;font-weight:600;padding:8px}
-  .btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:15.5px;padding:14px 24px;border-radius:10px;transition:transform .15s,background .15s}
-  .btn-gold{background:var(--gold);color:#231704}.btn-gold:hover{transform:translateY(-2px)}
-  .btn-navy{background:var(--navy);color:#fff}.btn-navy:hover{background:var(--navy2)}
-  .btn-outline{border:1.6px solid var(--navy);color:var(--navy)}.btn-outline:hover{background:var(--navy);color:#fff}
-  .eyebrow{font-weight:700;text-transform:uppercase;letter-spacing:.18em;font-size:12px;color:var(--gold-d)}
-  /* header */
-  header.nav{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav-in{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-weight:800;font-size:20px;color:var(--navy)}
-  .brand .mk{width:36px;height:36px;border-radius:9px;background:var(--navy);display:grid;place-items:center;color:var(--gold);font-size:18px}
-  .nav-links{display:flex;gap:28px;font-weight:600;font-size:15px}
-  .nav-links a{color:var(--soft)}.nav-links a:hover{color:var(--navy)}
-  @media(max-width:860px){.nav-links{display:none}}
-  /* hero */
-  .hero{position:relative;color:#fff;overflow:hidden}
-  .hero-bg{position:absolute;inset:0;background:linear-gradient(120deg,rgba(18,38,63,.92),rgba(18,38,63,.72)),linear-gradient(160deg,#1c3a5e,#0e1d31);z-index:0}
-  .hero .wrap{position:relative;z-index:1;padding:clamp(56px,9vw,110px) 0 clamp(46px,7vw,84px)}
-  .hero h1{font-size:clamp(2.4rem,5.2vw,4rem);max-width:15ch;margin:16px 0}
-  .hero p{font-size:clamp(1.05rem,1.6vw,1.25rem);color:#cdd8e6;max-width:52ch;margin-bottom:28px}
-  .hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-stats{display:flex;gap:40px;margin-top:44px;flex-wrap:wrap}
-  .hero-stats .n{font-family:var(--serif);font-weight:800;font-size:2rem;color:var(--gold)}
-  .hero-stats .l{font-size:13.5px;color:#b6c3d4}
-  /* services */
-  section{padding:clamp(52px,7vw,92px) 0}
-  .sec-head{max-width:620px;margin-bottom:42px}
-  .sec-head h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:10px 0}
-  .sec-head p{color:var(--soft)}
-  .svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  @media(max-width:900px){.svc-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:520px){.svc-grid{grid-template-columns:1fr}}
-  .svc{background:var(--mist);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px}
-  .svc .ic{width:48px;height:48px;border-radius:12px;background:var(--navy);color:var(--gold);display:grid;place-items:center;margin-bottom:14px}
-  .svc .ic svg{width:24px;height:24px}
-  .svc h3{font-size:1.15rem;margin-bottom:6px}
-  .svc p{font-size:14.5px;color:var(--soft)}
-  /* properties */
-  .properties{background:var(--mist)}
-  .prop-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-  @media(max-width:900px){.prop-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:600px){.prop-grid{grid-template-columns:1fr}}
-  .prop{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .15s,box-shadow .15s}
-  .prop:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,38,63,.12)}
-  .prop .img{aspect-ratio:16/11;position:relative;background:linear-gradient(160deg,#284869,#14273f);display:grid;place-items:center;color:#3f5f81}
-  .prop .img svg{width:34%;height:34%}
-  .prop .img .price{position:absolute;left:14px;bottom:14px;background:var(--gold);color:#231704;font-family:var(--serif);font-weight:800;padding:7px 13px;border-radius:8px;font-size:15px}
-  .prop .img .ph{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.12);color:#cdd8e6;font-size:10.5px;padding:5px 9px;border-radius:20px}
-  .prop .body{padding:18px 20px}
-  .prop .loc{font-size:12.5px;color:var(--gold-d);font-weight:700;text-transform:uppercase;letter-spacing:.08em}
-  .prop h3{font-size:1.22rem;margin:4px 0 12px}
-  .prop .meta{display:flex;gap:16px;font-size:13.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:12px}
-  .prop .meta span{display:flex;align-items:center;gap:6px}
-  .prop .meta svg{width:16px;height:16px;color:var(--navy2)}
-  /* map */
-  #map{height:440px;width:100%;border-radius:var(--radius);border:1px solid var(--line);z-index:1}
-  .map-note{margin-top:12px;font-size:13.5px;color:var(--soft)}
-  /* testimonials */
-  .tst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  @media(max-width:900px){.tst-grid{grid-template-columns:1fr}}
-  .tst{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
-  .tst .stars{color:var(--gold);letter-spacing:2px;margin-bottom:10px}
-  .tst p{font-family:var(--serif);font-weight:600;font-size:1.06rem;line-height:1.45;margin-bottom:16px}
-  .who{display:flex;align-items:center;gap:12px}
-  .who .av{width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-weight:800;font-family:var(--serif)}
-  .who b{display:block;font-size:14.5px}.who span{font-size:12.5px;color:var(--soft)}
-  /* contact */
-  .contact{background:var(--navy);color:#fff}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-  @media(max-width:820px){.contact-grid{grid-template-columns:1fr}}
-  .contact h2{font-size:clamp(1.9rem,4vw,2.8rem);margin:10px 0 12px}
-  .contact p.lead{color:#cdd8e6;margin-bottom:22px;max-width:40ch}
-  .cinfo{display:flex;flex-direction:column;gap:14px;margin-top:8px}
-  .cinfo a,.cinfo div{display:flex;align-items:center;gap:12px;color:#dbe4ef;font-size:15px}
-  .cinfo .ic{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.08);display:grid;place-items:center;color:var(--gold)}
-  .cinfo svg{width:19px;height:19px}
-  form{background:#fff;border-radius:16px;padding:26px}
-  .field{margin-bottom:14px}
-  label{display:block;font-size:13px;font-weight:600;margin-bottom:6px;color:var(--ink)}
-  input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;font:inherit;background:var(--mist);color:var(--ink)}
-  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--gold)}
-  .ok{display:none;background:var(--gold);color:#231704;font-weight:700;padding:13px;border-radius:10px;text-align:center;margin-top:6px}
-  /* footer */
-  footer{background:#0e1d31;color:#9fb0c4;padding:44px 0 28px;font-size:14px}
-  .foot-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center;padding-bottom:22px;border-bottom:1px solid #1e3452}
-  .foot-bottom{padding-top:18px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13px;color:#6f8299}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Meridian — Location et vente de biens à Douala (démo)</title>
+  <meta name="description" content="Démo SIPA Tech Solutions : site d'agence immobilière à Douala avec recherche, carte des biens, fiches détaillées, demande de visite et estimation de loyer." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#0d2b2c" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d2b2c'/%3E%3Cpath d='M16 6l8 10-8 10-8-10z' fill='%23f2a33a'/%3E%3C/svg%3E" />
+  <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-sm.webp 960w, img/hero.webp 1920w" imagesizes="100vw" />
+  <link rel="stylesheet" href="vendor/leaflet.css" />
+  <link rel="stylesheet" href="app.css" />
 </head>
 <body>
-<div class="demo-flag">Site de démonstration — conçu et réalisé par Patrick Sipa · SIPA Tech Solutions (contenu fictif)</div>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></symbol>
+      <symbol id="i-bath" viewBox="0 0 24 24"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.68 3 4 3.68 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5"/><path d="M10 5 8 7"/><path d="M2 12h20"/><path d="M7 19v2"/><path d="M17 19v2"/></symbol>
+      <symbol id="i-area" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol>
+      <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20"/><path d="m4.93 4.93 14.14 14.14"/><path d="M2 12h20"/><path d="m19.07 4.93-14.14 14.14"/></symbol>
+      <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"/><path d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"/><path d="M4 18v2"/><path d="M20 18v2"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.82a15 15 0 0 1 20 0"/><path d="M5 12.86a10 10 0 0 1 14 0"/><path d="M8.5 16.43a5 5 0 0 1 7 0"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-map" viewBox="0 0 24 24"><path d="M14.11 5.55a2 2 0 0 0 1.78 0l3.66-1.83A1 1 0 0 1 21 4.62v12.76a1 1 0 0 1-.55.9l-4.56 2.27a2 2 0 0 1-1.78 0l-4.22-2.1a2 2 0 0 0-1.78 0l-3.66 1.83A1 1 0 0 1 3 19.38V6.62a1 1 0 0 1 .55-.9l4.56-2.27a2 2 0 0 1 1.78 0z"/><path d="M15 5.76v15"/><path d="M9 3.24v15"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    </defs>
+  </svg>
 
-<header class="nav">
-  <div class="wrap nav-in">
-    <a href="#" class="brand"><span class="mk">◆</span>Meridian</a>
-    <nav class="nav-links">
-      <a href="#services">Services</a>
-      <a href="#properties">Biens</a>
-      <a href="#map-sec">Carte</a>
-      <a href="#testimonials">Avis clients</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a href="#contact" class="btn btn-gold" style="padding:10px 18px">Nous contacter</a>
+  <!-- Bandeau de démonstration -->
+  <div class="demo-bar" role="note">
+    <a class="db-back" href="../#demos" target="_top">← SIPA Tech Solutions</a>
+    <span class="db-text">Site de démonstration · contenus et biens fictifs</span>
+    <a class="db-cta" data-wa="Bonjour SIPA, j'ai vu la démo Meridian et je veux un site de ce type." href="https://wa.me/237655282559" target="_blank" rel="noopener">Je veux un site comme celui-ci</a>
   </div>
-</header>
 
-<main>
-  <!-- HERO -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap">
-      <span class="eyebrow" style="color:var(--gold)">Gestion locative &amp; Immobilier · Douala</span>
-      <h1>Une gestion immobilière digne de votre confiance.</h1>
-      <p>Nous gérons et mettons en valeur des biens d'exception avec soin — pour protéger votre investissement et rassurer chaque client dès le premier échange.</p>
-      <div class="hero-cta">
-        <a href="#properties" class="btn btn-gold">Voir les biens</a>
-        <a href="#contact" class="btn btn-outline" style="color:#fff;border-color:rgba(255,255,255,.5)">Faire estimer mon bien</a>
-      </div>
-      <div class="hero-stats">
-        <div><div class="n">450+</div><div class="l">Biens gérés</div></div>
-        <div><div class="n">12 ans</div><div class="l">D'expérience</div></div>
-        <div><div class="n">98 %</div><div class="l">De clients fidèles</div></div>
+  <header class="top" id="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#accueil" aria-label="Meridian, accueil"><span class="logo-mark"></span>Meridian</a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#biens" data-mode="louer">Louer</a>
+        <a href="#biens" data-mode="acheter">Acheter</a>
+        <a href="#proprietaires">Propriétaires</a>
+        <a href="#agence">L'agence</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="top-actions">
+        <button class="fav-top" type="button" id="favTop" aria-label="Voir mes favoris"><svg class="ic"><use href="#i-heart"/></svg><span id="favCount">0</span></button>
+        <a class="btn btn-mango btn-sm hide-sm" href="#proprietaires">Estimer mon loyer</a>
+        <button class="menu-btn" type="button" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#i-menu"/></svg></button>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Nos services</span><h2>Une gestion immobilière complète</h2><p>Tout ce dont votre bien a besoin, pris en charge par une seule équipe de confiance.</p></div>
-      <div class="svc-grid">
-        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Sélection des locataires</h3><p>Vérification sérieuse des dossiers pour des locataires fiables.</p></div>
-        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Encaissement des loyers</h3><p>Loyers perçus à temps, relevés clairs et comptes rendus transparents.</p></div>
-        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l4 4M3 21l3-1 11-11-3-3L3 18z"/></svg></div><h3>Entretien</h3><p>Des réparations rapides et fiables pour des locataires satisfaits et un bien valorisé.</p></div>
-        <div class="svc"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div><h3>Mise en location</h3><p>Photos et annonces professionnelles pour louer plus vite.</p></div>
+  <main>
+    <!-- Accueil -->
+    <section class="hero" id="accueil">
+      <img class="hero-img" src="img/hero.webp" srcset="img/hero-sm.webp 960w, img/hero.webp 1920w" sizes="100vw" alt="Villa contemporaine avec piscine à Douala" fetchpriority="high" />
+      <div class="wrap hero-in">
+        <p class="hero-kicker">Agence immobilière · Douala</p>
+        <h1>Trouvez le lieu où votre vie prend place.</h1>
+        <p class="hero-lead">Appartements, villas et studios vérifiés à Bonapriso, Akwa, Bonanjo, Makepe et ailleurs. Visites accompagnées, contrats clairs, et une équipe qui répond le jour même.</p>
+        <ul class="hero-proof">
+          <li><b>124</b> biens en gestion</li>
+          <li><b>10</b> quartiers couverts</li>
+          <li><b>48 h</b> pour visiter</li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROPERTIES -->
-  <section id="properties" class="properties">
+    <!-- Recherche -->
     <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">À la une</span><h2>Biens disponibles</h2><p>Une sélection de logements actuellement gérés par nos soins.</p></div>
-      <div class="prop-grid" id="propGrid"></div>
-    </div>
-  </section>
-
-  <!-- MAP -->
-  <section id="map-sec">
-    <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Explorer</span><h2>Trouvez un bien sur la carte</h2><p>Carte interactive — cliquez sur un repère pour voir le bien et son prix.</p></div>
-      <div id="map"></div>
-      <p class="map-note">Carte interactive réalisée avec Leaflet &amp; OpenStreetMap (gratuit, sans clé d'API).</p>
-    </div>
-  </section>
-
-  <!-- TESTIMONIALS -->
-  <section id="testimonials">
-    <div class="wrap">
-      <div class="sec-head"><span class="eyebrow">Propriétaires &amp; locataires nous font confiance</span><h2>Ce que disent nos clients</h2></div>
-      <div class="tst-grid">
-        <div class="tst"><div class="stars">★★★★★</div><p>« Meridian m'a enlevé tout le stress de la location de mon appartement. Locataires fiables, loyers à l'heure, aucun souci. »</p><div class="who"><span class="av">R</span><span><b>Roger M.</b><span>Propriétaire</span></span></div></div>
-        <div class="tst"><div class="stars">★★★★★</div><p>« L'agence la plus réactive que je connaisse. Les réparations sont faites en quelques jours, pas en plusieurs semaines. »</p><div class="who"><span class="av">S</span><span><b>Sandrine L.</b><span>Locataire</span></span></div></div>
-        <div class="tst"><div class="stars">★★★★★</div><p>« Professionnels dès le premier jour. Leurs annonces ont loué mes deux appartements vides en quinze jours. »</p><div class="who"><span class="av">D</span><span><b>David K.</b><span>Investisseur</span></span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact" class="contact">
-    <div class="wrap contact-grid">
-      <div>
-        <span class="eyebrow" style="color:var(--gold)">Contact</span>
-        <h2>Parlons de votre bien.</h2>
-        <p class="lead">Dites-nous ce dont vous avez besoin — nous vous répondons sous un jour ouvré.</p>
-        <div class="cinfo">
-          <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16v3a2 2 0 0 1-2 2 18 18 0 0 1-16-16A2 2 0 0 1 6 3h3l2 5-2 1a12 12 0 0 0 5 5l1-2 5 2z"/></svg></span> +237 6XX XX XX XX</a>
-          <a href="#"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span> contact@meridian-immo.exemple</a>
-          <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span> Boulevard de la Liberté, Akwa — Douala</div>
+      <form class="search" id="search" role="search" aria-label="Rechercher un bien">
+        <div class="seg" role="tablist" aria-label="Type de recherche">
+          <button type="button" role="tab" class="seg-btn is-on" aria-selected="true" data-mode="tous">Tout voir</button>
+          <button type="button" role="tab" class="seg-btn" aria-selected="false" data-mode="louer">Louer</button>
+          <button type="button" role="tab" class="seg-btn" aria-selected="false" data-mode="acheter">Acheter</button>
         </div>
-      </div>
-      <form onsubmit="event.preventDefault();this.querySelector('.ok').style.display='block';">
-        <div class="field"><label>Nom complet</label><input required placeholder="Votre nom"></div>
-        <div class="field"><label>Email</label><input type="email" required placeholder="vous@email.com"></div>
-        <div class="field"><label>Je suis…</label><select><option>Propriétaire</option><option>Futur locataire</option><option>Investisseur</option></select></div>
-        <div class="field"><label>Message</label><textarea rows="3" placeholder="Comment pouvons-nous vous aider ?"></textarea></div>
-        <button class="btn btn-navy" type="submit" style="width:100%;justify-content:center">Envoyer ma demande</button>
-        <div class="ok">Merci ! Votre demande a bien été envoyée. (Démo : en réel, le message serait envoyé par email et enregistré.)</div>
+        <label class="s-field"><span>Quartier</span>
+          <select id="sQuartier"><option value="">Tous les quartiers</option></select>
+        </label>
+        <label class="s-field"><span>Type de bien</span>
+          <select id="sType"><option value="">Tous les types</option><option>Appartement</option><option>Studio</option><option>Villa</option></select>
+        </label>
+        <label class="s-field"><span>Budget maximum</span>
+          <select id="sBudget"></select>
+        </label>
+        <button class="btn btn-ink s-go" type="submit"><svg class="ic"><use href="#i-search"/></svg> Rechercher</button>
       </form>
     </div>
-  </section>
-</main>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-top">
-      <a href="#" class="brand" style="color:#fff"><span class="mk">◆</span>Meridian</a>
-      <span>Gestion locative &amp; Immobilier · Douala</span>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 Meridian Gestion Immobilière. Tous droits réservés.</span>
-      <span>Une gestion de confiance. Des biens d'exception.</span>
-    </div>
-  </div>
-</footer>
+    <!-- Biens -->
+    <section class="section" id="biens">
+      <div class="wrap">
+        <div class="list-head">
+          <div>
+            <p class="eyebrow" id="modeLabel">À louer et à vendre à Douala</p>
+            <h2 class="h2" id="resultTitle">Nos biens disponibles</h2>
+          </div>
+          <div class="list-tools">
+            <label class="sort"><span class="sr-only">Trier</span>
+              <select id="sort">
+                <option value="reco">Recommandés</option>
+                <option value="asc">Prix croissant</option>
+                <option value="desc">Prix décroissant</option>
+                <option value="area">Surface</option>
+              </select>
+            </label>
+            <div class="view-switch" role="group" aria-label="Affichage">
+              <button type="button" class="vs is-on" data-view="list" aria-pressed="true"><svg class="ic"><use href="#i-list"/></svg> Liste</button>
+              <button type="button" class="vs" data-view="map" aria-pressed="false"><svg class="ic"><use href="#i-map"/></svg> Carte</button>
+            </div>
+          </div>
+        </div>
+        <div class="chips" id="chips" aria-label="Filtrer par quartier"></div>
+        <div class="results" id="results" data-view="list">
+          <div class="cards" id="cards" aria-live="polite"></div>
+          <div class="map-wrap"><div id="map" role="region" aria-label="Carte des biens à Douala"></div><p class="map-note">Positions approximatives par quartier.</p></div>
+        </div>
+      </div>
+    </section>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-<script>
-  var props=[
-    {t:"Appartement Les Palmiers",loc:"Bonapriso",price:"450 000 FCFA/mois",bed:2,bath:2,area:"95 m²",lat:4.0270,lng:9.6960},
-    {t:"Maison familiale Les Flamboyants",loc:"Bonamoussadi",price:"600 000 FCFA/mois",bed:4,bath:3,area:"180 m²",lat:4.0920,lng:9.7400},
-    {t:"Studio meublé du Wouri",loc:"Bonanjo",price:"200 000 FCFA/mois",bed:1,bath:1,area:"55 m²",lat:4.0430,lng:9.6890},
-    {t:"Duplex du Boulevard",loc:"Akwa",price:"500 000 FCFA/mois",bed:3,bath:2,area:"130 m²",lat:4.0500,lng:9.7000},
-    {t:"Appartement Vue Jardin",loc:"Bali",price:"350 000 FCFA/mois",bed:2,bath:1,area:"78 m²",lat:4.0390,lng:9.7030},
-    {t:"Villa Soleil Couchant",loc:"Kotto",price:"1 200 000 FCFA/mois",bed:5,bath:4,area:"260 m²",lat:4.0690,lng:9.7520}
-  ];
-  var bedI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 18v-6h18v6M3 12V7h6v5M15 12V7h6v5"/></svg>';
-  var bathI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg>';
-  var areaI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>';
-  var houseI='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 22L24 8l18 14M10 20v18h28V20M20 38V28h8v10"/></svg>';
-  var grid=document.getElementById('propGrid');
-  props.forEach(function(p){
-    var el=document.createElement('div');el.className='prop';
-    el.innerHTML='<div class="img">'+houseI+'<span class="ph">Photo</span><span class="price">'+p.price+'</span></div>'+
-      '<div class="body"><div class="loc">'+p.loc+'</div><h3>'+p.t+'</h3>'+
-      '<div class="meta"><span>'+bedI+p.bed+(p.bed>1?' chambres':' chambre')+'</span><span>'+bathI+p.bath+' sdb</span><span>'+areaI+p.area+'</span></div></div>';
-    grid.appendChild(el);
-  });
-  // map
-  try{
-    var map=L.map('map').setView([4.055,9.715],12);
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-    props.forEach(function(p){
-      L.marker([p.lat,p.lng]).addTo(map).bindPopup('<b>'+p.t+'</b><br>'+p.loc+' · '+p.price);
-    });
-  }catch(e){}
-</script>
+    <!-- Propriétaires -->
+    <section class="section owners" id="proprietaires">
+      <div class="wrap owners-in">
+        <div class="owners-copy">
+          <p class="eyebrow">Propriétaires</p>
+          <h2 class="h2">Confiez-nous votre bien, gardez l'esprit libre.</h2>
+          <p class="lead">Nous trouvons des locataires vérifiés, encaissons les loyers et suivons l'entretien. Vous recevez un relevé chaque mois.</p>
+          <ul class="perks">
+            <li><span class="perk-ico"><svg class="ic"><use href="#i-key"/></svg></span><div><b>Mise en location</b><span>Photos, annonce, visites et dossier des candidats.</span></div></li>
+            <li><span class="perk-ico"><svg class="ic"><use href="#i-wallet"/></svg></span><div><b>Loyers encaissés</b><span>Virement ou Mobile Money, relance des retards.</span></div></li>
+            <li><span class="perk-ico"><svg class="ic"><use href="#i-tool"/></svg></span><div><b>Entretien suivi</b><span>Artisans de confiance, devis validés avec vous.</span></div></li>
+          </ul>
+        </div>
+        <form class="estimator" id="estimator" aria-labelledby="estTitle">
+          <h3 id="estTitle">Estimez le loyer de votre bien</h3>
+          <div class="est-grid">
+            <label class="f"><span>Quartier</span><select id="eQuartier"></select></label>
+            <label class="f"><span>Type</span><select id="eType"><option value="Appartement">Appartement</option><option value="Studio">Studio</option><option value="Villa">Villa</option></select></label>
+          </div>
+          <label class="f"><span>Surface : <b id="eAreaOut">120 m²</b></span><input type="range" id="eArea" min="25" max="500" step="5" value="120" /></label>
+          <div class="est-grid">
+            <div class="f"><span>Chambres</span>
+              <div class="stepper"><button type="button" data-step="-1" aria-label="Une chambre de moins"><svg class="ic"><use href="#i-minus"/></svg></button><output id="eRooms">3</output><button type="button" data-step="1" aria-label="Une chambre de plus"><svg class="ic"><use href="#i-plus"/></svg></button></div>
+            </div>
+            <label class="f switch"><input type="checkbox" id="eFurnished" /><span class="sw"></span><span>Meublé</span></label>
+          </div>
+          <div class="est-out" aria-live="polite">
+            <span>Loyer mensuel estimé</span>
+            <strong id="eResult">—</strong>
+            <small id="eNet">—</small>
+          </div>
+          <a class="btn btn-mango btn-block" href="#contact" data-interest="Mise en gestion">Faire estimer mon bien gratuitement</a>
+          <p class="fine">Estimation indicative, basée sur les loyers moyens observés par quartier. Une visite permet de l'affiner.</p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Agence -->
+    <section class="section" id="agence">
+      <div class="wrap">
+        <div class="center-head">
+          <p class="eyebrow">L'agence</p>
+          <h2 class="h2">Une équipe locale, joignable pour de vrai.</h2>
+          <p class="lead">Depuis Bonapriso, nous accompagnons locataires, acheteurs et propriétaires avec la même règle : tout expliquer, tout écrire.</p>
+        </div>
+        <div class="team">
+          <article class="agent"><img src="img/agent-1.webp" alt="Portrait de Serge Ekwalla" loading="lazy" width="560" height="560" /><h3>Serge Ekwalla</h3><p>Directeur de l'agence</p><button class="link-btn" type="button" data-demo="call">Contacter</button></article>
+          <article class="agent"><img src="img/agent-2.webp" alt="Portrait d'Ange Nkoulou" loading="lazy" width="560" height="560" /><h3>Ange Nkoulou</h3><p>Conseillère location</p><button class="link-btn" type="button" data-demo="call">Contacter</button></article>
+          <article class="agent"><img src="img/agent-3.webp" alt="Portrait de Mireille Tchami" loading="lazy" width="560" height="560" /><h3>Mireille Tchami</h3><p>Gestion locative</p><button class="link-btn" type="button" data-demo="call">Contacter</button></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avis -->
+    <section class="section reviews">
+      <div class="wrap">
+        <div class="center-head">
+          <p class="eyebrow">Ils nous ont confié leur projet</p>
+          <h2 class="h2">Des clients qui reviennent, et qui en parlent.</h2>
+        </div>
+        <div class="quotes">
+          <figure class="quote"><div class="stars" aria-label="5 sur 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>« Je vis à Paris et mon appartement d'Akwa est loué depuis deux ans sans un seul souci. Le relevé arrive chaque mois, avec les photos des travaux. »</blockquote><figcaption><img src="img/client-1.webp" alt="" loading="lazy" width="200" height="200" /><span><b>Christian M.</b>Propriétaire, Akwa</span></figcaption></figure>
+          <figure class="quote"><div class="stars" aria-label="5 sur 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>« Trois visites en une matinée, un contrat expliqué ligne par ligne, et les clés le vendredi. Je ne pensais pas que louer à Douala pouvait être aussi simple. »</blockquote><figcaption><img src="img/client-2.webp" alt="" loading="lazy" width="200" height="200" /><span><b>Laure E.</b>Locataire, Bonapriso</span></figcaption></figure>
+          <figure class="quote"><div class="stars" aria-label="5 sur 5"><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg><svg class="ic"><use href="#i-star"/></svg></div><blockquote>« Pour notre premier achat, l'équipe a vérifié le titre foncier avec le notaire avant toute avance. C'est exactement ce que nous attendions. »</blockquote><figcaption><img src="img/client-3.webp" alt="" loading="lazy" width="200" height="200" /><span><b>Junior T.</b>Acheteur, Bonamoussadi</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="wrap faq-in">
+        <div>
+          <p class="eyebrow">Questions fréquentes</p>
+          <h2 class="h2">Avant de signer, tout est clair.</h2>
+          <p class="lead">Une autre question&nbsp;? Ange vous répond sur WhatsApp du lundi au samedi.</p>
+          <button class="btn btn-ink" type="button" data-demo="whatsapp"><svg class="ic"><use href="#i-chat"/></svg> Poser ma question</button>
+        </div>
+        <div class="faq">
+          <details open><summary>Quels documents faut-il pour louer&nbsp;?</summary><p>Une pièce d'identité, un justificatif de revenus (bulletins de salaire ou attestation) et, si possible, une référence d'un précédent bailleur. Nous vous aidons à monter le dossier.</p></details>
+          <details><summary>Combien de mois d'avance sont demandés&nbsp;?</summary><p>En général, une caution et quelques mois de loyer d'avance, selon le bien. Le montant exact figure sur chaque fiche avant la visite, sans surprise le jour de la signature.</p></details>
+          <details><summary>Les visites sont-elles payantes&nbsp;?</summary><p>Non. Les visites sont gratuites et accompagnées par un membre de l'équipe. Vous choisissez le créneau directement sur la fiche du bien.</p></details>
+          <details><summary>Comment vérifiez-vous les biens à vendre&nbsp;?</summary><p>Avant toute mise en vente, nous contrôlons le titre foncier et la situation du bien avec un notaire partenaire. Aucune avance ne vous est demandée avant ces vérifications.</p></details>
+          <details><summary>Quels sont vos frais de gestion&nbsp;?</summary><p>Pour la gestion locative, un pourcentage du loyer encaissé, indiqué dans le mandat. L'estimation ci-dessus vous montre ce qui vous revient chaque mois.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section contact" id="contact">
+      <div class="wrap contact-in">
+        <div class="contact-copy">
+          <p class="eyebrow">Contact</p>
+          <h2 class="h2">Parlons de votre projet.</h2>
+          <ul class="infos">
+            <li><svg class="ic"><use href="#i-pin"/></svg><span><b>Agence Meridian</b>Rue Njo-Njo, Bonapriso, Douala</span></li>
+            <li><svg class="ic"><use href="#i-clock"/></svg><span><b>Horaires</b>Lun–ven 8h–18h · sam 9h–14h</span></li>
+            <li><svg class="ic"><use href="#i-phone"/></svg><span><b>Téléphone et WhatsApp</b>+237 6•• •• •• ••</span></li>
+          </ul>
+        </div>
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="cf-grid">
+            <label class="f"><span>Nom</span><input name="nom" required autocomplete="name" placeholder="Votre nom" /></label>
+            <label class="f"><span>Téléphone</span><input name="tel" required type="tel" autocomplete="tel" placeholder="+237 6XX XXX XXX" /></label>
+          </div>
+          <label class="f"><span>Votre projet</span>
+            <select name="projet" id="interest"><option>Louer un bien</option><option>Acheter un bien</option><option>Mise en gestion</option><option>Vendre mon bien</option></select>
+          </label>
+          <label class="f"><span>Message</span><textarea name="message" rows="4" placeholder="Quartier, budget, date d'emménagement…"></textarea></label>
+          <button class="btn btn-ink btn-block" type="submit">Envoyer ma demande <svg class="ic"><use href="#i-arrow"/></svg></button>
+          <div class="cf-ok" id="contactOk" hidden><svg class="ic"><use href="#i-check"/></svg><b>Demande reçue.</b><span>Dans un vrai site, elle arriverait par e-mail ou WhatsApp à l'agence.</span></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div><a class="logo logo-light" href="#accueil"><span class="logo-mark"></span>Meridian</a><p>Location, vente et gestion de biens à Douala depuis 2014.</p></div>
+      <div><h4>Biens</h4><a href="#biens" data-mode="louer">À louer</a><a href="#biens" data-mode="acheter">À vendre</a><a href="#biens" id="footFav">Mes favoris</a></div>
+      <div><h4>Agence</h4><a href="#proprietaires">Propriétaires</a><a href="#agence">L'équipe</a><a href="#faq">Questions fréquentes</a></div>
+      <div><h4>Démo</h4><p>Site imaginé et réalisé par SIPA Tech Solutions. Biens, personnes et avis sont fictifs.</p></div>
+    </div>
+  </footer>
+
+  <!-- Fiche d'un bien -->
+  <dialog class="bien" id="bien" aria-labelledby="bTitle">
+    <div class="b-wrap">
+      <button class="b-close" type="button" data-close aria-label="Fermer la fiche"><svg class="ic"><use href="#i-x"/></svg></button>
+      <div class="b-gallery">
+        <div class="b-main">
+          <img id="bMain" alt="" />
+          <button class="g-nav g-prev" type="button" data-g="-1" aria-label="Photo précédente"><svg class="ic"><use href="#i-left"/></svg></button>
+          <button class="g-nav g-next" type="button" data-g="1" aria-label="Photo suivante"><svg class="ic"><use href="#i-right"/></svg></button>
+          <button class="g-zoom" type="button" id="bZoom" aria-label="Agrandir la photo"><svg class="ic"><use href="#i-expand"/></svg></button>
+          <span class="g-count" id="bCount"></span>
+        </div>
+        <div class="b-thumbs" id="bThumbs"></div>
+      </div>
+      <div class="b-info">
+        <p class="b-loc"><svg class="ic"><use href="#i-pin"/></svg><span id="bLoc"></span></p>
+        <h2 id="bTitle"></h2>
+        <p class="b-price" id="bPrice"></p>
+        <ul class="b-specs" id="bSpecs"></ul>
+        <p class="b-desc" id="bDesc"></p>
+        <h3>Équipements</h3>
+        <ul class="b-amen" id="bAmen"></ul>
+        <ul class="b-terms" id="bTerms"></ul>
+        <form class="visit" id="visit" novalidate>
+          <h3><svg class="ic"><use href="#i-cal"/></svg> Programmer une visite</h3>
+          <p class="v-label">Choisissez un jour</p>
+          <div class="v-days" id="vDays"></div>
+          <p class="v-label">Puis un créneau</p>
+          <div class="v-slots" id="vSlots"></div>
+          <div class="v-grid">
+            <label class="f"><span>Nom</span><input id="vName" required autocomplete="name" placeholder="Votre nom" /></label>
+            <label class="f"><span>Téléphone</span><input id="vTel" required type="tel" autocomplete="tel" placeholder="+237 6XX XXX XXX" /></label>
+          </div>
+          <button class="btn btn-mango btn-block" type="submit">Demander cette visite</button>
+          <div class="v-ok" id="vOk" hidden></div>
+        </form>
+        <div class="b-agent" id="bAgent"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Photo plein écran -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo en plein écran">
+    <img id="lbImg" alt="" />
+    <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
+    <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="Photo précédente"><svg class="ic"><use href="#i-left"/></svg></button>
+    <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="Photo suivante"><svg class="ic"><use href="#i-right"/></svg></button>
+    <span class="lb-count" id="lbCount"></span>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="vendor/leaflet.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>
