@@ -1,468 +1,390 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>La Ferme Renaissance — Réinsertion, espoir et nouveau départ</title>
-<meta name="description" content="Un lieu où les femmes et les hommes ayant purgé leur peine retrouvent espoir, logement et compétences pratiques pour reconstruire leur vie après la libération." />
-<!-- Open Graph / cartes sociales -->
-<meta property="og:type" content="website" />
-<meta property="og:title" content="La Ferme Renaissance — Réinsertion, espoir et nouveau départ" />
-<meta property="og:description" content="Logement, formation et communauté pour reconstruire une vie après la prison. Découvrez notre mission, nos programmes et nos témoignages." />
-<meta property="og:image" content="og-image.jpg" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="theme-color" content="#2f5d3a" />
-<style>
-  :root{
-    --forest:#274b31;      /* vert profond — texte/contraste fort */
-    --forest-2:#2f5d3a;
-    --sage:#5a7d5a;
-    --wheat:#c9a24b;       /* accent chaleureux */
-    --wheat-d:#a97f2e;
-    --cream:#f7f3ea;       /* fond clair */
-    --cream-2:#efe7d6;
-    --ink:#1d2a1f;         /* texte principal (contraste AA sur crème) */
-    --ink-soft:#3c4a3e;
-    --white:#ffffff;
-    --radius:14px;
-    --shadow:0 10px 30px rgba(29,42,31,.12);
-    --maxw:1120px;
-    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    margin:0;font-family:var(--sans);color:var(--ink);background:var(--cream);
-    line-height:1.65;font-size:clamp(16px,1.05vw + 12px,18px);
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{font-family:var(--serif);line-height:1.15;color:var(--forest);font-weight:600;letter-spacing:.2px}
-  h1{font-size:clamp(2.1rem,4.5vw,3.6rem);margin:0 0 .4em}
-  h2{font-size:clamp(1.6rem,3vw,2.4rem);margin:0 0 .5em}
-  h3{font-size:1.2rem;margin:0 0 .35em;color:var(--forest-2)}
-  p{margin:0 0 1em}
-  a{color:var(--forest-2)}
-  img{max-width:100%;display:block}
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-  .section{padding:clamp(52px,7vw,96px) 0}
-  .eyebrow{font-family:var(--sans);text-transform:uppercase;letter-spacing:.18em;
-    font-size:.78rem;font-weight:700;color:var(--wheat-d);margin:0 0 .8em}
-  /* Boutons */
-  .btn{display:inline-flex;align-items:center;gap:.55em;font-weight:700;font-family:var(--sans);
-    text-decoration:none;padding:.85em 1.5em;border-radius:999px;border:2px solid transparent;
-    font-size:1rem;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease,background .15s}
-  .btn:focus-visible{outline:3px solid var(--wheat);outline-offset:3px}
-  .btn-primary{background:var(--wheat);color:#231a05;box-shadow:var(--shadow)}
-  .btn-primary:hover{transform:translateY(-2px)}
-  .btn-ghost{background:transparent;color:var(--forest);border-color:var(--forest)}
-  .btn-ghost:hover{background:var(--forest);color:var(--white)}
-  .btn-light{background:var(--white);color:var(--forest)}
-  .btn-light:hover{transform:translateY(-2px)}
-  /* Header */
-  header.site{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.92);
-    backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--cream-2)}
-  .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:70px}
-  .brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--forest);font-weight:800}
-  .brand .logo{width:38px;height:38px;flex:0 0 auto}
-  .brand b{font-family:var(--serif);font-size:1.2rem;letter-spacing:.3px}
-  .nav-links{display:flex;gap:1.4rem;align-items:center;list-style:none;margin:0;padding:0}
-  .nav-links a{text-decoration:none;color:var(--ink-soft);font-weight:600;font-size:.98rem}
-  .nav-links a:hover{color:var(--forest)}
-  .nav-cta{display:flex;gap:.6rem;align-items:center}
-  .menu-btn{display:none;background:none;border:0;cursor:pointer;padding:.4rem}
-  @media(max-width:860px){
-    .nav-links{display:none}
-    .nav-cta .btn-ghost{display:none}
-  }
-  /* Hero */
-  .hero{position:relative;color:var(--white);text-align:left;overflow:hidden}
-  .hero-bg{position:absolute;inset:0;background:
-      linear-gradient(120deg,rgba(20,38,25,.86),rgba(39,75,49,.62) 55%,rgba(39,75,49,.30)),
-      radial-gradient(1200px 500px at 80% 0%,rgba(201,162,75,.30),transparent 60%),
-      linear-gradient(160deg,#3a6b45,#22432c);z-index:0}
-  .hero .wrap{position:relative;z-index:1;padding-top:clamp(60px,9vw,120px);padding-bottom:clamp(60px,9vw,120px)}
-  .hero-inner{max-width:720px}
-  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.3rem);color:#f3efe3;max-width:56ch}
-  .hero h1{color:var(--white)}
-  .hero .badge{display:inline-block;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);
-    padding:.4em 1em;border-radius:999px;font-size:.82rem;font-weight:700;letter-spacing:.05em;margin-bottom:1.2em}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:1.6em}
-  .hero-stats{display:flex;flex-wrap:wrap;gap:2.2rem;margin-top:2.6em;padding-top:1.6em;border-top:1px solid rgba(255,255,255,.22)}
-  .hero-stats .n{font-family:var(--serif);font-size:1.9rem;color:var(--wheat);font-weight:700;line-height:1}
-  .hero-stats .l{font-size:.86rem;color:#eee6d3}
-  /* Piliers / mission */
-  .grid{display:grid;gap:1.4rem}
-  .cols-3{grid-template-columns:repeat(3,1fr)}
-  .cols-2{grid-template-columns:1.1fr .9fr}
-  @media(max-width:820px){.cols-3{grid-template-columns:1fr}.cols-2{grid-template-columns:1fr}}
-  .card{background:var(--white);border:1px solid var(--cream-2);border-radius:var(--radius);
-    padding:1.6rem;box-shadow:0 4px 14px rgba(29,42,31,.06)}
-  .card .ico{width:46px;height:46px;border-radius:12px;background:var(--cream-2);display:grid;place-items:center;margin-bottom:1rem;color:var(--forest-2)}
-  .lead-block{background:var(--forest);color:#eef3ea;border-radius:var(--radius);padding:clamp(1.6rem,3vw,2.6rem)}
-  .lead-block h2{color:var(--white)}
-  /* Programme quotidien */
-  .timeline{list-style:none;margin:0;padding:0;display:grid;gap:.2rem}
-  .timeline li{display:grid;grid-template-columns:88px 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px dashed var(--cream-2)}
-  .timeline .t{font-weight:800;color:var(--wheat-d);font-variant-numeric:tabular-nums}
-  .timeline b{color:var(--forest)}
-  /* Témoignages */
-  .quotes{display:grid;gap:1.4rem;grid-template-columns:repeat(2,1fr)}
-  @media(max-width:820px){.quotes{grid-template-columns:1fr}}
-  blockquote{margin:0;background:var(--white);border-left:5px solid var(--wheat);
-    border-radius:0 var(--radius) var(--radius) 0;padding:1.5rem 1.6rem;box-shadow:0 4px 14px rgba(29,42,31,.06)}
-  blockquote p{font-family:var(--serif);font-size:1.12rem;color:var(--ink)}
-  .who{display:flex;align-items:center;gap:.8rem;margin-top:1rem}
-  .who .av{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#5a7d5a,#274b31);flex:0 0 auto}
-  .who b{color:var(--forest)}
-  .who span{display:block;font-size:.85rem;color:var(--ink-soft)}
-  /* Calendrier */
-  .cal{display:grid;gap:1rem}
-  .event{display:grid;grid-template-columns:76px 1fr auto;gap:1.1rem;align-items:center;
-    background:var(--white);border:1px solid var(--cream-2);border-radius:var(--radius);padding:1rem 1.2rem}
-  .event .date{background:var(--forest);color:var(--white);border-radius:10px;text-align:center;padding:.5rem;line-height:1}
-  .event .date .d{font-size:1.5rem;font-weight:800;font-family:var(--serif)}
-  .event .date .m{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em}
-  .event .tag{font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;
-    color:var(--wheat-d);display:block;margin-bottom:.15rem}
-  @media(max-width:600px){.event{grid-template-columns:64px 1fr}.event .btn{grid-column:1/-1}}
-  /* Dons + bénévolat */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
-  @media(max-width:820px){.split{grid-template-columns:1fr}}
-  .panel{border-radius:var(--radius);padding:clamp(1.5rem,3vw,2.2rem)}
-  .panel.donate{background:linear-gradient(160deg,#2f5d3a,#22432c);color:#eef3ea}
-  .panel.donate h2{color:#fff}
-  .amounts{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
-  .amounts button{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff;
-    padding:.6em 1.1em;border-radius:999px;font-weight:700;cursor:pointer;font-size:1rem}
-  .amounts button.active,.amounts button:hover{background:var(--wheat);color:#231a05;border-color:var(--wheat)}
-  .toggle{display:inline-flex;background:rgba(255,255,255,.12);border-radius:999px;padding:3px;margin-bottom:.8rem}
-  .toggle button{background:none;border:0;color:#fff;padding:.4em 1em;border-radius:999px;cursor:pointer;font-weight:700}
-  .toggle button.active{background:var(--white);color:var(--forest)}
-  .panel.volunteer{background:var(--white);border:1px solid var(--cream-2)}
-  .field{margin-bottom:.9rem}
-  label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.35rem;color:var(--ink-soft)}
-  input,select{width:100%;padding:.7em .9em;border:1.5px solid #cfc6b2;border-radius:10px;font:inherit;background:var(--cream)}
-  input:focus,select:focus{outline:3px solid var(--wheat);outline-offset:1px;border-color:var(--forest)}
-  /* Boutique future */
-  .future{border:2px dashed var(--sage);border-radius:var(--radius);padding:clamp(1.4rem,3vw,2rem);
-    background:var(--cream-2);display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;justify-content:space-between}
-  .future .pill{background:var(--wheat);color:#231a05;font-weight:800;font-size:.72rem;letter-spacing:.08em;
-    text-transform:uppercase;padding:.35em .8em;border-radius:999px}
-  /* Footer */
-  footer.site{background:var(--forest);color:#dce7dc;padding:clamp(40px,6vw,72px) 0 30px}
-  footer.site a{color:#e9dfc5;text-decoration:none}
-  footer.site a:hover{text-decoration:underline}
-  .foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem}
-  @media(max-width:760px){.foot-grid{grid-template-columns:1fr}}
-  .foot-grid h4{font-family:var(--sans);text-transform:uppercase;letter-spacing:.1em;font-size:.8rem;color:#b9cab9;margin:0 0 .8rem}
-  .foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
-  .copyright{border-top:1px solid rgba(255,255,255,.15);margin-top:2rem;padding-top:1.4rem;font-size:.85rem;color:#a9bca9;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
-  .demo-flag{background:var(--wheat-d);color:#fff;text-align:center;font-size:.8rem;font-weight:700;padding:.5em;letter-spacing:.03em}
-  .skip{position:absolute;left:-999px}
-  .skip:focus{position:static;display:inline-block;background:var(--forest);color:#fff;padding:.6em 1em}
-  .muted{color:var(--ink-soft);font-size:.92rem}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>La Ferme Renaissance — Réinsertion par le travail de la terre (démo)</title>
+  <meta name="description" content="Démo SIPA Tech Solutions : site associatif avec collecte en cours, don en trois étapes, ateliers, galerie, événements et bénévolat." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#1f5f3a" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='16' fill='%231f5f3a'/%3E%3Cpath d='M16 25V14m0 0c0-4 3-7 8-7 0 5-3 8-8 7Zm0 3c0-3-2-6-7-6 0 4 2 6 7 6Z' fill='%23f6c445' stroke='%23f6c445' stroke-width='1.5' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preload" href="../assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="img/hero.webp" imagesrcset="img/hero-sm.webp 960w, img/hero.webp 1680w" imagesizes="100vw" />
+  <link rel="stylesheet" href="app.css" />
 </head>
 <body>
-<a class="skip" href="#main">Aller au contenu principal</a>
-<div class="demo-flag">Maquette de démonstration — La Ferme Renaissance (contenu et visuels d'exemple)</div>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10"/><path d="M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8z"/><path d="M14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2z"/></symbol>
+      <symbol id="i-hammer" viewBox="0 0 24 24"><path d="m15 12-8.373 8.373a1 1 0 1 1-3-3L12 9"/><path d="m18 15 4-4"/><path d="m21.5 11.5-1.914-1.914A2 2 0 0 1 19 8.172V7l-2.26-2.26a6 6 0 0 0-4.202-1.756L9 2.96l.92.82A6.18 6.18 0 0 1 12 8.4V10l2 2h1.172a2 2 0 0 1 1.414.586L18.5 14.5"/></symbol>
+      <symbol id="i-chef" viewBox="0 0 24 24"><path d="M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z"/><path d="M6 17h12"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.59 13.51 6.83 3.98"/><path d="m15.41 6.51-6.82 3.98"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2"/><path d="M12 18h.01"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+      <symbol id="i-basket" viewBox="0 0 24 24"><path d="m15 11-1 9"/><path d="m19 11-4-7"/><path d="M2 11h20"/><path d="m3.5 11 1.6 7.4a2 2 0 0 0 2 1.6h9.8a2 2 0 0 0 2-1.6l1.7-7.4"/><path d="M4.5 15.5h15"/><path d="m5 11 4-7"/><path d="m9 11 1 9"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    </defs>
+  </svg>
 
-<header class="site">
-  <div class="wrap nav">
-    <a class="brand" href="#" aria-label="La Ferme Renaissance, accueil">
-      <svg class="logo" viewBox="0 0 48 48" role="img" aria-hidden="true">
-        <circle cx="24" cy="24" r="23" fill="#2f5d3a"/>
-        <path d="M24 11c6 5 9 9 9 15a9 9 0 1 1-18 0c0-6 3-10 9-15z" fill="#c9a24b"/>
-        <path d="M24 19v16M24 26l-5-4M24 30l5-4" stroke="#22432c" stroke-width="2" fill="none" stroke-linecap="round"/>
-      </svg>
-      <b>La Ferme Renaissance</b>
-    </a>
-    <nav aria-label="Navigation principale">
-      <ul class="nav-links">
-        <li><a href="#mission">Mission</a></li>
-        <li><a href="#programme">Programme</a></li>
-        <li><a href="#temoignages">Témoignages</a></li>
-        <li><a href="#evenements">Événements</a></li>
-        <li><a href="#benevolat">Bénévolat</a></li>
-      </ul>
-    </nav>
-    <div class="nav-cta">
-      <a class="btn btn-ghost" href="#benevolat">Devenir bénévole</a>
-      <a class="btn btn-primary" href="#dons">Faire un don</a>
-    </div>
+  <div class="demo-bar" role="note">
+    <a class="db-back" href="../#demos" target="_top">← SIPA Tech Solutions</a>
+    <span class="db-text">Site de démonstration · association, dons et personnes fictifs</span>
+    <a class="db-cta" data-wa="Bonjour SIPA, j'ai vu la démo La Ferme Renaissance et je veux un site de ce type pour notre association." href="https://wa.me/237655282559" target="_blank" rel="noopener">Je veux un site comme celui-ci</a>
   </div>
-</header>
 
-<main id="main">
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#accueil" aria-label="La Ferme Renaissance, accueil"><span class="logo-mark"><svg class="ic"><use href="#i-sprout"/></svg></span><span>La Ferme<br />Renaissance</span></a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#mission">Notre mission</a>
+        <a href="#ateliers">Ateliers</a>
+        <a href="#agir">Agir</a>
+        <a href="#galerie">Galerie</a>
+        <a href="#evenements">Événements</a>
+      </nav>
+      <div class="top-actions">
+        <button class="btn btn-sun btn-sm" type="button" data-don><svg class="ic"><use href="#i-heart"/></svg> Faire un don</button>
+        <button class="menu-btn" type="button" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav"><svg class="ic"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
 
-  <!-- HÉROS -->
-  <section class="hero">
-    <div class="hero-bg" aria-hidden="true"></div>
-    <div class="wrap">
-      <div class="hero-inner">
-        <span class="badge">Programme de réinsertion à la ferme</span>
+  <main>
+    <section class="hero" id="accueil">
+      <img class="hero-img" src="img/hero.webp" srcset="img/hero-sm.webp 960w, img/hero.webp 1680w" sizes="100vw" alt="Des résidents et des bénévoles de la ferme, souriants, au milieu des cultures" fetchpriority="high" />
+      <div class="wrap hero-in">
         <h1>Après la peine, un nouveau départ prend racine.</h1>
-        <p class="lead">La Ferme Renaissance accueille les femmes et les hommes qui ont purgé leur peine et leur offre un logement, une formation pratique et une communauté pour reconstruire une vie digne après la libération.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#dons">Soutenir la ferme</a>
-          <a class="btn btn-light" href="#mission">Découvrir notre mission</a>
-        </div>
-        <div class="hero-stats">
-          <div><div class="n">120+</div><div class="l">résidents accompagnés</div></div>
-          <div><div class="n">78 %</div><div class="l">emploi ou formation à la sortie</div></div>
-          <div><div class="n">9 ha</div><div class="l">de terres cultivées ensemble</div></div>
+        <p class="hero-lead">Depuis 2017, la Ferme Renaissance accueille des personnes sorties de prison pour un an de travail, de formation et d'accompagnement. Les mains dans la terre, elles reconstruisent un métier, la confiance et un avenir.</p>
+        <div class="hero-cta">
+          <button class="btn btn-sun" type="button" data-don><svg class="ic"><use href="#i-heart"/></svg> Soutenir un parcours</button>
+          <a class="btn btn-glass" href="#ateliers">Découvrir nos ateliers</a>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- MISSION -->
-  <section class="section" id="mission">
-    <div class="wrap">
-      <p class="eyebrow">Qui nous sommes</p>
-      <div class="grid cols-2">
+    <section class="impact" aria-label="Notre impact">
+      <div class="wrap impact-in">
+        <div><b data-count="148">148</b><span>personnes accompagnées depuis 2017</span></div>
+        <div><b data-count="78" data-suffix="&nbsp;%">78&nbsp;%</b><span>en emploi ou en formation un an après</span></div>
+        <div><b data-count="12" data-suffix="&nbsp;t">12&nbsp;t</b><span>de légumes récoltés en 2026</span></div>
+        <div><b data-count="35">35</b><span>bénévoles réguliers</span></div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="section" id="mission">
+      <div class="wrap mission-in">
+        <figure class="mission-img"><img src="img/mission.webp" alt="Trois résidents préparent une parcelle à la houe" loading="lazy" width="1200" height="800" /><figcaption>Préparation des parcelles avant la saison des pluies.</figcaption></figure>
         <div>
-          <h2>Redonner de l'espoir par le travail de la terre et le lien humain</h2>
-          <p>Trop de personnes sortent de prison sans logement, sans revenu et sans réseau — les conditions mêmes de la récidive. Notre ferme brise ce cycle : un cadre stable, un rythme de vie sain et des compétences réelles, recherchées par les employeurs.</p>
-          <p>Chaque résident construit un projet concret : maraîchage, menuiserie, cuisine, gestion d'un potager. Le travail redonne confiance ; la communauté redonne une place.</p>
-          <a class="btn btn-ghost" href="#programme">Voir comment fonctionne le programme</a>
-        </div>
-        <div class="lead-block">
-          <h2>Nos objectifs</h2>
-          <ul style="padding-left:1.1em;margin:0">
-            <li>Un <b>logement sûr</b> dès le premier jour de liberté.</li>
-            <li>Des <b>compétences pratiques</b> certifiées et transférables.</li>
-            <li>Un <b>accompagnement humain</b> : mentorat, santé, réinsertion sociale.</li>
-            <li>Une <b>sortie préparée</b> : emploi, logement autonome, réseau de soutien.</li>
-          </ul>
+          <h2 class="h2">Un an pour se relever, pas à pas.</h2>
+          <p class="lead">La sortie de prison est souvent un saut dans le vide : sans logement, sans travail, sans entourage. À la ferme, chaque résident trouve un cadre, un salaire et une équipe qui croit en lui.</p>
+          <ol class="path">
+            <li><b>Accueil</b><span>Un logement sur place, un référent social et un bilan de santé dès la première semaine.</span></li>
+            <li><b>Travail et formation</b><span>Trente heures par semaine dans un atelier, avec un salaire et une formation qualifiante.</span></li>
+            <li><b>Envol</b><span>Recherche d'emploi, permis de conduire, logement : nous préparons la sortie ensemble.</span></li>
+          </ol>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PILIERS -->
-  <section class="section" style="background:var(--cream-2)" id="modele">
-    <div class="wrap">
-      <p class="eyebrow">Le modèle d'hébergement à la ferme</p>
-      <h2>Trois piliers pour reconstruire une vie</h2>
-      <div class="grid cols-3" style="margin-top:1.6rem">
-        <div class="card">
-          <div class="ico" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v9h14v-9"/><path d="M10 19v-5h4v5"/></svg>
-          </div>
-          <h3>Se loger</h3>
-          <p>Un hébergement digne et encadré à la ferme, pensé pour retrouver stabilité et sécurité dès la libération.</p>
+    <!-- Ateliers -->
+    <section class="section tint" id="ateliers">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2">Trois ateliers, trois métiers.</h2>
+          <p class="lead">Chaque résident choisit un atelier à son arrivée. Il en ressort avec une expérience, des références et souvent une promesse d'embauche.</p>
         </div>
-        <div class="card">
-          <div class="ico" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3l9 4-9 4-9-4 9-4z"/><path d="M21 7v6"/><path d="M6 9v5c0 2 3 3 6 3s6-1 6-3V9"/></svg>
-          </div>
-          <h3>Se former</h3>
-          <p>Maraîchage, artisanat, cuisine, gestion : des savoir-faire concrets, certifiés et valorisés par les employeurs.</p>
-        </div>
-        <div class="card">
-          <div class="ico" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 8.5a4 4 0 0 0-7-2.6A4 4 0 0 0 6 8.5c0 4 7 8.5 7 8.5s7-4.5 7-8.5z"/></svg>
-          </div>
-          <h3>Se relier</h3>
-          <p>Mentorat, entraide et vie collective : recréer un réseau humain solide, condition d'une réinsertion durable.</p>
+        <div class="ateliers">
+          <article class="atelier">
+            <img src="img/atelier-maraichage.webp" alt="Un résident repique de jeunes plants" loading="lazy" width="900" height="720" />
+            <div class="at-body"><p class="at-tag"><svg class="ic"><use href="#i-sprout"/></svg> 9 résidents</p><h3>Maraîchage biologique</h3><p>Trois hectares de légumes de saison, vendus en paniers et au marché.</p><button class="link-btn" type="button" data-atelier="maraichage">Découvrir l'atelier <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="atelier">
+            <img src="img/atelier-menuiserie.webp" alt="Un résident perce une planche à l'atelier de menuiserie" loading="lazy" width="600" height="900" />
+            <div class="at-body"><p class="at-tag"><svg class="ic"><use href="#i-hammer"/></svg> 5 résidents</p><h3>Menuiserie</h3><p>Mobilier, bacs de culture et commandes de particuliers, du plan à la pose.</p><button class="link-btn" type="button" data-atelier="menuiserie">Découvrir l'atelier <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="atelier">
+            <img src="img/atelier-cuisine.webp" alt="Des résidentes préparent un repas en plein air" loading="lazy" width="900" height="506" />
+            <div class="at-body"><p class="at-tag"><svg class="ic"><use href="#i-chef"/></svg> 4 résidents</p><h3>Cuisine solidaire</h3><p>Les légumes de la ferme deviennent des repas pour l'équipe et des plats à emporter.</p><button class="link-btn" type="button" data-atelier="cuisine">Découvrir l'atelier <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+          </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- PROGRAMME QUOTIDIEN -->
-  <section class="section" id="programme">
-    <div class="wrap">
-      <div class="grid cols-2">
-        <div>
-          <p class="eyebrow">Une journée à la ferme</p>
-          <h2>Un rythme qui remet debout</h2>
-          <p>La régularité est thérapeutique. Chaque journée mêle travail, apprentissage, temps collectif et accompagnement individuel — un cadre qui redonne des repères et de la fierté.</p>
-          <p class="muted">Exemple de programme type, adapté aux saisons et aux projets de chacun.</p>
-        </div>
-        <div>
-          <ul class="timeline">
-            <li><span class="t">6 h 30</span><span><b>Lever &amp; petit-déjeuner commun</b><br><span class="muted">Ouverture de la journée, répartition des tâches.</span></span></li>
-            <li><span class="t">7 h 30</span><span><b>Travaux de la ferme</b><br><span class="muted">Maraîchage, soin des animaux, entretien des espaces.</span></span></li>
-            <li><span class="t">12 h 00</span><span><b>Repas préparé par l'atelier cuisine</b></span></li>
-            <li><span class="t">14 h 00</span><span><b>Formation &amp; certification</b><br><span class="muted">Modules pratiques et théoriques.</span></span></li>
-            <li><span class="t">17 h 00</span><span><b>Mentorat &amp; suivi individuel</b></span></li>
-            <li><span class="t">19 h 00</span><span><b>Temps collectif</b><br><span class="muted">Parole, projets, moments de vie partagés.</span></span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- TÉMOIGNAGES -->
-  <section class="section" style="background:var(--forest);color:#eef3ea" id="temoignages">
-    <div class="wrap">
-      <p class="eyebrow" style="color:var(--wheat)">Des vies transformées</p>
-      <h2 style="color:#fff">Ils sont passés par la ferme</h2>
-      <p style="max-width:60ch;color:#dbe6db">Espace prévu pour des témoignages avec photos et courtes vidéos des résidents dont la vie a été transformée par le programme.</p>
-      <div class="quotes" style="margin-top:1.8rem">
-        <blockquote>
-          <p>« En sortant, je n'avais nulle part où aller. Ici, j'ai appris un métier et j'ai retrouvé une raison de me lever. Aujourd'hui je travaille dans une exploitation. »</p>
-          <div class="who"><span class="av" aria-hidden="true"></span><span><b>Marc, 38 ans</b><span>Ancien résident — 2024</span></span></div>
-        </blockquote>
-        <blockquote>
-          <p>« La ferme ne m'a pas jugée. On m'a fait confiance, on m'a formée. J'ai repris confiance en moi et j'ai un logement stable depuis. »</p>
-          <div class="who"><span class="av" aria-hidden="true"></span><span><b>Awa, 31 ans</b><span>Ancienne résidente — 2023</span></span></div>
-        </blockquote>
-      </div>
-      <p style="margin-top:1.8rem"><a class="btn btn-light" href="#temoignages">Voir tous les témoignages</a></p>
-    </div>
-  </section>
-
-  <!-- CALENDRIER -->
-  <section class="section" id="evenements">
-    <div class="wrap">
-      <div class="grid cols-2" style="align-items:end">
-        <div>
-          <p class="eyebrow">Toujours visible pour nos donateurs</p>
-          <h2>Prochains événements</h2>
-          <p>Journées portes ouvertes, ateliers et remises de diplômes. Ce calendrier est <b>modifiable par l'équipe sans coder</b>.</p>
-        </div>
-        <div style="text-align:right"><a class="btn btn-ghost" href="#evenements">Voir le calendrier complet</a></div>
-      </div>
-      <div class="cal" style="margin-top:1.6rem">
-        <div class="event">
-          <div class="date"><div class="d">14</div><div class="m">Août</div></div>
-          <div><span class="tag">Portes ouvertes</span><b>Visite de la ferme &amp; rencontre des résidents</b><div class="muted">10 h – 16 h · Sur inscription</div></div>
-          <a class="btn btn-primary" href="#benevolat">S'inscrire</a>
-        </div>
-        <div class="event">
-          <div class="date"><div class="d">02</div><div class="m">Sept</div></div>
-          <div><span class="tag">Atelier</span><b>Initiation au maraîchage biologique</b><div class="muted">14 h – 17 h · Places limitées</div></div>
-          <a class="btn btn-primary" href="#benevolat">S'inscrire</a>
-        </div>
-        <div class="event">
-          <div class="date"><div class="d">21</div><div class="m">Sept</div></div>
-          <div><span class="tag">Cérémonie</span><b>Remise de diplômes — Promotion 2026</b><div class="muted">17 h · Ouvert aux familles et donateurs</div></div>
-          <a class="btn btn-primary" href="#benevolat">S'inscrire</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- DONS + BÉNÉVOLAT -->
-  <section class="section" style="background:var(--cream-2)">
-    <div class="wrap">
-      <div class="split">
-        <!-- DONS -->
-        <div class="panel donate" id="dons">
-          <p class="eyebrow" style="color:var(--wheat)">Votre soutien change une vie</p>
-          <h2>Faire un don</h2>
-          <p>Chaque don finance un logement, un repas, une formation. Ponctuel ou mensuel, il reconstruit un avenir.</p>
-          <div class="toggle" role="group" aria-label="Fréquence du don">
-            <button type="button" class="active" data-freq>Ponctuel</button>
-            <button type="button" data-freq>Mensuel</button>
+    <!-- Collecte -->
+    <section class="section" id="collecte">
+      <div class="wrap campaign">
+        <img class="camp-img" src="img/serre.webp" alt="Intérieur d'une serre tunnel avec de jeunes cultures" loading="lazy" width="1200" height="787" />
+        <div class="camp-body">
+          <p class="camp-tag">Collecte en cours</p>
+          <h2 class="h2">Construire une nouvelle serre</h2>
+          <p class="lead">Avec une serre de 400 m², nous cultivons toute l'année, même pendant les grosses pluies. C'est trois récoltes au lieu de deux, et six résidents de plus accueillis chaque année.</p>
+          <div class="gauge" role="img" id="campGauge" aria-label="Collecte en cours"><span id="campBar"></span></div>
+          <div class="camp-stats">
+            <div><b id="campSum">18 450 €</b><span>collectés sur 25 000 €</span></div>
+            <div><b id="campDonors">214</b><span>donateurs</span></div>
+            <div><b id="campDays">23</b><span>jours restants</span></div>
           </div>
-          <div class="amounts" role="group" aria-label="Montant du don">
-            <button type="button">25 €</button>
-            <button type="button" class="active">50 €</button>
-            <button type="button">100 €</button>
-            <button type="button">Autre</button>
+          <div class="camp-cta">
+            <button class="btn btn-leaf" type="button" data-don="50">Contribuer à la serre</button>
+            <button class="btn btn-ghost" type="button" data-share><svg class="ic"><use href="#i-share"/></svg> Partager la collecte</button>
           </div>
-          <a class="btn btn-primary" href="#" style="width:100%;justify-content:center">Donner en sécurité →</a>
-          <p style="font-size:.82rem;color:#cfe0cf;margin-top:.9rem;margin-bottom:0">Paiement sécurisé via Stripe / PayPal · Dons récurrents disponibles · Reçu fiscal automatique.</p>
         </div>
-        <!-- BÉNÉVOLAT -->
-        <div class="panel volunteer" id="benevolat">
-          <p class="eyebrow">Donnez de votre temps</p>
-          <h2>Devenir bénévole</h2>
-          <p class="muted">Vos coordonnées sont transmises automatiquement à notre liste (Mailchimp) — aucune saisie manuelle pour l'équipe.</p>
-          <form onsubmit="event.preventDefault();this.querySelector('.ok').hidden=false;">
-            <div class="field"><label for="v-name">Nom complet</label><input id="v-name" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="v-mail">Adresse e-mail</label><input id="v-mail" type="email" autocomplete="email" required></div>
-            <div class="field"><label for="v-int">Domaine qui vous intéresse</label>
-              <select id="v-int"><option>Travaux de la ferme</option><option>Formation / mentorat</option><option>Événements</option><option>Communication</option></select></div>
-            <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Rejoindre l'équipe bénévole</button>
-            <p class="ok muted" hidden style="margin-top:.8rem;color:var(--forest);font-weight:700">Merci ! (démo — l'inscription serait envoyée à Mailchimp.)</p>
+      </div>
+    </section>
+
+    <!-- Agir -->
+    <section class="section tint" id="agir">
+      <div class="wrap">
+        <div class="sec-head center">
+          <h2 class="h2">Agir avec nous</h2>
+          <p class="lead">Un don, quelques heures de votre temps : chaque geste compte pour un parcours.</p>
+        </div>
+        <div class="agir">
+          <form class="card give" id="give" aria-labelledby="giveTitle">
+            <h3 id="giveTitle"><svg class="ic"><use href="#i-heart"/></svg> Faire un don</h3>
+            <div class="seg" role="group" aria-label="Fréquence du don">
+              <button type="button" class="seg-btn is-on" data-freq="once" aria-pressed="true">Une fois</button>
+              <button type="button" class="seg-btn" data-freq="month" aria-pressed="false">Chaque mois</button>
+            </div>
+            <div class="amounts" id="amounts"></div>
+            <label class="f other"><span>Autre montant</span><span class="input-eur"><input type="number" id="giveOther" min="5" max="10000" inputmode="numeric" placeholder="Montant libre" /><i>€</i></span></label>
+            <div class="impact-box" aria-live="polite">
+              <p class="ib-main" id="giveImpact"></p>
+              <p class="ib-tax" id="giveTax"></p>
+            </div>
+            <button class="btn btn-sun btn-block" type="submit" id="giveBtn">Donner 50 €</button>
+            <p class="fine"><svg class="ic"><use href="#i-lock"/></svg> Paiement sécurisé par carte, PayPal ou Mobile Money. Reçu fiscal envoyé par e-mail.</p>
           </form>
+
+          <div class="card vol" id="benevole">
+            <h3><svg class="ic"><use href="#i-users"/></svg> Devenir bénévole</h3>
+            <ol class="steps" aria-label="Étapes de l'inscription">
+              <li class="is-on" data-s="1">Vos envies</li><li data-s="2">Disponibilités</li><li data-s="3">Coordonnées</li>
+            </ol>
+            <form id="volForm" novalidate>
+              <fieldset class="vstep" data-step="1">
+                <legend>Où aimeriez-vous donner un coup de main&nbsp;?</legend>
+                <div class="pick" id="volWish">
+                  <label><input type="checkbox" value="Maraîchage" /><span>Maraîchage</span></label>
+                  <label><input type="checkbox" value="Menuiserie" /><span>Menuiserie</span></label>
+                  <label><input type="checkbox" value="Cuisine" /><span>Cuisine</span></label>
+                  <label><input type="checkbox" value="Accompagnement" /><span>Accompagnement des résidents</span></label>
+                  <label><input type="checkbox" value="Communication" /><span>Communication</span></label>
+                  <label><input type="checkbox" value="Événements" /><span>Événements</span></label>
+                </div>
+              </fieldset>
+              <fieldset class="vstep" data-step="2" hidden>
+                <legend>Quand êtes-vous disponible&nbsp;?</legend>
+                <div class="pick days" id="volDays">
+                  <label><input type="checkbox" value="lundi" /><span>Lun</span></label><label><input type="checkbox" value="mardi" /><span>Mar</span></label><label><input type="checkbox" value="mercredi" /><span>Mer</span></label><label><input type="checkbox" value="jeudi" /><span>Jeu</span></label><label><input type="checkbox" value="vendredi" /><span>Ven</span></label><label><input type="checkbox" value="samedi" /><span>Sam</span></label><label><input type="checkbox" value="dimanche" /><span>Dim</span></label>
+                </div>
+                <label class="f"><span>À quel rythme&nbsp;?</span><select id="volFreq"><option>Une demi-journée par semaine</option><option>Une journée par mois</option><option>Ponctuellement, pour les événements</option></select></label>
+              </fieldset>
+              <fieldset class="vstep" data-step="3" hidden>
+                <legend>Comment vous joindre&nbsp;?</legend>
+                <div class="row2">
+                  <label class="f"><span>Prénom et nom</span><input id="volName" autocomplete="name" /></label>
+                  <label class="f"><span>Téléphone</span><input id="volTel" type="tel" autocomplete="tel" /></label>
+                </div>
+                <label class="f"><span>E-mail</span><input id="volMail" type="email" autocomplete="email" /></label>
+                <label class="f"><span>Un mot sur vous (facultatif)</span><textarea id="volMsg" rows="3" placeholder="Votre métier, ce qui vous amène…"></textarea></label>
+              </fieldset>
+              <p class="err" id="volErr" hidden></p>
+              <div class="vnav">
+                <button class="btn btn-ghost" type="button" id="volBack" aria-label="Retour" hidden><svg class="ic"><use href="#i-left"/></svg><span class="bk-txt">Retour</span></button>
+                <button class="btn btn-leaf" type="submit" id="volNext">Continuer <svg class="ic"><use href="#i-arrow"/></svg></button>
+              </div>
+            </form>
+            <div class="vol-done" id="volDone" hidden></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- BOUTIQUE FUTURE -->
-  <section class="section" id="boutique">
-    <div class="wrap">
-      <div class="future">
-        <div>
-          <span class="pill">Extension future</span>
-          <h3 style="margin:.6rem 0 .2rem">Une boutique d'artisanat solidaire</h3>
-          <p class="muted" style="margin:0">Les créations des résidents (bois, poterie, produits de la ferme) seront vendues en ligne — pensé pour s'ajouter au site <b>sans refonte</b>, une fois la vitrine principale stable.</p>
+    <!-- Témoignages -->
+    <section class="section voices">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2">Ils sont passés par la ferme.</h2>
         </div>
-        <a class="btn btn-ghost" href="#dons">En savoir plus</a>
+        <div class="quotes">
+          <figure class="quote"><img src="img/temoin-1.webp" alt="Portrait de Moussa" loading="lazy" width="240" height="240" /><blockquote>« En sortant, personne ne voulait de moi. Ici, on m'a confié des outils dès le premier jour. Aujourd'hui je suis chef d'équipe dans une entreprise de paysagisme. »</blockquote><figcaption><b>Moussa, 34 ans</b>Résident en 2023, paysagiste</figcaption></figure>
+          <figure class="quote"><img src="img/temoin-2.webp" alt="Portrait d'Awa" loading="lazy" width="240" height="240" /><blockquote>« J'ai appris à cultiver, mais surtout à me lever chaque matin pour quelque chose. J'ai ouvert mon propre stand de légumes au marché l'an dernier. »</blockquote><figcaption><b>Awa, 29 ans</b>Résidente en 2024, maraîchère</figcaption></figure>
+          <figure class="quote"><img src="img/temoin-3.webp" alt="Portrait d'Ibrahim" loading="lazy" width="240" height="240" /><blockquote>« J'avais cinquante ans et plus rien. La menuiserie m'a rendu ma fierté. Je reviens chaque samedi, comme bénévole, pour les nouveaux. »</blockquote><figcaption><b>Ibrahim, 53 ans</b>Résident en 2022, bénévole</figcaption></figure>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- APPEL FINAL -->
-  <section class="section" style="text-align:center;background:linear-gradient(160deg,#2f5d3a,#22432c);color:#eef3ea">
-    <div class="wrap">
-      <h2 style="color:#fff">Ensemble, faisons de la libération un vrai départ.</h2>
-      <p style="max-width:56ch;margin:0 auto 1.6em;color:#dbe6db">Un don, quelques heures de bénévolat, une visite : chaque geste compte pour reconstruire une vie.</p>
-      <div style="display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap">
-        <a class="btn btn-primary" href="#dons">Faire un don</a>
-        <a class="btn btn-light" href="#benevolat">Devenir bénévole</a>
+    <!-- Galerie -->
+    <section class="section" id="galerie">
+      <div class="wrap">
+        <div class="sec-head row">
+          <h2 class="h2">La vie à la ferme</h2>
+          <div class="filters" id="galFilters" role="group" aria-label="Filtrer les photos"></div>
+        </div>
+        <div class="gallery" id="gallery"></div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
 
-<footer class="site">
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <a class="brand" href="#" style="color:#fff"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#c9a24b"/><path d="M24 11c6 5 9 9 9 15a9 9 0 1 1-18 0c0-6 3-10 9-15z" fill="#22432c"/></svg><b style="color:#fff">La Ferme Renaissance</b></a>
-        <p style="margin-top:1rem;max-width:40ch;color:#c8d6c8">Logement, formation et communauté pour reconstruire une vie après la prison.</p>
+    <!-- Événements -->
+    <section class="section tint" id="evenements">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 class="h2">Prochains rendez-vous</h2>
+          <p class="lead">Venez rencontrer les résidents, acheter des légumes ou mettre la main à la pâte.</p>
+        </div>
+        <div class="events" id="events"></div>
       </div>
-      <div>
-        <h4>Naviguer</h4>
-        <ul>
-          <li><a href="#mission">Mission</a></li>
-          <li><a href="#programme">Programme</a></li>
-          <li><a href="#temoignages">Témoignages</a></li>
-          <li><a href="#evenements">Événements</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Agir</h4>
-        <ul>
-          <li><a href="#dons">Faire un don</a></li>
-          <li><a href="#benevolat">Devenir bénévole</a></li>
-          <li><a href="#boutique">Boutique (bientôt)</a></li>
-          <li><a href="#evenements">Portes ouvertes</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="copyright">
-      <span>© 2026 La Ferme Renaissance — Maquette de démonstration.</span>
-      <span>Conception &amp; développement : proposition freelance.</span>
-    </div>
-  </div>
-</footer>
+    </section>
 
-<script>
-  // Interactions de démo (montants / fréquence)
-  document.querySelectorAll('.amounts').forEach(function(g){
-    g.addEventListener('click',function(e){
-      var b=e.target.closest('button'); if(!b)return;
-      g.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});
-      b.classList.add('active');
-    });
-  });
-  document.querySelectorAll('.toggle').forEach(function(g){
-    g.addEventListener('click',function(e){
-      var b=e.target.closest('button'); if(!b)return;
-      g.querySelectorAll('button').forEach(function(x){x.classList.remove('active')});
-      b.classList.add('active');
-    });
-  });
-</script>
+    <!-- Paniers et nouvelles -->
+    <section class="section">
+      <div class="wrap shop">
+        <div class="card basket">
+          <div class="b-ico"><svg class="ic"><use href="#i-basket"/></svg></div>
+          <h3>Le panier de la semaine</h3>
+          <p>Légumes de saison récoltés le matin même, à retirer à la ferme le vendredi. Vos achats paient une partie des salaires des résidents.</p>
+          <div class="sizes" role="radiogroup" aria-label="Taille du panier">
+            <label><input type="radio" name="size" value="Petit panier" data-price="12" checked /><span><b>Petit</b>2 personnes · 12 €</span></label>
+            <label><input type="radio" name="size" value="Panier familial" data-price="20" /><span><b>Familial</b>4 à 5 personnes · 20 €</span></label>
+          </div>
+          <button class="btn btn-leaf" type="button" id="basketBtn">Réserver pour vendredi</button>
+        </div>
+        <form class="card news" id="news" novalidate>
+          <div class="b-ico"><svg class="ic"><use href="#i-mail"/></svg></div>
+          <h3>Les nouvelles de la ferme</h3>
+          <p>Une lettre par mois : les récoltes, les parcours, les rendez-vous. Pas plus.</p>
+          <label class="f"><span>Votre e-mail</span><input type="email" id="newsMail" autocomplete="email" placeholder="vous@exemple.com" /></label>
+          <button class="btn btn-ghost" type="submit">M'abonner</button>
+          <p class="ok" id="newsOk" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div><a class="logo logo-light" href="#accueil"><span class="logo-mark"><svg class="ic"><use href="#i-sprout"/></svg></span><span>La Ferme<br />Renaissance</span></a><p>Association loi 1901 reconnue d'intérêt général. Vos dons ouvrent droit à une réduction d'impôt.</p></div>
+      <div><h4>Nous trouver</h4><p>Ferme ouverte du lundi au samedi, de 8 h à 17 h. Visites sur rendez-vous.</p></div>
+      <div><h4>Agir</h4><a href="#agir">Faire un don</a><a href="#benevole">Devenir bénévole</a><a href="#evenements">Événements</a></div>
+      <div><h4>Démo</h4><p>Site imaginé et réalisé par SIPA Tech Solutions. Association, personnes et chiffres sont fictifs.</p></div>
+    </div>
+  </footer>
+
+  <!-- Don en trois étapes -->
+  <dialog class="modal" id="don" aria-labelledby="donTitle">
+    <button class="m-close" type="button" data-close aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="m-head">
+      <h2 id="donTitle">Faire un don</h2>
+      <ol class="steps" id="donSteps" aria-label="Étapes du don"><li class="is-on">Montant</li><li>Coordonnées</li><li>Paiement</li></ol>
+    </div>
+    <form id="donForm" novalidate>
+      <div class="dstep" data-d="1">
+        <div class="seg" role="group" aria-label="Fréquence du don">
+          <button type="button" class="seg-btn is-on" data-dfreq="once" aria-pressed="true">Une fois</button>
+          <button type="button" class="seg-btn" data-dfreq="month" aria-pressed="false">Chaque mois</button>
+        </div>
+        <div class="amounts" id="donAmounts"></div>
+        <label class="f other"><span>Autre montant</span><span class="input-eur"><input type="number" id="donOther" min="5" max="10000" inputmode="numeric" placeholder="Montant libre" /><i>€</i></span></label>
+        <div class="impact-box" aria-live="polite"><p class="ib-main" id="donImpact"></p><p class="ib-tax" id="donTax"></p></div>
+      </div>
+      <div class="dstep" data-d="2" hidden>
+        <div class="row2">
+          <label class="f"><span>Prénom</span><input id="dFirst" autocomplete="given-name" /></label>
+          <label class="f"><span>Nom</span><input id="dLast" autocomplete="family-name" /></label>
+        </div>
+        <label class="f"><span>E-mail, pour votre reçu</span><input id="dMail" type="email" autocomplete="email" /></label>
+        <label class="check"><input type="checkbox" id="dReceipt" checked /> Je souhaite un reçu fiscal (adresse en France)</label>
+        <div class="row2" id="dAddr">
+          <label class="f"><span>Adresse</span><input id="dStreet" autocomplete="street-address" /></label>
+          <label class="f"><span>Code postal et ville</span><input id="dCity" autocomplete="address-level2" /></label>
+        </div>
+        <label class="check"><input type="checkbox" id="dNews" /> Recevoir les nouvelles de la ferme, une fois par mois</label>
+      </div>
+      <div class="dstep" data-d="3" hidden>
+        <p class="m-label">Moyen de paiement</p>
+        <div class="pay" role="radiogroup" aria-label="Moyen de paiement">
+          <label><input type="radio" name="pay" value="Carte bancaire" checked /><span><svg class="ic"><use href="#i-card"/></svg><b>Carte bancaire</b></span></label>
+          <label><input type="radio" name="pay" value="PayPal" /><span><svg class="ic"><use href="#i-wallet"/></svg><b>PayPal</b></span></label>
+          <label><input type="radio" name="pay" value="Mobile Money" /><span><svg class="ic"><use href="#i-phone"/></svg><b>Mobile Money</b></span></label>
+        </div>
+        <ul class="recap" id="donRecap"></ul>
+        <p class="sim"><svg class="ic"><use href="#i-lock"/></svg> Démo : sur le vrai site, vous seriez redirigé vers la page sécurisée de votre banque, de PayPal ou de votre opérateur. Ici, rien n'est débité.</p>
+      </div>
+      <p class="err" id="donErr" hidden></p>
+      <div class="m-nav">
+        <button class="btn btn-ghost" type="button" id="donBack" aria-label="Retour" hidden><svg class="ic"><use href="#i-left"/></svg><span class="bk-txt">Retour</span></button>
+        <button class="btn btn-sun" type="submit" id="donNext">Continuer <svg class="ic"><use href="#i-arrow"/></svg></button>
+      </div>
+    </form>
+    <div class="m-done" id="donDone" hidden></div>
+  </dialog>
+
+  <!-- Détail d'un atelier -->
+  <dialog class="modal modal-lg" id="atelier" aria-labelledby="atTitle">
+    <button class="m-close" type="button" data-close aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
+    <div class="at-detail">
+      <img id="atImg" alt="" />
+      <div class="at-text">
+        <p class="at-tag" id="atTag"></p>
+        <h2 id="atTitle"></h2>
+        <p id="atDesc"></p>
+        <h3>Ce que les résidents apprennent</h3>
+        <ul class="ticks" id="atLearn"></ul>
+        <ul class="at-facts" id="atFacts"></ul>
+        <blockquote class="at-quote" id="atQuote"></blockquote>
+        <div class="at-cta"><button class="btn btn-sun" type="button" data-don="50">Soutenir cet atelier</button><button class="btn btn-ghost" type="button" data-vol>Y donner un coup de main</button></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Inscription à un événement -->
+  <dialog class="modal" id="ev" aria-labelledby="evTitle">
+    <button class="m-close" type="button" data-close aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
+    <form class="m-body" id="evForm" novalidate>
+      <p class="m-kicker" id="evDate"></p>
+      <h2 id="evTitle"></h2>
+      <p id="evDesc" class="m-sub"></p>
+      <div class="row2">
+        <label class="f"><span>Prénom et nom</span><input id="evName" autocomplete="name" /></label>
+        <label class="f"><span>E-mail</span><input id="evMail" type="email" autocomplete="email" /></label>
+      </div>
+      <div class="f"><span>Nombre de personnes</span>
+        <div class="stepper"><button type="button" data-ppl="-1" aria-label="Une personne de moins"><svg class="ic"><use href="#i-minus"/></svg></button><output id="evPpl">1</output><button type="button" data-ppl="1" aria-label="Une personne de plus"><svg class="ic"><use href="#i-plus"/></svg></button></div>
+      </div>
+      <p class="m-sub" id="evLeft"></p>
+      <button class="btn btn-leaf btn-block" type="submit">Confirmer mon inscription</button>
+    </form>
+    <div class="m-done" id="evDone" hidden></div>
+  </dialog>
+
+  <!-- Photo plein écran -->
+  <dialog class="lightbox" id="lightbox" aria-label="Photo en plein écran">
+    <figure><img id="lbImg" alt="" /><figcaption id="lbCap"></figcaption></figure>
+    <button class="lb-btn lb-close" type="button" data-lb="close" aria-label="Fermer"><svg class="ic"><use href="#i-x"/></svg></button>
+    <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="Photo précédente"><svg class="ic"><use href="#i-left"/></svg></button>
+    <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="Photo suivante"><svg class="ic"><use href="#i-right"/></svg></button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
 </body>
 </html>
