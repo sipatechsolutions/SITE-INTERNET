@@ -1,269 +1,306 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Nimbus — Tableau de bord analytique (démo)</title>
-<meta name="robots" content="noindex" />
-<style>
-  @font-face{font-family:'Sora';src:url('../assets/fonts/sora.woff2') format('woff2');font-weight:100 800;font-display:swap}
-  @font-face{font-family:'Manrope';src:url('../assets/fonts/manrope.woff2') format('woff2');font-weight:200 800;font-display:swap}
-  :root{
-    --bg:#f6f7fb;--card:#ffffff;--ink:#161a2b;--soft:#6b7385;--faint:#9aa1b2;
-    --line:#e9ebf1;--accent:#5b5bd6;--accent-s:#eceafc;--accent2:#12b981;--warn:#f59e0b;--pink:#ec4899;--sky:#3b9be0;
-    --radius:16px;--sh:0 1px 2px rgba(20,26,43,.04),0 8px 24px rgba(20,26,43,.05);
-    --sans:'Manrope',system-ui,sans-serif;--disp:'Sora',system-ui,sans-serif;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:14px;-webkit-font-smoothing:antialiased}
-  .flag{background:#161a2b;color:#c7c5f5;text-align:center;font-size:12.5px;font-weight:600;padding:7px}
-  .app{display:grid;grid-template-columns:248px 1fr;min-height:100vh}
-  /* sidebar */
-  .side{background:var(--card);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
-  .logo{display:flex;align-items:center;gap:11px;padding:6px 10px 20px;font-family:var(--disp);font-weight:800;font-size:19px}
-  .logo .m{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6366f1,#5b5bd6);display:grid;place-items:center;color:#fff}
-  .navlbl{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:14px 12px 6px}
-  .nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:10px;color:var(--soft);font-weight:600;text-decoration:none}
-  .nav a svg{width:19px;height:19px}
-  .nav a:hover{background:var(--bg);color:var(--ink)}
-  .nav a.active{background:var(--accent-s);color:var(--accent)}
-  .side .up{margin-top:auto;background:linear-gradient(160deg,#5b5bd6,#4442b8);color:#fff;border-radius:14px;padding:16px}
-  .side .up h4{font-family:var(--disp);font-size:14px}.side .up p{font-size:12px;color:#d7d6f6;margin:4px 0 12px}
-  .side .up button{width:100%;background:#fff;color:#4442b8;border:0;padding:9px;border-radius:9px;font-weight:700;font-family:var(--sans);cursor:pointer}
-  /* main */
-  .main{padding:22px 26px 40px;min-width:0}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px;flex-wrap:wrap}
-  .top h1{font-family:var(--disp);font-size:23px}.top .sub{color:var(--soft);font-size:13px;margin-top:2px}
-  .top-r{display:flex;align-items:center;gap:12px}
-  .search{position:relative}
-  .search input{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px 9px 34px;font:inherit;width:200px}
-  .search input:focus{outline:none;border-color:var(--accent)}
-  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;color:var(--faint)}
-  .icon-btn{position:relative;width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer;color:var(--soft)}
-  .icon-btn svg{width:19px;height:19px}
-  .icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--pink);border:2px solid var(--card)}
-  .avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#5b5bd6,#ec4899);color:#fff;display:grid;place-items:center;font-weight:700;font-family:var(--disp)}
-  .notif{position:absolute;right:0;top:48px;width:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:8px;z-index:50;display:none}
-  .notif.open{display:block}
-  .notif h4{font-size:13px;padding:8px 10px;color:var(--soft)}
-  .notif .item{display:flex;gap:10px;padding:10px;border-radius:10px}
-  .notif .item:hover{background:var(--bg)}
-  .notif .item .d{width:9px;height:9px;border-radius:50%;margin-top:4px;flex:0 0 auto}
-  .notif .item b{font-size:13px}.notif .item span{font-size:12px;color:var(--soft)}
-  /* kpi */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:16px}
-  @media(max-width:1050px){.kpis{grid-template-columns:repeat(2,1fr)}}
-  .kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--sh)}
-  .kpi .h{display:flex;justify-content:space-between;align-items:center;color:var(--soft);font-size:12.5px;font-weight:600}
-  .kpi .ic{width:34px;height:34px;border-radius:9px;display:grid;place-items:center}
-  .kpi .ic svg{width:17px;height:17px}
-  .kpi .v{font-family:var(--disp);font-weight:800;font-size:27px;margin:10px 0 4px}
-  .kpi .delta{font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px}
-  .up-c{color:var(--accent2)}.down-c{color:var(--pink)}
-  .kpi .spark{margin-top:10px}
-  /* grid */
-  .row{display:grid;gap:16px;margin-bottom:16px}
-  .r1{grid-template-columns:1.7fr 1fr}
-  .r2{grid-template-columns:1fr 1fr}
-  @media(max-width:1050px){.r1,.r2{grid-template-columns:1fr}}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:var(--sh)}
-  .card .ch{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
-  .card h3{font-family:var(--disp);font-size:16px}
-  .card .cs{font-size:12.5px;color:var(--soft)}
-  .tabs{display:flex;gap:4px;background:var(--bg);padding:3px;border-radius:9px}
-  .tabs button{border:0;background:none;padding:6px 12px;border-radius:7px;font:inherit;font-weight:600;font-size:12.5px;color:var(--soft);cursor:pointer}
-  .tabs button.on{background:var(--card);color:var(--accent);box-shadow:0 1px 3px rgba(0,0,0,.06)}
-  .bignum{font-family:var(--disp);font-weight:800;font-size:26px;margin:8px 0 2px}
-  /* legend */
-  .legend{display:flex;flex-direction:column;gap:12px}
-  .legend .li{display:flex;align-items:center;justify-content:space-between;font-size:13px}
-  .legend .li .lft{display:flex;align-items:center;gap:9px;color:var(--soft)}
-  .legend .li .sw{width:10px;height:10px;border-radius:3px}
-  .legend .li b{font-family:var(--disp)}
-  /* bars */
-  .bars{display:flex;align-items:flex-end;gap:14px;height:180px;padding-top:10px}
-  .bars .b{flex:1;display:flex;flex-direction:column;align-items:center;gap:8px;height:100%;justify-content:flex-end}
-  .bars .b .bar{width:60%;max-width:34px;border-radius:7px 7px 0 0;background:linear-gradient(180deg,#6366f1,#5b5bd6);transition:transform .15s;position:relative}
-  .bars .b:hover .bar{transform:scaleY(1.03);transform-origin:bottom;filter:brightness(1.08)}
-  .bars .b .bar .tip{position:absolute;top:-26px;left:50%;transform:translateX(-50%);background:#161a2b;color:#fff;font-size:11px;padding:3px 7px;border-radius:6px;opacity:0;white-space:nowrap;transition:.15s}
-  .bars .b:hover .bar .tip{opacity:1}
-  .bars .b .lb{font-size:11.5px;color:var(--faint);font-weight:600}
-  /* table */
-  table{width:100%;border-collapse:collapse}
-  th,td{text-align:left;padding:11px 8px;font-size:13px;border-bottom:1px solid var(--line);white-space:nowrap}
-  th{color:var(--faint);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:700}
-  td .cust{display:flex;align-items:center;gap:9px;font-weight:600}
-  td .ci{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:700;font-family:var(--disp)}
-  .badge{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:20px}
-  .b-paid{background:#e7f7f0;color:#0f9d6b}.b-pend{background:#fef3e2;color:#b7791f}.b-fail{background:#fde8ef;color:#d6336c}
-  .tsearch{border:1px solid var(--line);border-radius:9px;padding:8px 11px;font:inherit;width:180px}
-  .tsearch:focus{outline:none;border-color:var(--accent)}
-  @media(max-width:760px){.app{grid-template-columns:1fr}.side{display:none}}
-  .fadein{animation:fade .5s ease both}
-  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-</style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nimbus — Tableau de bord des ventes (démo)</title>
+  <meta name="description" content="Démo SIPA Tech Solutions : tableau de bord e-commerce avec graphiques interactifs, commandes, stocks, clients, recherche rapide et mode sombre." />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light dark" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23257de0'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='none' stroke='%23fff' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin />
+  <script>try { var t = localStorage.getItem('nimbus-theme'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+  <link rel="stylesheet" href="app.css" />
 </head>
 <body>
-<div class="flag">Tableau de bord de démonstration — conçu et réalisé par Patrick Sipa · SIPA Tech Solutions (données fictives)</div>
-<div class="app">
-  <!-- SIDEBAR -->
-  <aside class="side">
-    <div class="logo"><span class="m"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 18c3-8 13-8 16 0"/><circle cx="12" cy="7" r="2"/></svg></span>Nimbus</div>
-    <div class="navlbl">Menu</div>
-    <nav class="nav">
-      <a href="#" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Tableau de bord</a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>Statistiques</a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11h5M18.5 8.5v5"/></svg>Clients</a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2h-3"/><path d="M8 3v4h8V3"/></svg>Rapports</a>
-    </nav>
-    <div class="navlbl">Général</div>
-    <nav class="nav">
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>Paramètres</a>
-      <a href="#"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Déconnexion</a>
-    </nav>
-    <div class="up"><h4>Passez à Pro</h4><p>Rapports avancés &amp; historique illimité.</p><button>Mettre à niveau</button></div>
-  </aside>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-nimbus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" stroke-width="2.6"/><circle cx="12" cy="12" r="2.6" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><rect width="7" height="9" x="3" y="3" rx="1.5"/><rect width="7" height="5" x="14" y="3" rx="1.5"/><rect width="7" height="9" x="14" y="12" rx="1.5"/><rect width="7" height="5" x="3" y="16" rx="1.5"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M21 4h-7"/><path d="M10 4H3"/><path d="M21 12h-9"/><path d="M8 12H3"/><path d="M21 20h-5"/><path d="M12 20H3"/><path d="M14 2v4"/><path d="M8 10v4"/><path d="M16 18v4"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-updown" viewBox="0 0 24 24"><path d="m7 15 5 5 5-5"/><path d="m7 9 5-5 5 5"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+      <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+      <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+      <symbol id="i-xc" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92Z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01Z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0Z"/></symbol>
+      <symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></symbol>
+      <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7Z"/></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></symbol>
+      <symbol id="i-table" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/><path d="M12 3v18"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></symbol>
+      <symbol id="i-enter" viewBox="0 0 24 24"><path d="M20 4v7a4 4 0 0 1-4 4H4"/><path d="m9 10-5 5 5 5"/></symbol>
+    </defs>
+  </svg>
 
-  <!-- MAIN -->
-  <main class="main">
-    <div class="top">
-      <div><h1>Tableau de bord</h1><div class="sub">Bon retour, Patrick — voici votre vue d'ensemble.</div></div>
-      <div class="top-r">
-        <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input placeholder="Rechercher…"></div>
-        <div class="icon-btn" id="bell"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="dot"></span>
-          <div class="notif" id="notif">
-            <h4>Notifications</h4>
-            <div class="item"><span class="d" style="background:#12b981"></span><div><b>Nouvelle commande n°1043</b><span>Sandrine a commandé pour 240 000 F · il y a 2 min</span></div></div>
-            <div class="item"><span class="d" style="background:#5b5bd6"></span><div><b>Pic de trafic</b><span>+32 % de visiteurs aujourd'hui · il y a 1 h</span></div></div>
-            <div class="item"><span class="d" style="background:#f59e0b"></span><div><b>Paiement en attente</b><span>Facture n°980 en attente · il y a 3 h</span></div></div>
+  <div class="demo-bar" role="note">
+    <a class="db-back" href="../#demos" target="_top">← SIPA Tech Solutions</a>
+    <span class="db-text">Application de démonstration · boutique, commandes et clients fictifs</span>
+    <a class="db-cta" data-wa="Bonjour SIPA, j'ai vu la démo Nimbus et je veux un tableau de bord pour mon activité." href="https://wa.me/237655282559" target="_blank" rel="noopener">Je veux un outil comme celui-ci</a>
+  </div>
+
+  <div class="app">
+    <aside class="side" id="side" aria-label="Menu principal">
+      <div class="brand"><span class="brand-mark"><svg class="ic"><use href="#i-nimbus"/></svg></span>Nimbus<button class="icon-btn side-close" type="button" id="sideClose" aria-label="Fermer le menu"><svg class="ic"><use href="#i-x"/></svg></button></div>
+      <button class="store" type="button" id="storeBtn"><span class="store-mono" aria-hidden="true">MÉ</span><span class="store-txt"><b id="storeName">Maison Ébène</b><small id="storeCity">Douala · Mode et beauté</small></span><svg class="ic"><use href="#i-updown"/></svg></button>
+      <nav class="nav" aria-label="Sections">
+        <a href="#vue-ensemble" data-view="vue-ensemble"><svg class="ic"><use href="#i-home"/></svg><span>Vue d'ensemble</span></a>
+        <a href="#commandes" data-view="commandes"><svg class="ic"><use href="#i-bag"/></svg><span>Commandes</span><b class="nav-count" id="navPending" title="Commandes à traiter"></b></a>
+        <a href="#produits" data-view="produits"><svg class="ic"><use href="#i-box"/></svg><span>Produits</span><b class="nav-count is-warn" id="navLow" title="Produits à réapprovisionner"></b></a>
+        <a href="#clients" data-view="clients"><svg class="ic"><use href="#i-users"/></svg><span>Clients</span></a>
+        <a href="#analyses" data-view="analyses"><svg class="ic"><use href="#i-chart"/></svg><span>Analyses</span></a>
+        <a href="#parametres" data-view="parametres"><svg class="ic"><use href="#i-sliders"/></svg><span>Paramètres</span></a>
+      </nav>
+      <div class="side-foot">
+        <p class="live-state" id="liveState"><i></i><span>Boutique en ligne<small id="liveTxt">Commandes en direct activées</small></span></p>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="side"><svg class="ic"><use href="#i-menu"/></svg></button>
+        <h1 class="page-title" id="pageTitle">Vue d'ensemble</h1>
+        <button class="search-btn" type="button" id="searchBtn" aria-label="Rechercher (Ctrl + K)"><svg class="ic"><use href="#i-search"/></svg><span>Rechercher une commande, un produit…</span><kbd>Ctrl K</kbd></button>
+        <div class="top-actions">
+          <div class="notif-wrap">
+            <button class="icon-btn" type="button" id="bellBtn" aria-label="Notifications" aria-expanded="false" aria-controls="notifPanel"><svg class="ic"><use href="#i-bell"/></svg><span class="bell-count" id="bellCount" hidden></span></button>
+            <div class="notif-panel" id="notifPanel" hidden>
+              <div class="np-head"><b>Notifications</b><button class="link-btn" type="button" id="readAll">Tout marquer comme lu</button></div>
+              <ul class="np-list" id="notifList"></ul>
+            </div>
           </div>
+          <button class="icon-btn" type="button" id="themeBtn" aria-label="Activer le mode sombre"><svg class="ic ic-moon"><use href="#i-moon"/></svg><svg class="ic ic-sun"><use href="#i-sun"/></svg></button>
+          <button class="avatar" type="button" id="meBtn" aria-label="Compte d'Aïcha Nkoulou">AN</button>
         </div>
-        <div class="avatar">P</div>
-      </div>
-    </div>
+      </header>
 
-    <!-- KPIs -->
-    <div class="kpis">
-      <div class="kpi fadein"><div class="h">Chiffre d'affaires <span class="ic" style="background:#eceafc;color:#5b5bd6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div><div class="v">48,3 M F</div><div class="delta up-c">▲ 12,4 % <span style="color:var(--faint);font-weight:600">vs mois dernier</span></div><svg class="spark" width="100%" height="34" viewBox="0 0 200 34" preserveAspectRatio="none"><polyline points="0,26 25,22 50,24 75,16 100,18 125,10 150,13 175,6 200,8" fill="none" stroke="#5b5bd6" stroke-width="2.5"/></svg></div>
-      <div class="kpi fadein"><div class="h">Utilisateurs actifs <span class="ic" style="background:#e7f7f0;color:#12b981"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/></svg></span></div><div class="v">8 942</div><div class="delta up-c">▲ 6,1 % <span style="color:var(--faint);font-weight:600">vs mois dernier</span></div><svg class="spark" width="100%" height="34" viewBox="0 0 200 34" preserveAspectRatio="none"><polyline points="0,20 25,22 50,14 75,18 100,12 125,15 150,9 175,11 200,7" fill="none" stroke="#12b981" stroke-width="2.5"/></svg></div>
-      <div class="kpi fadein"><div class="h">Commandes <span class="ic" style="background:#e6f2fb;color:#3b9be0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M6 6L5 3H2"/></svg></span></div><div class="v">1 204</div><div class="delta up-c">▲ 3,8 % <span style="color:var(--faint);font-weight:600">vs mois dernier</span></div><svg class="spark" width="100%" height="34" viewBox="0 0 200 34" preserveAspectRatio="none"><polyline points="0,14 25,18 50,16 75,20 100,15 125,17 150,12 175,16 200,11" fill="none" stroke="#3b9be0" stroke-width="2.5"/></svg></div>
-      <div class="kpi fadein"><div class="h">Conversion <span class="ic" style="background:#fde8ef;color:#ec4899"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg></span></div><div class="v">3,6 %</div><div class="delta down-c">▼ 0,4 % <span style="color:var(--faint);font-weight:600">vs mois dernier</span></div><svg class="spark" width="100%" height="34" viewBox="0 0 200 34" preserveAspectRatio="none"><polyline points="0,10 25,12 50,9 75,14 100,13 125,17 150,15 175,19 200,18" fill="none" stroke="#ec4899" stroke-width="2.5"/></svg></div>
-    </div>
+      <main class="content" id="content">
+        <!-- Vue d'ensemble -->
+        <section class="view" id="v-vue-ensemble" aria-labelledby="pageTitle">
+          <div class="tip-banner" id="tipBanner" hidden>
+            <svg class="ic"><use href="#i-sparkle"/></svg>
+            <p><b>Bienvenue dans la démo.</b> <span class="tb-desk">Appuyez sur <kbd>Ctrl</kbd> + <kbd>K</kbd> pour retrouver une commande, un produit ou un client.</span><span class="tb-mob">Touchez la loupe pour retrouver une commande, un produit ou un client.</span> Une nouvelle commande arrive toutes les 15 secondes environ.</p>
+            <button class="icon-btn" type="button" id="tipClose" aria-label="Masquer ce message"><svg class="ic"><use href="#i-x"/></svg></button>
+          </div>
+          <div class="filters">
+            <div class="seg" role="group" aria-label="Période">
+              <button type="button" data-period="7j" aria-pressed="false">7 jours</button>
+              <button type="button" data-period="30j" aria-pressed="true">30 jours</button>
+              <button type="button" data-period="12m" aria-pressed="false">12 mois</button>
+            </div>
+            <p class="filters-note" id="periodNote"></p>
+            <button class="btn btn-ghost" type="button" id="exportSummary"><svg class="ic"><use href="#i-download"/></svg><span>Exporter</span></button>
+          </div>
+          <div class="grid">
+            <article class="card card-sales span-8" aria-labelledby="salesTitle">
+              <header class="card-head">
+                <div>
+                  <h2 class="card-title" id="salesTitle">Chiffre d'affaires</h2>
+                  <p class="hero-fig" id="heroFig"></p>
+                  <p class="delta" id="heroDelta"></p>
+                </div>
+                <button class="tbl-btn" type="button" data-table="sales" aria-pressed="false"><svg class="ic"><use href="#i-table"/></svg><span class="tbl-txt">Tableau</span></button>
+              </header>
+              <ul class="legend" id="salesLegend">
+                <li><i class="key-line" style="background: var(--s1)"></i>Cette période</li>
+                <li><i class="key-line" style="background: var(--deemph)"></i>Période précédente</li>
+              </ul>
+              <div class="chart" id="salesChart"></div>
+              <div class="tbl-wrap" id="salesTable" hidden></div>
+            </article>
+            <div class="kpis span-4" id="kpis"></div>
 
-    <!-- ROW 1: area chart + donut -->
-    <div class="row r1">
-      <div class="card">
-        <div class="ch"><div><h3>Évolution du chiffre d'affaires</h3><div class="cs" id="rangeLbl">30 derniers jours</div></div>
-          <div class="tabs"><button data-r="7">7 j</button><button class="on" data-r="30">30 j</button><button data-r="90">90 j</button></div>
-        </div>
-        <div class="bignum" id="revTotal">48 260 000 FCFA</div>
-        <svg width="100%" height="220" viewBox="0 0 700 220" preserveAspectRatio="none" id="areaSvg">
-          <defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5b5bd6" stop-opacity=".28"/><stop offset="1" stop-color="#5b5bd6" stop-opacity="0"/></linearGradient></defs>
-          <line x1="0" y1="55" x2="700" y2="55" stroke="#eef0f5"/><line x1="0" y1="110" x2="700" y2="110" stroke="#eef0f5"/><line x1="0" y1="165" x2="700" y2="165" stroke="#eef0f5"/>
-          <path id="areaFill" fill="url(#ag)" d=""/>
-          <path id="areaLine" fill="none" stroke="#5b5bd6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d=""/>
-        </svg>
-      </div>
-      <div class="card">
-        <div class="ch"><h3>Sources de trafic</h3></div>
-        <div style="display:flex;justify-content:center;margin:6px 0 16px">
-          <svg width="168" height="168" viewBox="0 0 42 42">
-            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#eef0f5" stroke-width="6"/>
-            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#5b5bd6" stroke-width="6" stroke-dasharray="46 54" stroke-dashoffset="25"/>
-            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#12b981" stroke-width="6" stroke-dasharray="27 73" stroke-dashoffset="-21"/>
-            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#f59e0b" stroke-width="6" stroke-dasharray="17 83" stroke-dashoffset="-48"/>
-            <circle cx="21" cy="21" r="15.9" fill="none" stroke="#ec4899" stroke-width="6" stroke-dasharray="10 90" stroke-dashoffset="-65"/>
-            <text x="21" y="20.5" text-anchor="middle" font-size="6" font-weight="700" font-family="Sora" fill="#161a2b">8 942</text>
-            <text x="21" y="26" text-anchor="middle" font-size="2.6" fill="#9aa1b2">visites</text>
-          </svg>
-        </div>
-        <div class="legend">
-          <div class="li"><span class="lft"><span class="sw" style="background:#5b5bd6"></span>Recherche Google</span><b>46 %</b></div>
-          <div class="li"><span class="lft"><span class="sw" style="background:#12b981"></span>Accès direct</span><b>27 %</b></div>
-          <div class="li"><span class="lft"><span class="sw" style="background:#f59e0b"></span>Réseaux sociaux</span><b>17 %</b></div>
-          <div class="li"><span class="lft"><span class="sw" style="background:#ec4899"></span>Sites partenaires</span><b>10 %</b></div>
-        </div>
-      </div>
-    </div>
+            <article class="card span-4 feed-card" aria-labelledby="feedTitle">
+              <header class="card-head"><h2 class="card-title" id="feedTitle">Dernières commandes</h2><span class="live-pill" id="livePill"><i></i>En direct</span></header>
+              <ul class="feed" id="feed"></ul>
+              <a class="card-link" href="#commandes" data-view="commandes">Voir toutes les commandes <svg class="ic"><use href="#i-arrow"/></svg></a>
+            </article>
+            <article class="card span-5" aria-labelledby="topTitle">
+              <header class="card-head"><div><h2 class="card-title" id="topTitle">Meilleures ventes</h2><p class="card-sub">Chiffre d'affaires par produit, en FCFA</p></div></header>
+              <div class="bars" id="topProducts"></div>
+            </article>
+            <article class="card span-3" aria-labelledby="payTitle">
+              <header class="card-head"><div><h2 class="card-title" id="payTitle">Paiements</h2><p class="card-sub">Part des commandes</p></div><button class="tbl-btn" type="button" data-table="pay" aria-pressed="false"><svg class="ic"><use href="#i-table"/></svg><span class="sr-only">Tableau</span></button></header>
+              <div id="payChart"><div class="segbar" id="paySeg"></div><ul class="legend legend-col" id="payLegend"></ul></div>
+              <div class="tbl-wrap" id="payTable" hidden></div>
+            </article>
+          </div>
+        </section>
 
-    <!-- ROW 2: bars + table -->
-    <div class="row r2">
-      <div class="card">
-        <div class="ch"><div><h3>Ventes par catégorie</h3><div class="cs">Ce trimestre</div></div></div>
-        <div class="bars">
-          <div class="b"><div class="bar" style="height:62%"><span class="tip">12,4 M F</span></div><span class="lb">High-tech</span></div>
-          <div class="b"><div class="bar" style="height:84%"><span class="tip">16,8 M F</span></div><span class="lb">Maison</span></div>
-          <div class="b"><div class="bar" style="height:48%"><span class="tip">9,6 M F</span></div><span class="lb">Sport</span></div>
-          <div class="b"><div class="bar" style="height:71%"><span class="tip">14,2 M F</span></div><span class="lb">Mode</span></div>
-          <div class="b"><div class="bar" style="height:38%"><span class="tip">7,5 M F</span></div><span class="lb">Livres</span></div>
-          <div class="b"><div class="bar" style="height:55%"><span class="tip">11,0 M F</span></div><span class="lb">Jouets</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <div class="ch"><h3>Dernières commandes</h3><input class="tsearch" id="tsearch" placeholder="Filtrer par client…"></div>
-        <div style="overflow-x:auto">
-        <table><thead><tr><th>Client</th><th>Montant</th><th>Statut</th></tr></thead><tbody id="tbody"></tbody></table>
-        </div>
-      </div>
-    </div>
-  </main>
-</div>
+        <!-- Commandes -->
+        <section class="view" id="v-commandes" aria-labelledby="pageTitle" hidden>
+          <div class="toolbar">
+            <label class="search-field"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="oSearch" placeholder="N° de commande, client ou ville" aria-label="Rechercher une commande" autocomplete="off" /></label>
+            <div class="chips" id="oChips" role="group" aria-label="Filtrer par statut"></div>
+            <button class="btn btn-ghost tb-end" type="button" id="oExport"><svg class="ic"><use href="#i-download"/></svg><span>Exporter en CSV</span></button>
+          </div>
+          <div class="card table-card">
+            <table class="table" id="oTable">
+              <thead><tr>
+                <th scope="col" data-sort="id"><button class="sort" type="button">Commande</button></th>
+                <th scope="col" class="hide-m" data-sort="date"><button class="sort" type="button">Date</button></th>
+                <th scope="col" class="hide-m" data-sort="client"><button class="sort" type="button">Client</button></th>
+                <th scope="col" class="hide-m">Articles</th>
+                <th scope="col" class="hide-m">Paiement</th>
+                <th scope="col">Statut</th>
+                <th scope="col" class="num" data-sort="total"><button class="sort" type="button">Total</button></th>
+              </tr></thead>
+              <tbody id="oBody"></tbody>
+            </table>
+            <div class="empty" id="oEmpty" hidden><svg class="ic"><use href="#i-search"/></svg><p><b>Aucune commande ne correspond.</b> Essayez un autre nom, un numéro de commande ou retirez le filtre de statut.</p><button class="btn btn-ghost" type="button" id="oClear">Effacer les filtres</button></div>
+            <footer class="pager"><span id="oRange"></span><div class="pager-btns"><button class="icon-btn" type="button" id="oPrev" aria-label="Page précédente"><svg class="ic"><use href="#i-left"/></svg></button><button class="icon-btn" type="button" id="oNext" aria-label="Page suivante"><svg class="ic"><use href="#i-right"/></svg></button></div></footer>
+          </div>
+        </section>
 
-<script>
-  // area chart data (y values 0-100, higher = more)
-  var data={
-    7:[40,55,48,62,58,72,80],
-    30:[30,42,38,55,48,60,52,66,70,64,72,78,74,82,80,86],
-    90:[20,28,34,30,42,38,48,44,54,60,56,64,70,66,74,78,82,88,84,92]
-  };
-  var totals={7:"11 940 000 FCFA",30:"48 260 000 FCFA",90:"142 880 000 FCFA"};
-  var W=700,H=220;
-  function build(vals){
-    var n=vals.length, step=W/(n-1);
-    var pts=vals.map(function(v,i){return [i*step, H-14-(v/100)*(H-40)];});
-    var line=pts.map(function(p,i){return (i?"L":"M")+p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");
-    var fill=line+" L"+W+","+H+" L0,"+H+" Z";
-    document.getElementById('areaLine').setAttribute('d',line);
-    document.getElementById('areaFill').setAttribute('d',fill);
-  }
-  build(data[30]);
-  document.querySelectorAll('.tabs button').forEach(function(b){
-    b.addEventListener('click',function(){
-      document.querySelectorAll('.tabs button').forEach(function(x){x.classList.remove('on')});
-      b.classList.add('on');var r=b.dataset.r;
-      build(data[r]);
-      document.getElementById('revTotal').textContent=totals[r];
-      document.getElementById('rangeLbl').textContent=r+" derniers jours";
-    });
-  });
-  // notifications
-  var bell=document.getElementById('bell'),notif=document.getElementById('notif');
-  bell.addEventListener('click',function(e){e.stopPropagation();notif.classList.toggle('open');});
-  document.addEventListener('click',function(){notif.classList.remove('open');});
-  notif.addEventListener('click',function(e){e.stopPropagation();});
-  // table
-  var orders=[
-    {n:"Sandrine Ngo",a:"240 000 F",s:"paid",c:"#5b5bd6"},
-    {n:"Marc Ebongue",a:"1 120 000 F",s:"paid",c:"#12b981"},
-    {n:"Aïcha Bello",a:"78 500 F",s:"pending",c:"#f59e0b"},
-    {n:"David Fotso",a:"540 000 F",s:"paid",c:"#3b9be0"},
-    {n:"Elena Rossi",a:"310 000 F",s:"failed",c:"#ec4899"},
-    {n:"Kevin Tchana",a:"95 000 F",s:"pending",c:"#6366f1"}
-  ];
-  var badge={paid:['b-paid','Payée'],pending:['b-pend','En attente'],failed:['b-fail','Échouée']};
-  function initials(n){return n.split(' ').map(function(w){return w[0]}).slice(0,2).join('');}
-  function renderT(q){
-    var tb=document.getElementById('tbody');tb.innerHTML='';
-    orders.filter(function(o){return !q||o.n.toLowerCase().includes(q)}).forEach(function(o){
-      var tr=document.createElement('tr');
-      tr.innerHTML='<td><div class="cust"><span class="ci" style="background:'+o.c+'">'+initials(o.n)+'</span>'+o.n+'</div></td>'+
-        '<td style="font-weight:700;font-family:Sora">'+o.a+'</td>'+
-        '<td><span class="badge '+badge[o.s][0]+'">'+badge[o.s][1]+'</span></td>';
-      tb.appendChild(tr);
-    });
-  }
-  renderT('');
-  document.getElementById('tsearch').addEventListener('input',function(){renderT(this.value.trim().toLowerCase());});
-</script>
+        <!-- Produits -->
+        <section class="view" id="v-produits" aria-labelledby="pageTitle" hidden>
+          <div class="toolbar">
+            <label class="search-field"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="pSearch" placeholder="Nom du produit" aria-label="Rechercher un produit" autocomplete="off" /></label>
+            <div class="chips" id="pChips" role="group" aria-label="Filtrer par catégorie"></div>
+            <button class="chip tb-end" type="button" id="pLow" aria-pressed="false"><svg class="ic"><use href="#i-alert"/></svg>À réapprovisionner</button>
+          </div>
+          <div class="card table-card">
+            <table class="table table-products">
+              <thead><tr>
+                <th scope="col">Produit</th>
+                <th scope="col" class="hide-m">Catégorie</th>
+                <th scope="col" class="num">Prix</th>
+                <th scope="col" class="num hide-m">Vendus sur 30 jours</th>
+                <th scope="col" class="num">Stock</th>
+                <th scope="col" class="hide-m">État</th>
+              </tr></thead>
+              <tbody id="pBody"></tbody>
+            </table>
+            <div class="empty" id="pEmpty" hidden><svg class="ic"><use href="#i-box"/></svg><p><b>Aucun produit ne correspond.</b> Vérifiez l'orthographe ou affichez toutes les catégories.</p></div>
+          </div>
+        </section>
+
+        <!-- Clients -->
+        <section class="view" id="v-clients" aria-labelledby="pageTitle" hidden>
+          <div class="toolbar">
+            <label class="search-field"><svg class="ic"><use href="#i-search"/></svg><input type="search" id="cSearch" placeholder="Nom ou ville" aria-label="Rechercher un client" autocomplete="off" /></label>
+            <div class="chips" id="cChips" role="group" aria-label="Filtrer par segment"></div>
+          </div>
+          <div class="card table-card">
+            <table class="table">
+              <thead><tr>
+                <th scope="col" data-sort="name"><button class="sort" type="button">Client</button></th>
+                <th scope="col" class="hide-m">Ville</th>
+                <th scope="col" class="num hide-m" data-sort="orders"><button class="sort" type="button">Commandes</button></th>
+                <th scope="col" class="num" data-sort="spent"><button class="sort" type="button">Total dépensé</button></th>
+                <th scope="col" class="hide-m" data-sort="last"><button class="sort" type="button">Dernière commande</button></th>
+                <th scope="col" class="hide-m">Segment</th>
+              </tr></thead>
+              <tbody id="cBody"></tbody>
+            </table>
+            <div class="empty" id="cEmpty" hidden><svg class="ic"><use href="#i-users"/></svg><p><b>Aucun client ne correspond.</b> Essayez un autre nom ou une autre ville.</p></div>
+            <footer class="pager"><span id="cRange"></span><div class="pager-btns"><button class="icon-btn" type="button" id="cPrev" aria-label="Page précédente"><svg class="ic"><use href="#i-left"/></svg></button><button class="icon-btn" type="button" id="cNext" aria-label="Page suivante"><svg class="ic"><use href="#i-right"/></svg></button></div></footer>
+          </div>
+        </section>
+
+        <!-- Analyses -->
+        <section class="view" id="v-analyses" aria-labelledby="pageTitle" hidden>
+          <p class="view-intro">Vos ventes sous quatre angles. Survolez ou touchez un graphique pour lire le détail ; chaque carte indique sa période.</p>
+          <div class="grid">
+            <article class="card span-8" aria-labelledby="monthTitle">
+              <header class="card-head"><div><h2 class="card-title" id="monthTitle">Chiffre d'affaires mensuel</h2><p class="card-sub" id="monthSub">12 derniers mois, en FCFA</p></div><button class="tbl-btn" type="button" data-table="month" aria-pressed="false"><svg class="ic"><use href="#i-table"/></svg><span class="tbl-txt">Tableau</span></button></header>
+              <div class="chart" id="monthChart"></div>
+              <div class="tbl-wrap" id="monthTable" hidden></div>
+            </article>
+            <article class="card span-4" aria-labelledby="cityTitle">
+              <header class="card-head"><div><h2 class="card-title" id="cityTitle">Ventes par ville</h2><p class="card-sub">12 derniers mois, en FCFA</p></div></header>
+              <div class="bars bars-inline" id="cityBars"></div>
+            </article>
+            <article class="card span-6" aria-labelledby="funnelTitle">
+              <header class="card-head"><div><h2 class="card-title" id="funnelTitle">De la visite à la livraison</h2><p class="card-sub">30 derniers jours</p></div></header>
+              <div class="funnel" id="funnel"></div>
+            </article>
+            <article class="card span-6" aria-labelledby="heatTitle">
+              <header class="card-head"><div><h2 class="card-title" id="heatTitle">Quand vos clients commandent</h2><p class="card-sub">Commandes par jour et par heure, 90 derniers jours</p></div><button class="tbl-btn" type="button" data-table="heat" aria-pressed="false"><svg class="ic"><use href="#i-table"/></svg><span class="tbl-txt">Tableau</span></button></header>
+              <div id="heatChart"><div class="heat" id="heat"></div><div class="scale" id="heatScale"></div></div>
+              <div class="tbl-wrap" id="heatTable" hidden></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- Paramètres -->
+        <section class="view" id="v-parametres" aria-labelledby="pageTitle" hidden>
+          <form class="card settings" id="settingsForm" novalidate>
+            <section>
+              <h2 class="set-h">Boutique</h2>
+              <div class="set-row">
+                <label class="field"><span>Nom de la boutique</span><input id="setName" autocomplete="off" /></label>
+                <label class="field"><span>Ville et activité</span><input id="setCity" autocomplete="off" /></label>
+              </div>
+              <label class="field"><span>Numéro WhatsApp de la boutique</span><input id="setPhone" inputmode="tel" autocomplete="off" /></label>
+            </section>
+            <section>
+              <h2 class="set-h">Stocks</h2>
+              <label class="field field-sm"><span>Alerte de stock faible à partir de</span><span class="suffix"><input id="setLow" type="number" min="1" max="50" inputmode="numeric" /><i>articles</i></span></label>
+              <p class="field-err" id="setErr" hidden></p>
+            </section>
+            <section>
+              <h2 class="set-h">Notifications</h2>
+              <label class="switch"><input type="checkbox" id="setLive" role="switch" /><span class="sw" aria-hidden="true"></span><span><b>Commandes en direct</b><small>Une commande simulée arrive toutes les 15 secondes environ, avec une notification.</small></span></label>
+              <label class="switch"><input type="checkbox" id="setDigest" role="switch" /><span class="sw" aria-hidden="true"></span><span><b>Résumé quotidien par e-mail</b><small>Chaque matin à 7 h : les ventes de la veille et les stocks à surveiller.</small></span></label>
+            </section>
+            <section>
+              <h2 class="set-h">Apparence</h2>
+              <div class="seg" role="group" aria-label="Thème" id="themeSeg">
+                <button type="button" data-theme-set="system" aria-pressed="true">Comme l'appareil</button>
+                <button type="button" data-theme-set="light" aria-pressed="false">Clair</button>
+                <button type="button" data-theme-set="dark" aria-pressed="false">Sombre</button>
+              </div>
+            </section>
+            <div class="set-foot">
+              <button class="btn btn-primary" type="submit">Enregistrer</button>
+              <button class="btn btn-ghost" type="button" id="resetDemo"><svg class="ic"><use href="#i-refresh"/></svg><span>Réinitialiser la démo</span></button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Fiche commande ou client -->
+  <dialog class="drawer" id="drawer" aria-labelledby="drTitle">
+    <div class="dr-in" id="drBody"></div>
+  </dialog>
+
+  <!-- Recherche rapide -->
+  <dialog class="palette" id="palette" aria-label="Recherche rapide">
+    <div class="pal-input"><svg class="ic"><use href="#i-search"/></svg><input id="palInput" type="text" placeholder="Rechercher une page, une commande, un produit, un client…" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" /><kbd>Échap</kbd></div>
+    <ul class="pal-list" id="palList" role="listbox" aria-label="Résultats"></ul>
+    <div class="pal-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> pour naviguer</span><span><kbd>Entrée</kbd> pour ouvrir</span></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
 </body>
 </html>
