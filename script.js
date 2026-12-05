@@ -289,7 +289,7 @@
       sheetCount.textContent = (list.indexOf(slug) + 1) + ' / ' + list.length;
       sheet.classList.toggle('is-single', list.length < 2);
       sheetWa.href = waLink(d.wa || 'Bonjour SIPA, je souhaite un devis.');
-      sheetWa.querySelector('span').textContent = isDemo ? 'Je veux un site comme celui-ci' : 'Demander un devis';
+      sheetWa.querySelector('span').textContent = isDemo ? (d.cta || 'Je veux un site comme celui-ci') : 'Demander un devis';
       if (isDemo) {
         sheetAlt.href = d.src;
         sheetAlt.target = '_blank';
