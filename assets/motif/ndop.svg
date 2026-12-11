@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160" viewBox="0 0 160 160" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Motif inspiré du ndop (tissu indigo des Grassfields camerounais) : quatre cases cousues -->
+  <g stroke-dasharray="4 3.2">
+    <path d="M0 1h160M1 0v160M0 80h160M80 0v160"/>
+    <!-- Lune : cercles concentriques -->
+    <circle cx="40" cy="40" r="11"/>
+    <circle cx="40" cy="40" r="22"/>
+    <!-- Croisée -->
+    <path d="M94 14l52 52M146 14l-52 52"/>
+    <!-- Zigzags -->
+    <path d="M10 100l10-9 10 9 10-9 10 9 10-9 10 9"/>
+    <path d="M10 120l10-9 10 9 10-9 10 9 10-9 10 9"/>
+    <path d="M10 140l10-9 10 9 10-9 10 9 10-9 10 9"/>
+    <!-- Losanges emboîtés -->
+    <path d="M120 92l28 28-28 28-28-28z"/>
+    <path d="M120 106l14 14-14 14-14-14z"/>
+  </g>
+  <g fill="#fff" stroke="none">
+    <circle cx="40" cy="40" r="2.6"/>
+    <circle cx="120" cy="20" r="2.2"/><circle cx="120" cy="60" r="2.2"/><circle cx="100" cy="40" r="2.2"/><circle cx="140" cy="40" r="2.2"/>
+    <circle cx="120" cy="120" r="2.6"/>
+  </g>
+</svg>

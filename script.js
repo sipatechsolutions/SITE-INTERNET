@@ -1,5 +1,6 @@
 /* ======================================================================
-   SIPA Tech Solutions — interactions (v3)
+   SIPA Tech Solutions — interactions (v4)
+   Pas d'animation au défilement : le mouvement répond aux actions du visiteur.
    =================================================================== */
 (function () {
   'use strict';
@@ -10,22 +11,27 @@
   var header = document.getElementById('header');
   var menuToggle = document.getElementById('menuToggle');
   var nav = document.getElementById('nav');
-  var progress = document.getElementById('scrollProgress');
   var waFloat = document.querySelector('.wa-float');
   var mobileCta = document.querySelector('.mobile-cta');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var pointeurFin = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
   function waLink(text) { return 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text); }
+  function make(tag, cls, html) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html != null) n.innerHTML = html;
+    return n;
+  }
+  var WA_ICON = '<svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg> ';
 
-  /* En-tête, barre de progression, bouton WhatsApp flottant */
+  /* En-tête et boutons WhatsApp qui apparaissent après le haut de page */
   function onScroll() {
     var y = window.scrollY;
     header.classList.toggle('scrolled', y > 10);
-    var h = document.documentElement.scrollHeight - window.innerHeight;
-    progress.style.width = (h > 0 ? (y / h) * 100 : 0) + '%';
-    if (waFloat) waFloat.classList.toggle('show', y > window.innerHeight * 0.6);
-    if (mobileCta) mobileCta.classList.toggle('show', y > window.innerHeight * 0.6);
+    var past = y > window.innerHeight * 0.6;
+    if (waFloat) waFloat.classList.toggle('show', past);
+    if (mobileCta) mobileCta.classList.toggle('show', past);
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
@@ -50,75 +56,34 @@
         links.forEach(function (l) { l.classList.toggle('active', l.getAttribute('href') === '#' + entry.target.id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    links.forEach(function (l) {
-      var s = document.querySelector(l.getAttribute('href'));
-      if (s) spy.observe(s);
-    });
+    // toutes les sections, même celles absentes du menu (accueil, contact) : aucun lien ne reste allumé par erreur
+    document.querySelectorAll('main > section[id]').forEach(function (s) { spy.observe(s); });
   }
 
-  /* Apparition au défilement — GSAP prend le relais s'il est chargé (animations.js) */
-  var revealEls = document.querySelectorAll('.reveal');
-  if (!window.gsap) {
-    if ('IntersectionObserver' in window) {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add('in');
-          io.unobserve(entry.target);
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-      revealEls.forEach(function (el) { io.observe(el); });
-    } else {
-      revealEls.forEach(function (el) { el.classList.add('in'); });
-    }
-  }
-
-  /* Compteurs animés */
-  var counters = document.querySelectorAll('[data-count]');
-  if (!reduce && 'IntersectionObserver' in window) {
-    var countObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        var el = entry.target;
-        var target = parseInt(el.dataset.count, 10) || 0;
-        var start = performance.now();
-        (function tick(now) {
-          var p = Math.min((now - start) / 1200, 1);
-          el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
-          if (p < 1) requestAnimationFrame(tick);
-        })(start);
-        countObserver.unobserve(el);
-      });
-    }, { threshold: 0.6 });
-    counters.forEach(function (c) { countObserver.observe(c); });
-  }
-
-  /* Halo qui suit la souris sur les cartes */
-  if (pointeurFin) {
-    document.querySelectorAll('.tile, .demo, .plan, .stat').forEach(function (carte) {
-      carte.addEventListener('pointermove', function (e) {
-        var r = carte.getBoundingClientRect();
-        carte.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-        carte.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  /* Onglets accessibles : flèches, Début, Fin (focus itinérant) */
+  function tablist(tabs, onSelect) {
+    tabs.forEach(function (t, k) {
+      t.addEventListener('click', function () { onSelect(k, false); });
+      t.addEventListener('keydown', function (e) {
+        var target = null;
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') target = k + 1;
+        else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') target = k - 1;
+        else if (e.key === 'Home') target = 0;
+        else if (e.key === 'End') target = tabs.length - 1;
+        if (target === null) return;
+        e.preventDefault();
+        onSelect((target + tabs.length) % tabs.length, true);
       });
     });
   }
-
-  /* Fenêtres de démo du hero inclinées en 3D selon la souris */
-  var hero = document.querySelector('.hero');
-  var visuel = document.querySelector('.hero-visual');
-  if (hero && visuel && pointeurFin && !reduce) {
-    hero.addEventListener('pointermove', function (e) {
-      var r = hero.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      visuel.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
-      visuel.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
-    });
-    hero.addEventListener('pointerleave', function () {
-      visuel.style.setProperty('--ry', '0deg');
-      visuel.style.setProperty('--rx', '0deg');
-    });
+  // Sur téléphone, les onglets défilent à l'horizontale : on garde l'onglet choisi visible
+  function revealTab(tab) {
+    var list = tab.parentElement;
+    if (list.scrollWidth <= list.clientWidth + 1) return;
+    var lr = list.getBoundingClientRect();
+    var tr = tab.getBoundingClientRect();
+    var left = list.scrollLeft + (tr.left - lr.left) - (list.clientWidth - tr.width) / 2;
+    list.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
   }
 
   /* Type de projet du formulaire */
@@ -154,6 +119,178 @@
     toastEl.classList.add('show');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { toastEl.classList.remove('show'); }, 2800);
+  }
+
+  /* ==================================================================
+     Réalisations : une démo à la fois, choisie dans la liste
+     ================================================================ */
+  var explorer = document.getElementById('explorer');
+  if (explorer) {
+    var exTabs = Array.prototype.slice.call(explorer.querySelectorAll('.ex-tab'));
+    var exPanels = exTabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+    var exList = explorer.querySelector('.ex-list');
+    var exSelect = function (i, focus) {
+      exTabs.forEach(function (t, k) {
+        var on = k === i;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        exPanels[k].hidden = !on;
+        exPanels[k].classList.toggle('is-shown', on);
+      });
+      if (focus) exTabs[i].focus();
+      revealTab(exTabs[i]);
+    };
+    tablist(exTabs, exSelect);
+    // Liste verticale sur grand écran, rangée de pastilles sur téléphone
+    var wide = window.matchMedia('(min-width: 901px)');
+    var orient = function () { exList.setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal'); };
+    orient();
+    if (wide.addEventListener) wide.addEventListener('change', orient);
+  }
+
+  /* ==================================================================
+     Votre activité : les questions de vos clients, secteur par secteur
+     (contenu repris des fiches <template id="p-secteur-…">)
+     ================================================================ */
+  var sectorPanel = document.getElementById('sectorPanel');
+  var sectorTabs = Array.prototype.slice.call(document.querySelectorAll('.sector-tab'));
+  if (sectorPanel && sectorTabs.length) {
+    var renderSector = function (i, focus, animate) {
+      var tab = sectorTabs[i];
+      var tpl = document.getElementById('p-' + tab.getAttribute('data-sector'));
+      if (!tpl) return;
+      var c = tpl.content;
+      var heads = c.querySelectorAll('.pn-h');
+      var lead = c.querySelector('.pn-lead');
+      var facts = c.querySelector('.pn-facts');
+      var small = c.querySelector('.pn-small');
+      var demo = c.querySelector('.pn-demo');
+
+      var frag = document.createDocumentFragment();
+      if (lead) frag.appendChild(make('p', 'sp-lead', lead.innerHTML));
+      var grid = make('div', 'sp-grid');
+
+      var asks = make('div');
+      asks.appendChild(make('p', 'sp-label')).textContent = heads[0] ? heads[0].textContent : 'Ce que vos clients se demandent';
+      var chat = make('div', 'sp-chat');
+      var bubbles = chat.appendChild(make('ul', 'bubbles'));
+      c.querySelectorAll('.pn-asks li').forEach(function (li) { bubbles.appendChild(li.cloneNode(true)); });
+      asks.appendChild(chat);
+
+      var answers = make('div');
+      answers.appendChild(make('p', 'sp-label')).textContent = heads[1] ? heads[1].textContent : 'Les pages et fonctions qui comptent';
+      var ticks = answers.appendChild(make('ul', 'ticks'));
+      c.querySelectorAll('.pn-check li').forEach(function (li) { ticks.appendChild(li.cloneNode(true)); });
+      if (facts) {
+        var dl = facts.cloneNode(true);
+        dl.className = 'sp-facts';
+        answers.appendChild(dl);
+      }
+      if (small) {
+        var note = answers.appendChild(make('p', 'sp-note'));
+        var h = small.previousElementSibling;
+        if (h && h.classList.contains('pn-h')) note.appendChild(make('b')).textContent = h.textContent + ' : ';
+        Array.prototype.forEach.call(small.childNodes, function (n) { note.appendChild(n.cloneNode(true)); });
+      }
+      grid.appendChild(asks);
+      grid.appendChild(answers);
+      frag.appendChild(grid);
+
+      var actions = make('div', 'sp-actions');
+      var wa = actions.appendChild(make('a', 'btn btn-wa', WA_ICON + 'Demander un devis pour mon activité'));
+      wa.href = waLink(tpl.getAttribute('data-wa') || 'Bonjour SIPA, je souhaite un devis pour mon activité.');
+      wa.target = '_blank';
+      wa.rel = 'noopener';
+      if (demo) actions.appendChild(demo.cloneNode(true));
+      frag.appendChild(actions);
+
+      sectorPanel.textContent = '';
+      sectorPanel.appendChild(frag);
+      sectorPanel.setAttribute('aria-labelledby', tab.id);
+      sectorTabs.forEach(function (t, k) {
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
+      });
+      // les bulles s'animent seulement quand le visiteur change de secteur
+      if (animate) sectorPanel.classList.add('is-shown');
+      if (focus) tab.focus();
+      revealTab(tab);
+    };
+    tablist(sectorTabs, function (i, focus) { renderSector(i, focus, true); });
+    renderSector(0, false, false);
+  }
+
+  /* ==================================================================
+     Trouver ma formule : trois questions, une recommandation
+     ================================================================ */
+  var finder = document.getElementById('finderForm');
+  var finderResult = document.getElementById('finderResult');
+  if (finder && finderResult) {
+    var PLANS = {
+      essentiel: { name: 'Essentiel', price: 'Dès 150 000 FCFA, payable en deux fois' },
+      business: { name: 'Business', price: 'Sur devis, selon le nombre de pages' },
+      'sur-mesure': { name: 'Sur-mesure', price: 'Sur devis, après un échange gratuit' }
+    };
+    var GOALS = { presenter: 'présenter mon activité', vendre: 'vendre en ligne', gerer: 'gérer des réservations ou des clients' };
+    var PAGES = { '5': 'jusqu\'à 5', plus: 'plus de 5', '?': 'je ne sais pas encore' };
+    var planCards = document.querySelectorAll('[data-plan-card]');
+    var emptyHtml = finderResult.innerHTML;
+    var joinFr = function (arr) {
+      return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' et ' + arr[arr.length - 1];
+    };
+
+    var recommend = function () {
+      var goalEl = finder.querySelector('input[name="goal"]:checked');
+      var pagesEl = finder.querySelector('input[name="pages"]:checked');
+      var extras = Array.prototype.map.call(finder.querySelectorAll('input[name="extra"]:checked'), function (c) { return c.value; });
+      if (!goalEl) {
+        finderResult.innerHTML = emptyHtml;
+        planCards.forEach(function (c) { c.classList.remove('is-match'); });
+        return;
+      }
+      var goal = goalEl.value;
+      var pages = pagesEl ? pagesEl.value : '';
+      var key, why;
+      if (goal === 'vendre') {
+        key = 'sur-mesure';
+        why = 'Pour vendre en ligne, il faut un catalogue, un panier et le paiement par Mobile Money ou par carte. Ces fonctions font partie de la formule Sur-mesure.';
+      } else if (goal === 'gerer') {
+        key = 'sur-mesure';
+        why = 'Réservations, espaces clients ou outil de gestion : ces fonctions se conçoivent selon votre façon de travailler, en formule Sur-mesure.';
+      } else if (pages === 'plus' || extras.length) {
+        key = 'business';
+        var wants = (pages === 'plus' ? ['plus de 5 pages'] : []).concat(extras);
+        why = 'Vous voulez ' + joinFr(wants) + '. La formule Business comprend ces options, en plus de tout ce que contient l\'Essentiel.';
+      } else {
+        key = 'essentiel';
+        why = pages === '?'
+          ? 'Accueil, services, à propos, galerie et contact tiennent en 5 pages. S\'il vous en faut plus, le devis s\'ajuste.'
+          : 'Jusqu\'à 5 pages pour présenter votre activité, avec WhatsApp sur chaque page et le référencement Google de base.';
+      }
+
+      var lines = ['Bonjour SIPA, je souhaite un devis.', 'Mon site doit : ' + GOALS[goal]];
+      if (pages) lines.push('Nombre de pages : ' + PAGES[pages]);
+      if (extras.length) lines.push('Je veux aussi : ' + extras.join(', '));
+      lines.push('Formule conseillée sur votre site : ' + PLANS[key].name);
+
+      finderResult.innerHTML =
+        '<p class="fr-label">Formule conseillée</p><p class="fr-name"></p><p class="fr-price"></p><p class="fr-why"></p>' +
+        '<div class="fr-actions"><a class="btn btn-wa" target="_blank" rel="noopener">' + WA_ICON + 'Recevoir mon devis sur WhatsApp</a>' +
+        '<button class="link-btn" type="button">Voir le détail de la formule</button></div>';
+      finderResult.querySelector('.fr-name').textContent = PLANS[key].name;
+      finderResult.querySelector('.fr-price').textContent = PLANS[key].price;
+      finderResult.querySelector('.fr-why').textContent = why;
+      finderResult.querySelector('.btn-wa').href = waLink(lines.join('\n'));
+      finderResult.querySelector('.link-btn').setAttribute('data-panel', 'formule-' + key);
+      planCards.forEach(function (c) { c.classList.toggle('is-match', c.getAttribute('data-plan-card') === key); });
+      if (!reduce) {
+        finderResult.classList.remove('is-updated');
+        void finderResult.offsetWidth;
+        finderResult.classList.add('is-updated');
+      }
+    };
+    finder.addEventListener('change', recommend);
+    finder.addEventListener('submit', function (e) { e.preventDefault(); });
   }
 
   /* ==================================================================
@@ -213,12 +350,12 @@
       pv.innerHTML =
         '<div class="pv-bar">' +
           '<div class="pv-devices" role="group" aria-label="Taille de l\'écran">' +
-            '<button type="button" data-dev="desktop"><svg class="ic"><use href="#i-laptop"/></svg><span>Ordinateur</span></button>' +
-            '<button type="button" data-dev="tablet"><svg class="ic"><use href="#i-tablet"/></svg><span>Tablette</span></button>' +
-            '<button type="button" data-dev="mobile"><svg class="ic"><use href="#i-smartphone"/></svg><span>Téléphone</span></button>' +
+            '<button type="button" data-dev="desktop"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg><span>Ordinateur</span></button>' +
+            '<button type="button" data-dev="tablet"><svg class="ic" aria-hidden="true"><use href="#i-tablet"/></svg><span>Tablette</span></button>' +
+            '<button type="button" data-dev="mobile"><svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg><span>Téléphone</span></button>' +
           '</div>' +
-          '<span class="pv-url"><svg class="ic"><use href="#i-lock"/></svg><span></span></span>' +
-          '<a class="pv-open" target="_blank" rel="noopener" aria-label="Ouvrir la démo en plein écran, dans un nouvel onglet"><svg class="ic"><use href="#i-external"/></svg><span>Plein écran</span></a>' +
+          '<span class="pv-url"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg><span></span></span>' +
+          '<a class="pv-open" target="_blank" rel="noopener" aria-label="Ouvrir la démo en plein écran, dans un nouvel onglet"><svg class="ic" aria-hidden="true"><use href="#i-external"/></svg><span>Plein écran</span></a>' +
         '</div>' +
         '<div class="pv-stage"><div class="pv-device"><iframe></iframe></div>' +
         '<p class="pv-loading"><span aria-hidden="true"></span>Chargement de la démo…</p></div>';
@@ -295,7 +432,7 @@
         sheetAlt.target = '_blank';
         sheetAlt.rel = 'noopener';
         sheetAlt.removeAttribute('data-act');
-        sheetAlt.innerHTML = '<svg class="ic"><use href="#i-external"/></svg> Ouvrir en plein écran';
+        sheetAlt.innerHTML = '<svg class="ic" aria-hidden="true"><use href="#i-external"/></svg> Ouvrir en plein écran';
       } else {
         sheetAlt.href = '#contact';
         sheetAlt.removeAttribute('target');
@@ -364,7 +501,7 @@
 
     var share = function () {
       var url = location.href.split('#')[0] + '#' + current;
-      var data = { title: sheetTitle.textContent + ' · SIPA Tech Solutions', url: url };
+      var data = { title: sheetTitle.textContent + ' | SIPA Tech Solutions', url: url };
       if (navigator.share) { navigator.share(data).catch(function () {}); return; }
       if (navigator.clipboard && window.isSecureContext) {
         navigator.clipboard.writeText(url).then(function () { toast('Lien copié : collez-le où vous voulez'); }, function () { toast(url); });
@@ -393,7 +530,7 @@
       });
     };
 
-    // Ouverture : bouton d'une carte, carte entière, lien interne à une fiche
+    // Ouverture : bouton d'une rubrique, rubrique entière, lien interne à une fiche
     document.addEventListener('click', function (e) {
       if (e.defaultPrevented || e.button !== 0) return;
       var trigger = e.target.closest('[data-panel]');
@@ -535,11 +672,12 @@
     setPlaying(!reduce && window.innerWidth >= 1080);
   }
 
-  /* FAQ : une seule réponse ouverte à la fois */
+  /* FAQ : une seule réponse ouverte à la fois.
+     L'attribut name="faq" le fait nativement ; ce repli sert aux navigateurs plus anciens. */
   var faqItems = document.querySelectorAll('.faq details');
   faqItems.forEach(function (d) {
-    d.addEventListener('toggle', function () {
-      if (!d.open) return;
+    d.querySelector('summary').addEventListener('click', function () {
+      if (d.open) return; // la réponse se referme
       faqItems.forEach(function (o) { if (o !== d) o.open = false; });
     });
   });
@@ -555,6 +693,7 @@
       form.querySelectorAll('[required]').forEach(function (f) {
         var ok = f.value.trim() !== '';
         f.closest('.field').classList.toggle('invalid', !ok);
+        f.setAttribute('aria-invalid', String(!ok));
         if (!ok && !firstInvalid) firstInvalid = f;
       });
       if (firstInvalid) { firstInvalid.focus(); return; }
@@ -578,7 +717,10 @@
     });
     form.addEventListener('input', function (e) {
       var field = e.target.closest('.field');
-      if (field) field.classList.remove('invalid');
+      if (field && field.classList.contains('invalid')) {
+        field.classList.remove('invalid');
+        e.target.removeAttribute('aria-invalid');
+      }
     });
     form.querySelector('.fs-again').addEventListener('click', function () {
       success.hidden = true;
