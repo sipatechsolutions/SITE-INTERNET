@@ -31,8 +31,10 @@
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/icon-32.png" />
   <link rel="apple-touch-icon" href="assets/brand/icon-180.png" />
   <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="assets/shots/demo-immo.webp?v=2" as="image" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/avif" imagesrcset="assets/img/hero-atelier-640.avif 640w, assets/img/hero-atelier-960.avif 960w, assets/img/hero-atelier-1400.avif 1400w" imagesizes="(min-width: 1080px) 46vw, 80vw" fetchpriority="high" />
   <link rel="stylesheet" href="styles.css" />
+  <!-- Animations : la classe « motion » masque le hero avant son entrée ; sans script d'animation sous 3,5 s, tout s'affiche -->
+  <script>(function(d){d.classList.add('js');if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__motion)d.classList.remove('motion')},3500)}})(document.documentElement);</script>
 
   <!-- Données structurées : entreprise -->
   <script type="application/ld+json">
@@ -83,7 +85,7 @@
   }
   </script>
 </head>
-<body>
+<body class="home">
   <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
 <!-- Icônes Lucide (lucide-static v0.460.0) — licence ISC -->
 <symbol id="i-app-window" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2" /> <path d="M10 4v4" /> <path d="M2 8h20" /> <path d="M6 4v4" /></symbol>
@@ -161,12 +163,19 @@
         <span></span><span></span>
       </button>
     </div>
+    <span class="scroll-progress" aria-hidden="true"></span>
   </header>
 
   <main id="contenu">
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="accueil">
+      <div class="hero-photo" aria-hidden="true">
+        <picture>
+          <source type="image/avif" srcset="assets/img/hero-atelier-640.avif 640w, assets/img/hero-atelier-960.avif 960w, assets/img/hero-atelier-1400.avif 1400w" sizes="(min-width: 1080px) 46vw, 80vw" />
+          <img src="assets/img/hero-atelier-960.webp" srcset="assets/img/hero-atelier-640.webp 640w, assets/img/hero-atelier-960.webp 960w, assets/img/hero-atelier-1400.webp 1400w" sizes="(min-width: 1080px) 46vw, 80vw" alt="" width="960" height="1280" fetchpriority="high" />
+        </picture>
+      </div>
       <div class="container hero-grid">
         <div class="hero-copy">
           <p class="hero-eyebrow">Agence web au Cameroun</p>
@@ -181,7 +190,12 @@
         </div>
 
         <div class="hero-visual">
-          <figure class="showcase">
+          <div class="hero-notif" aria-hidden="true">
+            <span class="hn-ico"><svg class="ic"><use href="#i-whatsapp"/></svg></span>
+            <span class="hn-txt"><b>Nouveau message</b><small>«&nbsp;Bonjour, je viens de voir votre site. Vous êtes ouverts aujourd'hui&nbsp;?&nbsp;»</small></span>
+            <span class="hn-time">à l'instant</span>
+          </div>
+          <figure class="showcase card-open" data-cursor="Essayer">
             <div class="frame-browser">
               <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>votre-entreprise.cm</span></div>
               <img src="assets/shots/demo-immo.webp?v=2" alt="Page d'accueil de la démo Meridian, site d'une agence immobilière, sur ordinateur" width="1200" height="750" fetchpriority="high" />
@@ -201,16 +215,32 @@
 
       <div class="container">
         <dl class="hero-facts">
-          <div><dt>Prix de départ</dt><dd>150&nbsp;000 FCFA</dd><dd class="fact-note">formule Essentiel, jusqu'à 5&nbsp;pages</dd></div>
-          <div><dt>Votre devis</dt><dd>sous 24&nbsp;h</dd><dd class="fact-note">gratuit et sans engagement</dd></div>
-          <div><dt>Site vitrine en ligne</dt><dd>en 7&nbsp;jours</dd><dd class="fact-note">en moyenne, une fois vos contenus réunis</dd></div>
-          <div><dt>Paiement</dt><dd>en 2&nbsp;fois</dd><dd class="fact-note">par Mobile Money ou virement, le solde à la livraison</dd></div>
+          <div><dt>Prix de départ</dt><dd><span data-count="150000">150&nbsp;000</span> FCFA</dd><dd class="fact-note">formule Essentiel, jusqu'à 5&nbsp;pages</dd></div>
+          <div><dt>Votre devis</dt><dd>sous <span data-count="24">24</span>&nbsp;h</dd><dd class="fact-note">gratuit et sans engagement</dd></div>
+          <div><dt>Site vitrine en ligne</dt><dd>en <span data-count="7">7</span>&nbsp;jours</dd><dd class="fact-note">en moyenne, une fois vos contenus réunis</dd></div>
+          <div><dt>Paiement</dt><dd>en <span data-count="2">2</span>&nbsp;fois</dd><dd class="fact-note">par Mobile Money ou virement, le solde à la livraison</dd></div>
         </dl>
+      </div>
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee-track"><span>Sites vitrines</span><i></i><span>Boutiques en ligne</span><i></i><span>Applications web</span><i></i><span>Référencement Google</span><i></i><span>Identité de marque</span><i></i><span>Maintenance</span><i></i><span>Sites vitrines</span><i></i><span>Boutiques en ligne</span><i></i><span>Applications web</span><i></i><span>Référencement Google</span><i></i><span>Identité de marque</span><i></i><span>Maintenance</span><i></i></div>
+      </div>
+    </section>
+
+    <!-- ============ PROMESSE ============ -->
+    <section class="statement">
+      <div class="st-photos" aria-hidden="true">
+        <figure class="st-ph st-ph-1"><img src="assets/img/col-marche-480.webp" srcset="assets/img/col-marche-480.webp 480w, assets/img/col-marche-800.webp 800w" sizes="(min-width: 1080px) 16vw, 31vw" alt="" loading="lazy" width="480" height="634" /></figure>
+        <figure class="st-ph st-ph-2"><img src="assets/img/col-appel-480.webp" srcset="assets/img/col-appel-480.webp 480w, assets/img/col-appel-800.webp 800w" sizes="(min-width: 1080px) 15vw, 31vw" alt="" loading="lazy" width="480" height="634" /></figure>
+        <figure class="st-ph st-ph-3"><img src="assets/img/col-caisse-480.webp" srcset="assets/img/col-caisse-480.webp 480w, assets/img/col-caisse-800.webp 800w" sizes="(min-width: 1080px) 17vw, 31vw" alt="" loading="lazy" width="480" height="534" /></figure>
+      </div>
+      <div class="container">
+        <p class="statement-text">Avant de se déplacer, vos clients regardent sur leur téléphone. Nous créons le site qu'ils trouvent, qui répond à leurs questions et les amène jusqu'à votre WhatsApp.</p>
       </div>
     </section>
 
     <!-- ============ RÉALISATIONS (démos à essayer) ============ -->
-    <section class="section" id="demos">
+    <section class="section section-night" id="demos">
+      <div class="sec-bg sec-bg-top" aria-hidden="true"><img src="assets/img/bg-yaounde-1000.webp" srcset="assets/img/bg-yaounde-1000.webp 1000w, assets/img/bg-yaounde-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1000" height="562" /></div>
       <div class="container">
         <header class="sec-head">
           <h2>Essayez nos sites avant de nous confier le vôtre</h2>
@@ -228,7 +258,7 @@
 
           <div class="ex-stage">
             <article class="ex-panel" id="ex-panel-1" role="tabpanel" aria-labelledby="ex-tab-1" tabindex="0">
-              <button class="ex-media" type="button" data-panel="demo-meridian">
+              <button class="ex-media" type="button" data-cursor="Ouvrir la démo" data-panel="demo-meridian">
                 <span class="frame-browser"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/shots/demo-immo.webp?v=2" alt="" loading="lazy" width="1200" height="750" /></span>
                 <span class="frame-phone"><img src="assets/shots/demo-immo-mobile.webp" alt="" loading="lazy" width="500" height="1082" /></span>
                 <span class="ex-hint"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Essayer la démo Meridian</span>
@@ -245,7 +275,7 @@
             </article>
 
             <article class="ex-panel" id="ex-panel-2" role="tabpanel" aria-labelledby="ex-tab-2" tabindex="0" hidden>
-              <button class="ex-media" type="button" data-panel="demo-nimbus">
+              <button class="ex-media" type="button" data-cursor="Ouvrir la démo" data-panel="demo-nimbus">
                 <span class="frame-browser"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/shots/demo-dashboard.webp?v=2" alt="" loading="lazy" width="1200" height="750" /></span>
                 <span class="frame-phone"><img src="assets/shots/demo-dashboard-mobile.webp" alt="" loading="lazy" width="500" height="1082" /></span>
                 <span class="ex-hint"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Essayer la démo Nimbus</span>
@@ -262,7 +292,7 @@
             </article>
 
             <article class="ex-panel" id="ex-panel-3" role="tabpanel" aria-labelledby="ex-tab-3" tabindex="0" hidden>
-              <button class="ex-media" type="button" data-panel="demo-apex">
+              <button class="ex-media" type="button" data-cursor="Ouvrir la démo" data-panel="demo-apex">
                 <span class="frame-browser"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/shots/demo-coach.webp?v=2" alt="" loading="lazy" width="1200" height="750" /></span>
                 <span class="frame-phone"><img src="assets/shots/demo-coach-mobile.webp" alt="" loading="lazy" width="500" height="1082" /></span>
                 <span class="ex-hint"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Essayer la démo APEX</span>
@@ -279,7 +309,7 @@
             </article>
 
             <article class="ex-panel" id="ex-panel-4" role="tabpanel" aria-labelledby="ex-tab-4" tabindex="0" hidden>
-              <button class="ex-media" type="button" data-panel="demo-ferme">
+              <button class="ex-media" type="button" data-cursor="Ouvrir la démo" data-panel="demo-ferme">
                 <span class="frame-browser"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/shots/demo-ferme.webp?v=2" alt="" loading="lazy" width="1200" height="750" /></span>
                 <span class="frame-phone"><img src="assets/shots/demo-ferme-mobile.webp" alt="" loading="lazy" width="500" height="1082" /></span>
                 <span class="ex-hint"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Essayer la démo La Ferme Renaissance</span>
@@ -296,7 +326,7 @@
             </article>
 
             <article class="ex-panel" id="ex-panel-5" role="tabpanel" aria-labelledby="ex-tab-5" tabindex="0" hidden>
-              <button class="ex-media" type="button" data-panel="demo-contacts">
+              <button class="ex-media" type="button" data-cursor="Ouvrir la démo" data-panel="demo-contacts">
                 <span class="frame-browser"><span class="frame-bar" aria-hidden="true"><i></i><i></i><i></i></span><img src="assets/shots/demo-contacts.webp?v=2" alt="" loading="lazy" width="1200" height="750" /></span>
                 <span class="frame-phone"><img src="assets/shots/demo-contacts-mobile.webp" alt="" loading="lazy" width="500" height="1082" /></span>
                 <span class="ex-hint"><svg class="ic" aria-hidden="true"><use href="#i-eye"/></svg> Essayer le carnet de contacts</span>
@@ -312,6 +342,7 @@
               </div>
             </article>
           </div>
+          <div class="ex-progress" aria-hidden="true"><span></span></div>
         </div>
       </div>
     </section>
@@ -332,7 +363,20 @@
           <button class="sector-tab" type="button" role="tab" id="st-startup" aria-controls="sectorPanel" aria-selected="false" tabindex="-1" data-sector="secteur-startup"><svg class="ic" aria-hidden="true"><use href="#i-briefcase"/></svg>Indépendant et start-up</button>
         </div>
         <div class="sector-panel" id="sectorPanel" role="tabpanel" aria-labelledby="st-commerce" tabindex="0">
-          <p class="sp-lead">Vos clients veulent savoir si vous avez ce qu'ils cherchent, à quel prix et comment l'obtenir, avant même de se déplacer. Votre site leur répond à toute heure.</p>
+          <div class="sector-media">
+            <div class="sm-photos" aria-hidden="true">
+              <img class="is-active" data-sector="secteur-commerce" src="assets/img/sec-commerce-640.webp" srcset="assets/img/sec-commerce-640.webp 640w, assets/img/sec-commerce-1000.webp 1000w" sizes="(min-width: 900px) 42vw, 100vw" alt="" loading="lazy" width="640" height="720" />
+              <img data-sector="secteur-restaurant" src="assets/img/sec-restaurant-640.webp" srcset="assets/img/sec-restaurant-640.webp 640w, assets/img/sec-restaurant-1100.webp 1100w" sizes="(min-width: 900px) 42vw, 100vw" alt="" loading="lazy" width="640" height="427" />
+              <img data-sector="secteur-sante" src="assets/img/sec-sante-640.webp" srcset="assets/img/sec-sante-640.webp 640w, assets/img/sec-sante-1100.webp 1100w" sizes="(min-width: 900px) 42vw, 100vw" alt="" loading="lazy" width="640" height="427" />
+              <img data-sector="secteur-ecole" src="assets/img/sec-ecole-640.webp" srcset="assets/img/sec-ecole-640.webp 640w, assets/img/sec-ecole-1100.webp 1100w" sizes="(min-width: 900px) 42vw, 100vw" alt="" loading="lazy" width="640" height="427" />
+              <img data-sector="secteur-ong" src="assets/img/sec-ong-640.webp" srcset="assets/img/sec-ong-640.webp 640w, assets/img/sec-ong-1100.webp 1100w" sizes="(min-width: 900px) 42vw, 100vw" alt="" loading="lazy" width="640" height="426" />
+              <img data-sector="secteur-startup" src="assets/img/sec-startup-640.webp" srcset="assets/img/sec-startup-640.webp 640w, assets/img/sec-startup-1100.webp 1100w" sizes="(min-width: 900px) 42vw, 100vw" alt="" loading="lazy" width="640" height="427" />
+            </div>
+            <div class="sm-chat"></div>
+          </div>
+          <div class="sector-body">
+            <p class="sp-lead">Vos clients veulent savoir si vous avez ce qu'ils cherchent, à quel prix et comment l'obtenir, avant même de se déplacer. Votre site leur répond à toute heure.</p>
+          </div>
         </div>
       </div>
     </section>
@@ -344,6 +388,7 @@
           <h2>Six services, un seul interlocuteur</h2>
           <p>De la première idée à la mise en ligne, puis l'entretien de votre site. Ouvrez un service pour voir ce qu'il comprend, comment il se déroule et ce qu'il coûte.</p>
           <a class="btn btn-line-ink" href="#tarifs">Voir les tarifs</a>
+          <figure class="side-photo svc-photo"><img src="assets/img/svc-atelier-700.webp" srcset="assets/img/svc-atelier-700.webp 700w, assets/img/svc-atelier-1100.webp 1100w" sizes="(min-width: 900px) 36vw, 100vw" alt="" loading="lazy" width="700" height="667" /></figure>
         </header>
         <ul class="svc-list">
           <li class="svc card-open">
@@ -382,6 +427,7 @@
 
     <!-- ============ MÉTHODE ============ -->
     <section class="section section-dark" id="methode">
+      <div class="sec-bg" aria-hidden="true"><img src="assets/img/bg-equipe-1000.webp" srcset="assets/img/bg-equipe-1000.webp 1000w, assets/img/bg-equipe-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1000" height="667" /></div>
       <div class="band" aria-hidden="true"></div>
       <div class="container">
         <header class="sec-head">
@@ -536,12 +582,16 @@
 
     <!-- ============ TARIFS ============ -->
     <section class="section section-mist" id="tarifs">
+      <div class="price-top">
+        <div class="sec-bg" aria-hidden="true"><img src="assets/img/bg-couture-1000.webp" srcset="assets/img/bg-couture-1000.webp 1000w, assets/img/bg-couture-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1000" height="667" /></div>
+        <div class="container">
+          <header class="sec-head">
+            <h2>Combien coûte votre site&nbsp;?</h2>
+            <p>Le prix est fixé dans le devis, avant le début du projet. Vous payez en deux fois&nbsp;: un acompte au lancement, le solde à la livraison.</p>
+          </header>
+        </div>
+      </div>
       <div class="container">
-        <header class="sec-head">
-          <h2>Combien coûte votre site&nbsp;?</h2>
-          <p>Le prix est fixé dans le devis, avant le début du projet. Vous payez en deux fois&nbsp;: un acompte au lancement, le solde à la livraison.</p>
-        </header>
-
         <div class="pricing">
           <article class="plan" data-plan-card="essentiel">
             <div class="plan-badges"><span class="plan-match">Conseillé pour vous</span></div>
@@ -650,6 +700,7 @@
           <h2>Questions fréquentes</h2>
           <p>Une autre question en tête&nbsp;? Écrivez-nous, on répond vite.</p>
           <a class="btn btn-wa" href="https://wa.me/237655282559?text=Bonjour%20SIPA%2C%20j'ai%20une%20question." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg> Poser ma question</a>
+          <figure class="side-photo faq-photo"><img src="assets/img/faq-appel-560.webp" srcset="assets/img/faq-appel-560.webp 560w, assets/img/faq-appel-880.webp 880w" sizes="(min-width: 900px) 30vw, 100vw" alt="" loading="lazy" width="560" height="706" /></figure>
         </header>
         <div class="faq">
           <details name="faq">
@@ -693,7 +744,8 @@
     </section>
 
     <!-- ============ CONTACT ============ -->
-    <section class="section" id="contact">
+    <section class="section section-photo" id="contact">
+      <div class="sec-bg" aria-hidden="true"><img src="assets/img/bg-message-1000.webp" srcset="assets/img/bg-message-1000.webp 1000w, assets/img/bg-message-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1000" height="667" /></div>
       <div class="container">
         <div class="contact">
           <div class="contact-copy">
@@ -701,7 +753,7 @@
             <p>Décrivez votre besoin en quelques mots. Vous recevez une proposition claire sous 24h, sans engagement.</p>
             <ul class="contact-methods">
               <li><a href="https://wa.me/237655282559?text=Bonjour%20SIPA%20Tech%20Solutions%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener"><span class="cm-ico"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg></span><span><small>WhatsApp</small>+237 655 282 559</span></a></li>
-              <li><a href="mailto:sipatechsolutions@gmail.com"><span class="cm-ico"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>E-mail</small>sipatechsolutions@gmail.com</span></a></li>
+              <li><a href="mailto:sipatechsolutions@gmail.com"><span class="cm-ico"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><small>E-mail</small>sipatechsolutions<wbr>@gmail.com</span></a></li>
               <li><div><span class="cm-ico"><svg class="ic" aria-hidden="true"><use href="#i-map-pin"/></svg></span><span><small>Basés au Cameroun</small>Projets partout dans le monde</span></div></li>
             </ul>
           </div>
@@ -770,7 +822,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <img src="assets/brand/logo-full.webp" alt="SIPA Tech Solutions" width="320" height="279" loading="lazy" />
+        <a href="#accueil" class="brand" aria-label="SIPA Tech Solutions, retour en haut de page"><img src="assets/brand/logo-icon.png" alt="" class="brand-icon" width="58" height="39" loading="lazy" /><span class="brand-text"><strong>SIPA</strong> Tech Solutions</span></a>
         <p>Agence web au Cameroun. Sites vitrines, boutiques en ligne et applications web, pour des clients au Cameroun et à l'étranger.</p>
       </div>
       <div class="footer-col">
@@ -796,6 +848,7 @@
         <span>Basés au Cameroun, projets partout dans le monde</span>
       </div>
     </div>
+    <p class="footer-mark" aria-hidden="true"><span>SIPA Tech Solutions</span></p>
     <div class="container footer-bottom">
       <span>© <span id="year">2026</span> SIPA Tech Solutions. Tous droits réservés.</span>
       <span class="footer-legal"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span>
@@ -803,7 +856,7 @@
   </footer>
 
   <!-- ============ FICHE DÉTAILLÉE (fenêtre qui s'ouvre au clic) ============ -->
-  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle">
+  <dialog class="sheet" id="sheet" aria-labelledby="sheetTitle" data-lenis-prevent>
     <div class="sheet-inner">
       <header class="sheet-head">
         <img class="sheet-img" id="sheetImg" alt="" hidden />
@@ -1398,6 +1451,11 @@
     <svg aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
 
+  <script src="assets/js/gsap.min.js?v=3.15.1" defer></script>
+  <script src="assets/js/ScrollTrigger.min.js?v=3.15.1" defer></script>
+  <script src="assets/js/SplitText.min.js?v=3.15.1" defer></script>
+  <script src="assets/js/lenis.min.js?v=1.3.30" defer></script>
   <script src="script.js" defer></script>
+  <script src="assets/js/motion.js?v=1" defer></script>
 </body>
 </html>

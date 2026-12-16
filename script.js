@@ -1,6 +1,7 @@
 /* ======================================================================
-   SIPA Tech Solutions — interactions (v4)
-   Pas d'animation au défilement : le mouvement répond aux actions du visiteur.
+   SIPA Tech Solutions — interactions (v5)
+   Ce fichier gère les interactions ; les animations au défilement sont
+   dans assets/js/motion.js (GSAP), qui s'appuie sur les crochets d'ici.
    =================================================================== */
 (function () {
   'use strict';
@@ -25,14 +26,27 @@
   }
   var WA_ICON = '<svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg> ';
 
-  /* En-tête et boutons WhatsApp qui apparaissent après le haut de page */
+  /* En-tête : se range quand on descend, revient dès qu'on remonte.
+     Boutons WhatsApp : apparaissent après le haut de page. */
+  var lastY = window.scrollY;
   function onScroll() {
     var y = window.scrollY;
     header.classList.toggle('scrolled', y > 10);
+    if (Math.abs(y - lastY) > 6) {
+      var hide = y > lastY && y > 520 && !nav.classList.contains('open');
+      header.classList.toggle('is-hidden', hide);
+      lastY = y;
+    }
     var past = y > window.innerHeight * 0.6;
     if (waFloat) waFloat.classList.toggle('show', past);
     if (mobileCta) mobileCta.classList.toggle('show', past);
   }
+  // Défilement doux vers un élément (Lenis s'il est actif, sinon le navigateur)
+  function scrollToEl(el) {
+    if (window.__lenis) window.__lenis.scrollTo(el, { offset: -24 });
+    else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+  header.addEventListener('focusin', function () { header.classList.remove('is-hidden'); });
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -129,18 +143,33 @@
     var exTabs = Array.prototype.slice.call(explorer.querySelectorAll('.ex-tab'));
     var exPanels = exTabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
     var exList = explorer.querySelector('.ex-list');
-    var exSelect = function (i, focus) {
+    var exIndex = 0;
+    // Marque l'onglet actif (utilisé aussi par la galerie défilante de motion.js)
+    var exMark = function (i) {
+      exIndex = i;
       exTabs.forEach(function (t, k) {
-        var on = k === i;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        exPanels[k].hidden = !on;
-        exPanels[k].classList.toggle('is-shown', on);
+        t.setAttribute('aria-selected', String(k === i));
+        t.tabIndex = k === i ? 0 : -1;
       });
-      if (focus) exTabs[i].focus();
-      revealTab(exTabs[i]);
     };
-    tablist(exTabs, exSelect);
+    var exSelect = function (i, focus) {
+      var gallery = explorer.classList.contains('is-gallery');
+      exMark(i);
+      if (!gallery) {
+        exPanels.forEach(function (p, k) {
+          p.hidden = k !== i;
+          p.classList.toggle('is-shown', k === i);
+        });
+        revealTab(exTabs[i]);
+      }
+      if (focus) exTabs[i].focus({ preventScroll: gallery });
+    };
+    tablist(exTabs, function (i, focus) {
+      exSelect(i, focus);
+      // en mode galerie, motion.js fait défiler jusqu'à la démo choisie
+      explorer.dispatchEvent(new CustomEvent('ex:select', { detail: { index: i } }));
+    });
+    explorer.sipa = { select: exSelect, mark: exMark, index: function () { return exIndex; }, panels: exPanels };
     // Liste verticale sur grand écran, rangée de pastilles sur téléphone
     var wide = window.matchMedia('(min-width: 901px)');
     var orient = function () { exList.setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal'); };
@@ -155,9 +184,13 @@
   var sectorPanel = document.getElementById('sectorPanel');
   var sectorTabs = Array.prototype.slice.call(document.querySelectorAll('.sector-tab'));
   if (sectorPanel && sectorTabs.length) {
+    var sectorBody = sectorPanel.querySelector('.sector-body');
+    var sectorChat = sectorPanel.querySelector('.sm-chat');
+    var sectorPhotos = Array.prototype.slice.call(sectorPanel.querySelectorAll('.sm-photos img'));
     var renderSector = function (i, focus, animate) {
       var tab = sectorTabs[i];
-      var tpl = document.getElementById('p-' + tab.getAttribute('data-sector'));
+      var key = tab.getAttribute('data-sector');
+      var tpl = document.getElementById('p-' + key);
       if (!tpl) return;
       var c = tpl.content;
       var heads = c.querySelectorAll('.pn-h');
@@ -166,35 +199,29 @@
       var small = c.querySelector('.pn-small');
       var demo = c.querySelector('.pn-demo');
 
-      var frag = document.createDocumentFragment();
-      if (lead) frag.appendChild(make('p', 'sp-lead', lead.innerHTML));
-      var grid = make('div', 'sp-grid');
-
-      var asks = make('div');
-      asks.appendChild(make('p', 'sp-label')).textContent = heads[0] ? heads[0].textContent : 'Ce que vos clients se demandent';
-      var chat = make('div', 'sp-chat');
+      // Sur la photo : les questions des clients, comme des messages reçus
+      var chat = document.createDocumentFragment();
+      chat.appendChild(make('p', 'sp-label')).textContent = heads[0] ? heads[0].textContent : 'Ce que vos clients se demandent';
       var bubbles = chat.appendChild(make('ul', 'bubbles'));
       c.querySelectorAll('.pn-asks li').forEach(function (li) { bubbles.appendChild(li.cloneNode(true)); });
-      asks.appendChild(chat);
 
-      var answers = make('div');
-      answers.appendChild(make('p', 'sp-label')).textContent = heads[1] ? heads[1].textContent : 'Les pages et fonctions qui comptent';
-      var ticks = answers.appendChild(make('ul', 'ticks'));
+      // À côté : les réponses que donne le site
+      var frag = document.createDocumentFragment();
+      if (lead) frag.appendChild(make('p', 'sp-lead', lead.innerHTML));
+      frag.appendChild(make('p', 'sp-label')).textContent = heads[1] ? heads[1].textContent : 'Les pages et fonctions qui comptent';
+      var ticks = frag.appendChild(make('ul', 'ticks'));
       c.querySelectorAll('.pn-check li').forEach(function (li) { ticks.appendChild(li.cloneNode(true)); });
       if (facts) {
         var dl = facts.cloneNode(true);
         dl.className = 'sp-facts';
-        answers.appendChild(dl);
+        frag.appendChild(dl);
       }
       if (small) {
-        var note = answers.appendChild(make('p', 'sp-note'));
+        var note = frag.appendChild(make('p', 'sp-note'));
         var h = small.previousElementSibling;
         if (h && h.classList.contains('pn-h')) note.appendChild(make('b')).textContent = h.textContent + ' : ';
         Array.prototype.forEach.call(small.childNodes, function (n) { note.appendChild(n.cloneNode(true)); });
       }
-      grid.appendChild(asks);
-      grid.appendChild(answers);
-      frag.appendChild(grid);
 
       var actions = make('div', 'sp-actions');
       var wa = actions.appendChild(make('a', 'btn btn-wa', WA_ICON + 'Demander un devis pour mon activité'));
@@ -204,14 +231,22 @@
       if (demo) actions.appendChild(demo.cloneNode(true));
       frag.appendChild(actions);
 
-      sectorPanel.textContent = '';
-      sectorPanel.appendChild(frag);
+      sectorChat.textContent = '';
+      sectorChat.appendChild(chat);
+      sectorBody.textContent = '';
+      sectorBody.appendChild(frag);
+      sectorPhotos.forEach(function (img) {
+        var on = img.getAttribute('data-sector') === key;
+        img.classList.toggle('is-active', on);
+        img.classList.remove('is-entering');
+        if (on && animate) { void img.offsetWidth; img.classList.add('is-entering'); }
+      });
       sectorPanel.setAttribute('aria-labelledby', tab.id);
       sectorTabs.forEach(function (t, k) {
         t.setAttribute('aria-selected', String(k === i));
         t.tabIndex = k === i ? 0 : -1;
       });
-      // les bulles s'animent seulement quand le visiteur change de secteur
+      // les bulles s'animent quand le visiteur change de secteur (motion.js les anime aussi à la première apparition)
       if (animate) sectorPanel.classList.add('is-shown');
       if (focus) tab.focus();
       revealTab(tab);
@@ -524,7 +559,7 @@
       history.replaceState(null, '', '#contact');
       hideSheet(false, function () {
         var target = document.getElementById('contact');
-        if (target) target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (target) scrollToEl(target);
         var nameInput = document.getElementById('name');
         if (nameInput && pointeurFin) nameInput.focus({ preventScroll: true });
       });
