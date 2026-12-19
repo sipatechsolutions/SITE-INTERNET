@@ -50,9 +50,9 @@
   var EASE = 'expo.out';
   var fine = mq('(hover: hover) and (pointer: fine)');
   var lenis = null;
-  var galleryST = null;
   var heroTl = null;
   var pending = new Map(); // élément pas encore apparu -> fonction qui le fait apparaître
+  var courses = new WeakMap(); // capture d'une démo -> sa course dans son écran (voir course())
 
   var failed = false;
   [smooth, hero, marquee, statement, gallery, sectors, headings, groups, blocks, photos,
@@ -146,7 +146,6 @@
   function scrollPad() { return parseFloat(getComputedStyle(root).scrollPaddingTop) || 0; }
 
   function targetY(target) {
-    if (galleryST && target.id === 'demos') return galleryST.start; // cadre exact de la galerie
     var y = target.getBoundingClientRect().top + window.scrollY;
     // en remontant, l'en-tête réapparaît : on garde sa place
     if (y < window.scrollY) y -= scrollPad();
@@ -471,7 +470,19 @@
       { opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.8)', clearProps: 'opacity,transform,transformOrigin' }, at + 1.1);
   }
 
-  /* ------------------------------- réalisations : galerie horizontale épinglée */
+  /* --------------------------- réalisations : les démos défilent dans leurs écrans */
+
+  // Course d'une capture dans son écran, en % de sa hauteur. Écran et image gardent leurs
+  // proportions à toutes les tailles : la valeur, mesurée une fois l'image affichée, ne change plus.
+  function course(img) {
+    var c = courses.get(img);
+    if (c != null) return c;
+    var ih = img.offsetHeight;
+    if (!ih) return 0; // panneau caché : on mesurera quand il s'affichera
+    c = Math.max(0, (1 - img.parentElement.clientHeight / ih) * 100);
+    courses.set(img, c);
+    return c;
+  }
 
   function gallery() {
     var demos = $('#demos');
@@ -479,57 +490,90 @@
     if (!demos || !explorer || !explorer.sipa) return;
     var sipa = explorer.sipa;
     var stage = $('.ex-stage', explorer);
-    var bar = $('.ex-progress span', explorer);
+    var list = $('.ex-list', explorer);
+    var tabs = $$('.ex-tab', explorer);
     var panels = sipa.panels;
     var n = panels.length;
     if (!stage || n < 2) return;
+    var screens = panels.map(function (p) { return $$('.ex-screen img', p); });
+    // durées relatives : la pause sur une démo (sa page défile), puis le passage à la suivante
+    var DWELL = 1, SLIDE = .9, CYCLE = DWELL + SLIDE;
 
-    gsap.matchMedia().add('(min-width: 1080px) and (min-height: 700px)', function () {
+    gsap.matchMedia().add({ wide: '(min-width: 1080px) and (min-height: 700px)', any: 'all' }, function (ctx) {
+      return ctx.conditions.wide ? showroom() : browse();
+    });
+
+    // Grand écran : la vitrine se fige sous le titre. La page de chaque démo défile dans
+    // l'ordinateur et le téléphone, puis la démo suivante glisse à sa place.
+    function showroom() {
       demos.classList.add('has-gallery');
       explorer.classList.add('is-gallery');
+      if (list) list.setAttribute('aria-orientation', 'horizontal');
       panels.forEach(function (p) { p.hidden = false; p.classList.remove('is-shown'); });
+      // venue d'un écran plus étroit : l'entrée en fondu ne doit pas fausser l'épinglage
+      if (pending.has(explorer)) { pending.delete(explorer); gsap.set(explorer, { clearProps: 'opacity,transform' }); }
 
-      // chaque démo s'aligne à gauche à son tour, la dernière comprise
-      var dist = function () { return Math.max(0, panels[n - 1].offsetLeft - panels[0].offsetLeft); };
-      var tween = gsap.to(stage, {
-        x: function () { return -dist(); }, ease: 'none',
-        scrollTrigger: {
-          trigger: demos, pin: true, start: 'top top',
-          end: function () { return '+=' + dist(); },
-          scrub: lenis ? .5 : 1, invalidateOnRefresh: true, anticipatePin: 1,
-          refreshPriority: 1, // calculé avant tout ce qui suit la section
-          onUpdate: function (self) {
-            var i = Math.round(self.progress * (n - 1));
-            if (i !== sipa.index()) sipa.mark(i);
-            if (bar) bar.style.transform = 'scaleX(' + self.progress.toFixed(4) + ')';
-          }
-        }
+      // les captures se chargent à l'approche de la section, pas au chargement de la page
+      ScrollTrigger.create({
+        trigger: demos, start: 'top 250%', once: true,
+        onEnter: function () { screens.forEach(function (s) { s.forEach(function (im) { im.loading = 'eager'; }); }); }
       });
-      galleryST = tween.scrollTrigger;
+
+      var offset = function (k) { return panels[k].offsetLeft - panels[0].offsetLeft; };
+      var tl = gsap.timeline({ defaults: { ease: 'none' }, onUpdate: follow });
+      panels.forEach(function (p, k) {
+        var at = k * CYCLE;
+        tl.addLabel('demo' + k, at);
+        // la page défile dans l'ordinateur ; le téléphone suit avec un léger retard
+        screens[k].forEach(function (im, j) {
+          tl.fromTo(im, { yPercent: 0 }, {
+            yPercent: function () { return -course(im); }, duration: DWELL * (j ? .84 : 1), immediateRender: false
+          }, at + (j ? DWELL * .16 : 0));
+        });
+        if (k === n - 1) return;
+        // passage à la suivante : le texte s'efface, les écrans glissent, le nouveau texte arrive
+        var t = at + DWELL;
+        var next = panels[k + 1];
+        tl.fromTo(stage, { x: function () { return -offset(k); } }, {
+          x: function () { return -offset(k + 1); }, duration: SLIDE, ease: 'power2.inOut', immediateRender: !k
+        }, t);
+        tl.fromTo($('.ex-copy', p), { opacity: 1, x: 0 }, { opacity: 0, x: -60, duration: SLIDE * .45, ease: 'power1.in', immediateRender: false }, t);
+        tl.fromTo($('.ex-media', p), { opacity: 1, scale: 1 }, { opacity: .3, scale: .92, duration: SLIDE, immediateRender: false }, t);
+        tl.fromTo($('.ex-media', next), { opacity: .3, scale: .92 }, { opacity: 1, scale: 1, duration: SLIDE }, t);
+        tl.fromTo($('.ex-copy', next), { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: SLIDE * .55, ease: 'power2.out' }, t + SLIDE * .45);
+      });
+
+      var st = ScrollTrigger.create({
+        animation: tl, trigger: explorer, pin: true, start: 'center center', // la vitrine se fige au milieu de l'écran
+        end: function () { return '+=' + Math.round(tl.duration() * window.innerHeight * .66); },
+        scrub: lenis ? .5 : 1, invalidateOnRefresh: true, anticipatePin: 1,
+        refreshPriority: 1 // calculé avant tout ce qui suit la section
+      });
       ScrollTrigger.sort();
 
-      // chaque démo se met au point en arrivant
-      panels.forEach(function (p, k) {
-        if (!k) return;
-        var media = $('.ex-media', p);
-        var copy = $('.ex-copy', p);
-        if (media) gsap.fromTo(media, { scale: .9, opacity: .35 }, {
-          scale: 1, opacity: 1, ease: 'none',
-          scrollTrigger: { containerAnimation: tween, trigger: p, start: 'left 100%', end: 'left 30%', scrub: true }
+      // onglet de la démo en cours ; sa barre se remplit pendant que sa page défile
+      function follow() {
+        if (!tl) return;
+        var t = tl.time();
+        var i = Math.min(n - 1, Math.floor((t + SLIDE / 2) / CYCLE));
+        if (i !== sipa.index()) sipa.mark(i);
+        tabs.forEach(function (tab, k) {
+          tab.style.setProperty('--fill', Math.min(1, Math.max(0, (t - k * CYCLE) / DWELL)).toFixed(3));
         });
-        if (copy) gsap.fromTo(copy, { x: 80, opacity: 0 }, {
-          x: 0, opacity: 1, ease: 'none',
-          scrollTrigger: { containerAnimation: tween, trigger: p, start: 'left 75%', end: 'left 25%', scrub: true }
-        });
-      });
+      }
+      follow();
+
+      // la première démo entre en scène : les écrans montent, puis le texte
+      var intro = $$('.frame-browser, .frame-phone', panels[0]).concat($$('.ex-copy > *', panels[0]));
+      intro.forEach(function (el, k) { prime(el, { opacity: 0, y: k < 2 ? 70 : 24 }); });
+      ScrollTrigger.create({ trigger: explorer, start: 'top 72%', once: true, onEnter: function () { rise(intro, .07); } });
 
       var yFor = function (i) {
-        var st = tween.scrollTrigger;
-        return Math.round(st.start + (st.end - st.start) * i / (n - 1));
+        return Math.round(st.start + (st.end - st.start) * tl.labels['demo' + i] / tl.duration());
       };
-      // onglet choisi : on fait défiler jusqu'à sa démo
+      // onglet choisi : on fait défiler jusqu'au début de sa démo
       var onSelect = function (e) { scrollToY(yFor(e.detail.index)); };
-      // au clavier, une démo hors champ qui reçoit le focus vient au centre
+      // au clavier, une démo hors champ qui reçoit le focus vient se placer
       var onFocus = function (e) {
         var p = e.target.closest && e.target.closest('.ex-panel');
         if (!p) return;
@@ -547,11 +591,26 @@
         explorer.removeEventListener('focusin', onFocus);
         demos.classList.remove('has-gallery');
         explorer.classList.remove('is-gallery');
-        if (bar) bar.style.transform = '';
-        galleryST = null;
+        tabs.forEach(function (tab) { tab.style.removeProperty('--fill'); });
+        if (list) list.setAttribute('aria-orientation', mq('(min-width: 901px)') ? 'vertical' : 'horizontal');
         sipa.select(sipa.index(), false);
       };
-    });
+    }
+
+    // Tablette et téléphone : une démo à la fois ; sa page défile dans les écrans
+    // pendant qu'on fait défiler la nôtre
+    function browse() {
+      var p = 0;
+      var paint = function () {
+        screens[sipa.index()].forEach(function (im) { gsap.set(im, { yPercent: -p * course(im) }); });
+      };
+      ScrollTrigger.create({
+        trigger: stage, start: 'top 92%', end: 'top 8%',
+        onUpdate: function (self) { p = self.progress; paint(); }
+      });
+      explorer.addEventListener('ex:select', paint);
+      return function () { explorer.removeEventListener('ex:select', paint); };
+    }
   }
 
   /* ------------------------------------------------------- votre activité */
@@ -624,6 +683,7 @@
   function blocks() {
     ['.explorer', '.process', '.finder', '.assure h3', '.pay-note', '.contact'].forEach(function (sel) {
       $$(sel).forEach(function (el) {
+        if (el.classList.contains('is-gallery')) return; // vitrine épinglée : sa première démo a sa propre entrée
         prime(el, { opacity: 0, y: 46 });
         onView(el, function () { rise([el], 0); }, 'top 90%');
       });
@@ -642,7 +702,7 @@
       if (!im) return;
       var host = bg.parentElement;
       if (host.id === 'demos') {
-        // la section s'épingle ensuite : le fond se cale pendant l'approche
+        // la photo ne couvre que le haut de cette longue section : elle se cale pendant l'approche
         gsap.fromTo(im, { yPercent: -6 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'top top', scrub: true } });
       } else {
         gsap.fromTo(im, { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: host, start: 'top bottom', end: 'bottom top', scrub: true } });
@@ -809,8 +869,7 @@
     });
     var fix = function () {
       if (moved) return;
-      var y = galleryST && target.id === 'demos' ? galleryST.start
-        : Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - scrollPad()));
+      var y = Math.max(0, Math.round(target.getBoundingClientRect().top + window.scrollY - scrollPad()));
       if (lenis) { measure(); lenis.scrollTo(y, { immediate: true, force: true }); }
       else window.scrollTo(0, y);
     };

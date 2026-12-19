@@ -151,10 +151,10 @@ strong, b { font-weight: 650; }
 .frame-bar i { width: 9px; height: 9px; border-radius: 50%; background: #cfd7e3; }
 .frame-bar span { margin-left: 10px; flex: 0 1 220px; overflow: hidden; padding: 3px 12px; border-radius: 999px; background: #fff;
   font-size: .74rem; line-height: 1.3; white-space: nowrap; color: #5a6780; }
-.frame-browser img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.frame-browser > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
 .frame-phone { position: absolute; right: 0; bottom: 0; width: 29%; padding: 6px; border-radius: 26px; background: #050b1c;
   box-shadow: 0 40px 70px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.14); }
-.frame-phone img { width: 100%; aspect-ratio: 390 / 800; object-fit: cover; object-position: top; border-radius: 20px; }
+.frame-phone > img { width: 100%; aspect-ratio: 390 / 800; object-fit: cover; object-position: top; border-radius: 20px; }
 .sc-try { position: absolute; left: 0; bottom: 0; display: inline-flex; align-items: center; gap: 12px; max-width: 64%;
   padding: 10px 16px 10px 12px; border-radius: 14px; border: 1px solid rgba(255,255,255,.2); background: rgba(11,26,63,.78);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-size: .9rem; line-height: 1.3; text-align: left; color: #fff;
@@ -901,7 +901,7 @@ html.sheet-open { overflow: hidden; }
   .frame-bar i { width: 7px; height: 7px; }
   .frame-bar span { display: none; }
   .frame-phone { width: 31%; padding: 4px; border-radius: 18px; }
-  .frame-phone img { border-radius: 14px; }
+  .frame-phone > img { border-radius: 14px; }
   .sc-try { max-width: 66%; padding: 8px 12px 8px 10px; font-size: .84rem; }
   .sc-try b { font-size: .92rem; }
   .sc-try small { font-size: .8rem; }
@@ -1247,28 +1247,58 @@ html.lenis { scroll-behavior: auto !important; }
 .section-night .ex-copy h3 { color: #fff; }
 .section-night .ex-copy p { color: var(--on-dark); }
 .section-night .ex-media .frame-browser { box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 60px 100px -45px rgba(0,0,0,.85); }
-.ex-progress { display: none; }
 
-/* Mode galerie (grand écran) : la section se fige et les démos défilent à l'horizontale */
-#demos.has-gallery { display: flex; flex-direction: column; justify-content: center; min-height: 100vh;
-  padding-block: clamp(86px, 10vh, 112px) clamp(36px, 5vh, 56px); }
-#demos.has-gallery .sec-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; max-width: none; margin-bottom: clamp(22px, 3.5vh, 36px); }
+/* Les écrans contiennent la page entière de chaque démo : motion.js la fait défiler */
+.ex-screen { display: block; overflow: hidden; background: #eef2f7; }
+.frame-browser .ex-screen { aspect-ratio: 16 / 10; }
+.frame-phone .ex-screen { aspect-ratio: 390 / 800; border-radius: 20px; background: #fff; }
+.ex-screen img { width: 100%; }
+
+/* Chaque démo apporte sa lumière : un halo à la couleur de sa marque, derrière les écrans */
+.ex-media { isolation: isolate; }
+.ex-media::before { content: ''; position: absolute; z-index: -1; inset: -24% -8% -16% -16%; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(var(--glow) / .7), rgb(var(--glow) / .3) 55%, rgb(var(--glow) / 0)); }
+#ex-panel-1 { --glow: 242 163 58; }  /* Meridian : mangue */
+#ex-panel-2 { --glow: 51 140 237; }  /* Nimbus : bleu */
+#ex-panel-3 { --glow: 255 90 31; }   /* APEX : orange */
+#ex-panel-4 { --glow: 63 165 101; }  /* La Ferme : feuille */
+#ex-panel-5 { --glow: 20 163 140; }  /* Carnet : vert d'eau */
+.ex-list { z-index: 1; } /* les onglets passent devant le halo */
+@media (max-width: 900px) { .ex-list { position: relative; top: auto; } }
+.ex-track { display: none; }
+
+/* Changement de démo par les onglets : le site remonte, le téléphone suit, puis le texte */
+.ex-panel.is-shown { animation: none; }
+.ex-panel.is-shown .frame-browser { animation: ex-in .7s var(--ease-out) backwards; }
+.ex-panel.is-shown .frame-phone { animation: ex-in-phone .85s var(--ease-out) .1s backwards; }
+.ex-panel.is-shown .ex-media::before { animation: soft-in 1s var(--ease) backwards; }
+.ex-panel.is-shown .ex-copy > * { animation: rise .6s var(--ease-out) backwards; }
+.ex-panel.is-shown .ex-copy > :nth-child(2) { animation-delay: .06s; }
+.ex-panel.is-shown .ex-copy > :nth-child(3) { animation-delay: .12s; }
+.ex-panel.is-shown .ex-copy > :nth-child(n+4) { animation-delay: .18s; }
+@keyframes ex-in { from { opacity: 0; transform: translateY(20px) scale(.985); } }
+@keyframes ex-in-phone { from { opacity: 0; transform: translateY(40px); } }
+
+/* Mode galerie (grand écran) : la vitrine se fige sous le titre ; chaque démo fait défiler
+   ses pages, puis la suivante glisse à sa place. Les onglets servent de barre de progression. */
+#demos.has-gallery .sec-head { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px 56px; align-items: end; max-width: none;
+  margin-bottom: clamp(56px, 8vh, 96px); }
 #demos.has-gallery .sec-head p { margin-top: 0; }
-.explorer.is-gallery { display: block; }
-.explorer.is-gallery .ex-list { position: relative; top: auto; flex-direction: row; gap: 8px; margin-bottom: clamp(18px, 3vh, 30px); border: 0; }
-.explorer.is-gallery .ex-tab { width: auto; min-height: 44px; padding: 9px 18px; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; transition: background .25s, border-color .25s; }
+.explorer.is-gallery { display: flex; flex-direction: column; }
+.explorer.is-gallery .ex-list { position: relative; top: auto; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(14px, 2.2vw, 34px);
+  margin-bottom: clamp(16px, 3.5vh, 40px); border: 0; }
+.explorer.is-gallery .ex-tab { display: block; min-height: 44px; padding: 10px 0 15px; border: 0; border-radius: 0; background: none; }
 .explorer.is-gallery .ex-tab span, .explorer.is-gallery .ex-tab::before, .explorer.is-gallery .ex-tab::after { display: none; }
-.explorer.is-gallery .ex-tab b { font-size: 1rem; font-weight: 650; white-space: nowrap; transition: color .25s; }
-.explorer.is-gallery .ex-tab:hover { border-color: rgba(255,255,255,.6); }
-.explorer.is-gallery .ex-tab[aria-selected="true"] { background: #fff; border-color: #fff; }
-.explorer.is-gallery .ex-tab[aria-selected="true"] b { color: var(--indigo); }
-.explorer.is-gallery .ex-stage { display: flex; gap: clamp(48px, 6vw, 96px); width: max-content; will-change: transform; }
-.explorer.is-gallery .ex-panel { width: min(calc(min(100vw, var(--maxw)) - 2 * var(--pad) - 48px), calc((100vh - 330px) * 2.2)); grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  align-items: center; gap: clamp(28px, 4vw, 60px); }
-.explorer.is-gallery .ex-panel.is-shown { animation: none; }
+.explorer.is-gallery .ex-tab b { display: block; font-size: 1.02rem; font-weight: 650; line-height: 1.25; color: rgba(255,255,255,.58); transition: color .3s var(--ease); }
+.explorer.is-gallery .ex-tab:hover b, .explorer.is-gallery .ex-tab[aria-selected="true"] b { color: #fff; }
+.explorer.is-gallery .ex-track { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; overflow: hidden; border-radius: 2px; background: rgba(255,255,255,.16); }
+.explorer.is-gallery .ex-track::after { content: ''; position: absolute; inset: 0; background: #fff; transform: scaleX(var(--fill, 0)); transform-origin: 0 50%; }
+.explorer.is-gallery .ex-stage { display: flex; align-items: center; gap: clamp(56px, 5.5vw, 96px); width: max-content; will-change: transform; }
+/* largeur d'une démo : assez pour laisser voir la suivante à droite, et des écrans qui tiennent en hauteur */
+.explorer.is-gallery .ex-panel { --copy: clamp(322px, 24vw, 350px); --gap: clamp(40px, 4.4vw, 72px);
+  width: min(1320px, calc(100vw - max(var(--pad), (100vw - var(--maxw)) / 2 + var(--pad)) - 150px), calc((100vh - 280px) * 1.55 + var(--gap) + var(--copy)));
+  grid-template-columns: minmax(0, 1fr) var(--copy); gap: var(--gap); align-items: center; }
 .explorer.is-gallery .ex-copy { grid-template-columns: 1fr; gap: 12px; }
-.explorer.is-gallery .ex-progress { display: block; height: 2px; margin-top: clamp(18px, 3vh, 30px); border-radius: 2px; background: rgba(255,255,255,.14); overflow: hidden; }
-.ex-progress span { display: block; height: 100%; background: var(--sky); transform: scaleX(0); transform-origin: left; }
 
 /* ---------- Votre activité : la photo du métier, les questions posées dessus ---------- */
 .sector-panel { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); padding: 0; overflow: hidden; border-radius: 30px; }
@@ -1407,13 +1437,15 @@ html.lenis { scroll-behavior: auto !important; }
   .sector-media::after { display: none; }
   .sm-chat { height: auto; padding: 22px 20px 26px; }
 }
-/* Galerie sur écran peu haut : titre et colonnes resserrés pour que la démo tienne entière */
+/* Galerie sur écran peu haut : le texte de chaque démo se resserre pour tenir à côté des écrans */
 @media (min-width: 1080px) and (max-height: 800px) {
-  #demos.has-gallery { padding-top: 76px; }
-  #demos.has-gallery .sec-head h2 { font-size: clamp(1.9rem, 5.4vh, 3.35rem); }
-  #demos.has-gallery .sec-head p { font-size: 1rem; }
-  .explorer.is-gallery .ex-panel { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+  .explorer.is-gallery .ex-copy { gap: 10px; }
+  .explorer.is-gallery .ex-copy h3 { font-size: 1.5rem; }
+  .explorer.is-gallery .ex-copy p, .explorer.is-gallery .ex-copy .ticks { font-size: .95rem; }
+  .explorer.is-gallery .ex-copy .ticks { gap: 7px; }
 }
+@media (max-width: 680px) {
+  .frame-phone .ex-screen { border-radius: 14px; } }
 @media (max-width: 1080px) and (orientation: landscape) {
   .hero-copy { padding-top: clamp(120px, 24svh, 220px); }
 }
@@ -1446,6 +1478,7 @@ html.lenis { scroll-behavior: auto !important; }
 @media (prefers-reduced-motion: reduce) {
   .site-header.is-hidden { transform: none; }
   .sm-photos img.is-entering { animation: none; }
+  .ex-panel.is-shown .frame-phone, .ex-panel.is-shown .ex-copy > * { animation-delay: 0s !important; }
 }
 
 /* Titres découpés par motion.js : chaque ligne glisse hors de son masque.
