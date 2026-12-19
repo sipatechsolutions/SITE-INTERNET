@@ -337,7 +337,7 @@
     });
   }
 
-  /* ------------------------------------------------------------ promesse */
+  /* ------------------------------- promesse : le parcours d'un client en trois scènes */
 
   function statement() {
     var sec = $('.statement');
@@ -351,17 +351,124 @@
         scrollTrigger: { trigger: text, start: 'top 80%', end: 'bottom 45%', scrub: .5 }
       });
     }
-    var figs = $$('.st-ph', sec);
-    figs.forEach(function (fig, k) { wipe(fig, k * .12, 'top 92%'); });
+    var list = $('.journey', sec);
+    if (!list) return;
+    var steps = $$('.jr', list);
+
+    var copy = [];
+    steps.forEach(function (s) { copy = copy.concat($$('.jr-copy > *', s)); });
+    copy.forEach(function (el) { prime(el, { opacity: 0, y: 24 }); });
+    ScrollTrigger.batch(copy, { start: 'top 90%', once: true, onEnter: function (batch) { rise(batch, .08); } });
+
+    thread(list, steps);
+    steps.forEach(scene);
+
+    // ordinateur : les scènes flottent à des vitesses différentes, celle du milieu davantage
     gsap.matchMedia().add('(min-width: 1081px)', function () {
-      [18, 34, 12].forEach(function (s, k) {
-        if (!figs[k]) return;
-        gsap.fromTo(figs[k], { yPercent: s }, {
-          yPercent: -s, ease: 'none',
-          scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true }
-        });
+      $$('.jr-scene', list).forEach(function (s, k) {
+        var a = k === 1 ? 44 : 18;
+        gsap.fromTo(s, { y: a }, { y: -a, ease: 'none', scrollTrigger: { trigger: list, start: 'top bottom', end: 'bottom top', scrub: true } });
       });
     });
+  }
+
+  // Le fil se coud d'un numéro au suivant pendant le défilement ; chaque numéro s'allume quand le fil l'atteint
+  function thread(list, steps) {
+    var nums = steps.map(function (s) { return $('.jr-num', s); });
+    var links = $$('.jr-link', list);
+    if (!links.length) return;
+    var done = [];
+    var paint = function () {
+      links.forEach(function (l, k) { if (nums[k + 1]) nums[k + 1].classList.toggle('is-dim', !(done[k] > .995)); });
+    };
+    gsap.matchMedia().add({ wide: '(min-width: 901px)', tall: '(max-width: 900px)' }, function (ctx) {
+      var wide = ctx.conditions.wide;
+      done = links.map(function () { return 0; });
+      links.forEach(function (l, k) {
+        // en colonnes, les fils se suivent sur la rangée des numéros ; à la verticale, la pointe du fil suit le bas de l'écran
+        var st = wide
+          ? { trigger: list, start: 'top ' + (86 - k * 20) + '%', end: 'top ' + (66 - k * 20) + '%' }
+          : { trigger: l, start: 'top 74%', end: 'bottom 74%' };
+        st.scrub = .5;
+        gsap.fromTo(l, { '--p': 0 }, {
+          '--p': 1, ease: 'none', scrollTrigger: st,
+          onUpdate: function () { done[k] = this.progress(); paint(); }
+        });
+      });
+      paint();
+      return function () { nums.forEach(function (n) { if (n) n.classList.remove('is-dim'); }); };
+    });
+  }
+
+  // Une scène : la photo s'ouvre, puis le morceau d'écran se pose dessus et s'anime
+  function scene(step, k) {
+    var fig = $('.jr-photo', step);
+    if (!fig) return;
+    var im = $('img', fig);
+    var ui = $('.jr-ui', step);
+    gsap.set(fig, { clipPath: 'inset(100% 0% 0% 0%)', boxShadow: 'none' });
+    if (ui) gsap.set(ui, { opacity: 0, y: 28 });
+    var run = function () {
+      pending.delete(fig);
+      if (ui) pending.delete(ui);
+      var tl = gsap.timeline({ delay: k * .14 });
+      tl.to(fig, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath,boxShadow' }, 0);
+      if (im) tl.fromTo(im, { scale: 1.3 }, { scale: 1, duration: 2.1, ease: EASE, clearProps: 'transform' }, 0);
+      if (!ui) return;
+      tl.fromTo(ui, { opacity: 0, y: 28, scale: .96 },
+        { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'back.out(1.4)', clearProps: 'opacity,transform' }, 1);
+      if (ui.classList.contains('jr-search')) typing(tl, ui, 1.35);
+      else if (ui.classList.contains('jr-site')) page(tl, ui, 1.2);
+      else if (ui.classList.contains('jr-chat')) message(tl, ui, 1.2);
+    };
+    pending.set(fig, run);
+    if (ui) pending.set(ui, run);
+    ScrollTrigger.create({
+      trigger: fig, start: 'top 86%', once: true,
+      onEnter: function () { if (pending.get(fig) === run) run(); }
+    });
+  }
+
+  // 1. la recherche se tape lettre à lettre, à un rythme irrégulier, puis le résultat apparaît
+  function typing(tl, ui, at) {
+    var q = $('.jr-q-text', ui);
+    var caret = $('.jr-caret', ui);
+    var hit = $('.jr-hit', ui);
+    if (!q) return;
+    var full = q.textContent;
+    var type = function (i) { q.textContent = full.slice(0, i); };
+    tl.call(type, [0], 0);
+    if (hit) tl.set(hit, { opacity: 0, y: -10 }, 0);
+    if (caret) tl.call(function () { caret.classList.add('is-typing'); }, null, at);
+    var t = at;
+    for (var i = 1; i <= full.length; i++) {
+      t += .04 + (i * 7 % 5) * .014 + (full.charAt(i - 1) === ' ' ? .05 : 0);
+      tl.call(type, [i], t);
+    }
+    if (caret) tl.call(function () { caret.classList.remove('is-typing'); }, null, t + .05);
+    if (hit) tl.to(hit, { opacity: 1, y: 0, duration: .8, ease: EASE, clearProps: 'opacity,transform' }, t + .35);
+  }
+
+  // 2. la page de la boutique se remplit, le bouton WhatsApp lance une onde
+  function page(tl, ui, at) {
+    var rows = $$('.jr-name, .jr-row', ui);
+    var btn = $('.jr-btn', ui);
+    if (rows.length) tl.fromTo(rows, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .7, ease: EASE, stagger: .09, clearProps: 'opacity,transform' }, at);
+    if (!btn) return;
+    tl.fromTo(btn, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .7, ease: EASE, clearProps: 'opacity,transform' }, at + .3);
+    tl.fromTo(btn, { boxShadow: '0 0 0 0 rgba(37,211,102,.55)' },
+      { boxShadow: '0 0 0 14px rgba(37,211,102,0)', duration: 1.3, ease: 'power2.out', clearProps: 'boxShadow' }, at + .95);
+  }
+
+  // 3. « en train d'écrire… », puis le message arrive
+  function message(tl, ui, at) {
+    var dots = $('.jr-dots', ui);
+    var msg = $('.jr-msg', ui);
+    if (!dots || !msg) return;
+    tl.set(dots, { display: 'flex' }, 0);
+    tl.set(dots, { display: 'none' }, at + 1.1);
+    tl.fromTo(msg, { opacity: 0, scale: .92, transformOrigin: '0% 0%' },
+      { opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.8)', clearProps: 'opacity,transform,transformOrigin' }, at + 1.1);
   }
 
   /* ------------------------------- réalisations : galerie horizontale épinglée */
