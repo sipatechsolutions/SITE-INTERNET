@@ -691,7 +691,7 @@
   }
 
   function photos() {
-    $$('.side-photo').forEach(function (fig) { wipe(fig, 0, 'top 88%'); });
+    $$('.side-photo, .svc-stage').forEach(function (fig) { wipe(fig, 0, 'top 88%'); });
   }
 
   /* ------------------------------------------------- fonds photo en parallaxe */

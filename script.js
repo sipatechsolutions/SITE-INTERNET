@@ -364,6 +364,82 @@
   }
 
   /* ==================================================================
+     Services : sur grand écran, la scène montre le service au centre de
+     l'écran (ou survolé) ; ailleurs, chaque service porte sa scène
+     ================================================================ */
+  var svcBoard = document.querySelector('.svc-board');
+  if (svcBoard) {
+    var svcRows = [].slice.call(svcBoard.querySelectorAll('.svc'));
+    var svcScenes = [].slice.call(svcBoard.querySelectorAll('.svc-scene'));
+    var svcBox = svcBoard.querySelector('.svc-scenes');
+    var svcWide = window.matchMedia('(min-width: 860px)');
+    var svcStill = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var svcCurrent = -1, svcIO = null;
+
+    var playScene = function (sc) {
+      sc.classList.remove('is-play');
+      if (svcStill.matches) return;
+      void sc.offsetWidth; // relance les animations CSS de la scène
+      sc.classList.add('is-play');
+    };
+    var showService = function (i) {
+      if (i < 0 || i === svcCurrent || !svcBoard.classList.contains('is-staged')) return;
+      svcCurrent = i;
+      svcRows.forEach(function (r, k) { r.classList.toggle('is-active', k === i); });
+      svcScenes.forEach(function (s, k) {
+        s.classList.toggle('is-on', k === i);
+        if (k !== i) s.classList.remove('is-play');
+      });
+      playScene(svcScenes[i]);
+    };
+    var layoutServices = function () {
+      if (svcIO) { svcIO.disconnect(); svcIO = null; }
+      svcCurrent = -1;
+      svcRows.forEach(function (r) { r.classList.remove('is-active'); });
+      if (!('IntersectionObserver' in window)) return; // navigateur ancien : la scène reste sur le premier service
+      if (svcWide.matches) {
+        svcScenes.forEach(function (s, k) {
+          if (s.parentNode !== svcBox) svcBox.appendChild(s);
+          s.classList.remove('is-play');
+          s.classList.toggle('is-on', k === 0);
+        });
+        svcBoard.classList.remove('is-inline');
+        svcBoard.classList.add('is-staged');
+        // une ligne fine au milieu de l'écran : le service qui la traverse passe sur scène
+        svcIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) { if (e.isIntersecting) showService(svcRows.indexOf(e.target)); });
+        }, { rootMargin: '-50% 0px -50% 0px' });
+        svcRows.forEach(function (r) { svcIO.observe(r); });
+      } else {
+        svcBoard.classList.remove('is-staged');
+        svcBoard.classList.add('is-inline');
+        svcScenes.forEach(function (s, k) {
+          if (s.parentNode !== svcRows[k]) svcRows[k].insertBefore(s, svcRows[k].firstChild);
+          s.classList.remove('is-play');
+          s.classList.add('is-on');
+        });
+        // chaque scène se joue une fois, quand elle arrive à l'écran
+        svcIO = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            playScene(e.target);
+            svcIO.unobserve(e.target);
+          });
+        }, { threshold: .45 });
+        svcScenes.forEach(function (s) { svcIO.observe(s); });
+      }
+    };
+    svcRows.forEach(function (r, k) {
+      // un vrai mouvement de souris (pas le défilement sous un pointeur immobile)
+      r.addEventListener('pointermove', function (e) { if (e.pointerType === 'mouse') showService(k); });
+      r.addEventListener('focusin', function () { showService(k); });
+    });
+    layoutServices();
+    if (svcWide.addEventListener) svcWide.addEventListener('change', layoutServices);
+    else if (svcWide.addListener) svcWide.addListener(layoutServices);
+  }
+
+  /* ==================================================================
      Trouver ma formule : trois questions, une recommandation
      ================================================================ */
   var finder = document.getElementById('finderForm');
