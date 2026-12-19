@@ -221,8 +221,12 @@
       facts: $('.hero-facts', sec),
       marquee: $('.marquee', sec)
     };
+    // l'en-tête entre avec la scène : logo, puis liens (ou bouton du menu sur petit écran)
+    var head = $('#header');
+    var headItems = head ? [$('.brand', head)].concat(mq('(max-width: 1160px)') ? [$('.menu-toggle', head)] : $$('.nav > a', head))
+      .filter(Boolean) : [];
     var all = [photo, img, phone, p.eyebrow, p.title, p.lead, p.browser, p.tryBtn, p.notif, p.facts, p.marquee]
-      .filter(Boolean).concat(p.ctas);
+      .filter(Boolean).concat(p.ctas, headItems);
     var split = null;
 
     var fail = function (err) {
@@ -247,6 +251,7 @@
         { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, 0);
       // l'image reste légèrement agrandie : marge pour la parallaxe au pointeur
       tl.fromTo(one(img), { scale: 1.32 }, { scale: 1.04, duration: 2.4 }, 0);
+      if (headItems.length) tl.fromTo(headItems, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 1, stagger: .045 }, .12);
       tl.fromTo(one(p.eyebrow), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .9 }, .3);
       if (split) {
         tl.set(p.title, { autoAlpha: 1 }, .36);
@@ -276,6 +281,7 @@
         root.classList.remove('motion');
         gsap.set(one(photo), { clearProps: 'clipPath' });
         gsap.set(p.ctas.concat(one(p.eyebrow), one(p.lead), one(p.tryBtn), one(p.facts)), { clearProps: 'transform' });
+        gsap.set(headItems, { clearProps: 'opacity,transform' });
         thaw(p.ctas);
         heroTl = null;
         if (p.notif) gsap.to(p.notif, { y: -7, duration: 2.8, ease: 'sine.inOut', yoyo: true, repeat: -1 });

@@ -53,6 +53,7 @@
   /* Menu mobile */
   function setMenu(open) {
     nav.classList.toggle('open', open);
+    header.classList.toggle('menu-open', open);
     menuToggle.classList.toggle('open', open);
     menuToggle.setAttribute('aria-expanded', String(open));
     menuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
