@@ -628,8 +628,8 @@
         opacity: 1, y: 0, duration: 1.2, ease: EASE,
         onComplete: function () { gsap.set(panel, { clearProps: 'opacity,transform' }); panel.style.transition = ''; }
       });
-      // les questions des clients arrivent comme des messages (animation CSS .is-shown)
-      panel.classList.add('is-shown');
+      // une fois le panneau posé : chaque question arrive, le fil se tend, la page répond (animations CSS .is-shown)
+      gsap.delayedCall(.35, function () { panel.classList.add('is-shown'); });
       if (!pics) return;
       gsap.to(pics, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', delay: .1, clearProps: 'clipPath' });
       var active = $('img.is-active', pics);
