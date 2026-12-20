@@ -919,6 +919,31 @@
         proc.classList.toggle('in-view', entries[0].isIntersecting);
       }, { threshold: 0.3 }).observe(proc);
     }
+    // Profondeur : la photo et les cartes de l'étape suivent un peu la souris (souris seulement, sans réduction des animations)
+    var procStage = proc.querySelector('.process-stage');
+    if (procStage && window.matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+      var pX = 0, pY = 0, pOn = false, pFrame = 0;
+      var procTilt = function () {
+        pFrame = 0;
+        var mx = 0, my = 0, sc = pOn && procPanels[idx] ? procPanels[idx].querySelector('.ms') : null;
+        if (sc) {
+          var r = sc.getBoundingClientRect();
+          mx = Math.max(-.5, Math.min(.5, (pX - (r.left + r.width / 2)) / (r.width * 1.2)));
+          my = Math.max(-.5, Math.min(.5, (pY - (r.top + r.height / 2)) / (r.height * 1.2)));
+        }
+        procStage.style.setProperty('--mx', mx.toFixed(3));
+        procStage.style.setProperty('--my', my.toFixed(3));
+      };
+      procStage.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        pX = e.clientX; pY = e.clientY; pOn = true;
+        if (!pFrame) pFrame = requestAnimationFrame(procTilt);
+      });
+      procStage.addEventListener('pointerleave', function () {
+        pOn = false;
+        if (!pFrame) pFrame = requestAnimationFrame(procTilt);
+      });
+    }
     select(0);
     // Lecture automatique sur grand écran ; sur téléphone, l'étape suit le doigt du visiteur
     setPlaying(!reduce && window.innerWidth >= 1080);
