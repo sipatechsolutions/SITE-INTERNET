@@ -844,18 +844,38 @@
 
     <!-- ============ TARIFS ============ -->
     <section class="section section-mist" id="tarifs">
-      <div class="price-top">
-        <div class="sec-bg" aria-hidden="true"><img src="assets/img/bg-couture-1000.webp" srcset="assets/img/bg-couture-1000.webp 1000w, assets/img/bg-couture-1600.webp 1600w" sizes="100vw" alt="" loading="lazy" width="1000" height="667" /></div>
-        <div class="container">
+      <div class="price-top" data-play>
+        <div class="container pt-grid">
           <header class="sec-head">
             <h2>Combien coûte votre site&nbsp;?</h2>
             <p>Le prix est fixé dans le devis, avant le début du projet. Vous payez en deux fois&nbsp;: un acompte au lancement, le solde à la livraison.</p>
           </header>
+          <div class="pt-scene" aria-hidden="true" style="--fx: 64%; --fy: 40%">
+            <img class="sc-photo" src="assets/img/tarif-devis-640.webp" srcset="assets/img/tarif-devis-640.webp 640w, assets/img/tarif-devis-1000.webp 1000w" sizes="(min-width: 1080px) 520px, (min-width: 600px) 560px, 92vw" alt="" loading="lazy" width="1000" height="800" />
+            <div class="sc">
+              <div class="sc-card pt-plan">
+                <p class="pt-plan-head"><span class="pt-ico"><svg class="ic"><use href="#i-file-text"/></svg></span><span>Votre devis<small>Formule Essentiel</small></span></p>
+                <p class="pt-total"><b>150&nbsp;000 FCFA</b><small>prix fixé, payable en deux fois</small></p>
+                <ol class="pt-steps">
+                  <li class="is-done"><i></i><span><b>Acompte</b><small>au lancement</small></span><em class="pt-state"><span class="pt-due">À régler</span><span class="pt-paid"><svg class="ic"><use href="#i-check"/></svg>Payé</span></em></li>
+                  <li><i></i><span><b>Solde</b><small>à la livraison</small></span><em>À venir</em></li>
+                </ol>
+              </div>
+              <div class="sc-card sc-note pt-toast">
+                <span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>
+                <p><b>Acompte envoyé <small>à l'instant</small></b>par Mobile Money</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="container">
-        <div class="pricing">
+        <div class="pricing" data-play>
           <article class="plan" data-plan-card="essentiel">
+            <figure class="plan-photo" aria-hidden="true" style="--fx: 76%; --fy: 25%">
+              <img src="assets/img/tarif-essentiel-480.webp" srcset="assets/img/tarif-essentiel-480.webp 480w, assets/img/tarif-essentiel-800.webp 800w" sizes="(min-width: 1080px) 380px, (min-width: 600px) 560px, 92vw" alt="" loading="lazy" width="800" height="400" />
+              <span class="plan-chip"><span class="sc-wa-ico"><svg class="ic"><use href="#i-whatsapp"/></svg></span><span><b>Nouveau message</b>«&nbsp;Vous faites les robes de mariée&nbsp;?&nbsp;»</span></span>
+            </figure>
             <div class="plan-badges"><span class="plan-match">Conseillé pour vous</span></div>
             <h3>Essentiel</h3>
             <p class="plan-desc">Pour lancer une présence professionnelle et crédible.</p>
@@ -873,6 +893,10 @@
           </article>
 
           <article class="plan plan-featured" data-plan-card="business">
+            <figure class="plan-photo" aria-hidden="true" style="--fx: 50%; --fy: 30%">
+              <img src="assets/img/tarif-business-480.webp" srcset="assets/img/tarif-business-480.webp 480w, assets/img/tarif-business-800.webp 800w" sizes="(min-width: 1080px) 380px, (min-width: 600px) 560px, 92vw" alt="" loading="lazy" width="800" height="400" />
+              <span class="plan-chip"><span class="pc-ico"><svg class="ic"><use href="#i-file-text"/></svg></span><span><b>Actualité publiée</b>«&nbsp;Nos horaires pour les fêtes&nbsp;»</span></span>
+            </figure>
             <div class="plan-badges"><span class="plan-badge"><svg class="ic" aria-hidden="true"><use href="#i-star"/></svg> Recommandé</span><span class="plan-match">Conseillé pour vous</span></div>
             <h3>Business</h3>
             <p class="plan-desc">Pour une entreprise qui veut se démarquer et attirer plus de clients depuis Google.</p>
@@ -891,6 +915,10 @@
           </article>
 
           <article class="plan" data-plan-card="sur-mesure">
+            <figure class="plan-photo" aria-hidden="true" style="--fx: 58%; --fy: 22%">
+              <img src="assets/img/tarif-surmesure-480.webp" srcset="assets/img/tarif-surmesure-480.webp 480w, assets/img/tarif-surmesure-800.webp 800w" sizes="(min-width: 1080px) 380px, (min-width: 600px) 560px, 92vw" alt="" loading="lazy" width="800" height="400" />
+              <span class="plan-chip"><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span><span><b>Commande n°&nbsp;1042 payée</b>par Mobile Money, en livraison</span></span>
+            </figure>
             <div class="plan-badges"><span class="plan-match">Conseillé pour vous</span></div>
             <h3>Sur-mesure</h3>
             <p class="plan-desc">Pour vendre en ligne, gérer des réservations ou un projet spécifique.</p>
@@ -937,20 +965,41 @@
               </div>
             </fieldset>
           </form>
-          <div class="finder-result" id="finderResult" aria-live="polite">
-            <p class="fr-empty">Choisissez ce que doit faire votre site&nbsp;: la formule adaptée s'affiche ici.</p>
+          <div class="finder-result" id="finderResult">
+            <div class="fr-plan" id="finderPlan" aria-live="polite">
+              <p class="fr-empty">Choisissez ce que doit faire votre site&nbsp;: la formule adaptée s'affiche ici.</p>
+            </div>
+            <div class="fr-chat" role="group" aria-label="Aperçu de votre message WhatsApp">
+              <p class="fr-chat-head"><img src="assets/brand/icon-180.png" alt="" width="36" height="36" loading="lazy" /><span>SIPA Tech Solutions<small>Devis gratuit sous 24&nbsp;h</small></span></p>
+              <div class="fr-chat-body">
+                <p class="fr-chat-label">Votre message, prêt à partir</p>
+                <p class="fr-msg" id="finderMsg"><span>Bonjour SIPA, je souhaite un devis.</span></p>
+              </div>
+              <a class="btn btn-wa btn-block fr-send" id="finderSend" href="https://wa.me/237655282559?text=Bonjour%20SIPA%2C%20je%20souhaite%20un%20devis." target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#i-whatsapp"/></svg> Recevoir mon devis sur WhatsApp</a>
+            </div>
           </div>
         </div>
 
-        <div class="assure">
-          <h3>Vos garanties</h3>
-          <ul>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span><b>Devis gratuit sous 24h</b>Sans engagement, avec le prix total et la date de mise en ligne.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg><span><b>Maquette validée par vous</b>Avant la première ligne de code.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span><b>Solde payé à la livraison</b>Quand le site vous convient.</span></li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span><b>Prise en main expliquée</b>À la mise en ligne, pour que vous soyez autonome.</span></li>
-          </ul>
-          <p class="pay-note"><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg> <span>Paiement par <strong>MTN Mobile Money</strong>, <strong>Orange Money</strong> ou <strong>virement</strong>.</span></p>
+        <div class="assure" data-play>
+          <div class="as-photo" aria-hidden="true" style="--fx: 52%; --fy: 30%">
+            <img class="sc-photo" src="assets/img/tarif-prise-640.webp" srcset="assets/img/tarif-prise-640.webp 640w, assets/img/tarif-prise-1000.webp 1000w" sizes="(min-width: 1080px) 500px, (min-width: 600px) 560px, 92vw" alt="" loading="lazy" width="1000" height="750" />
+            <div class="sc">
+              <div class="sc-card sc-note as-note">
+                <img src="assets/brand/icon-180.png" alt="" width="36" height="36" loading="lazy" />
+                <p><b>Mise en ligne <small>jour 7</small></b>On vous montre comment tout fonctionne.</p>
+              </div>
+            </div>
+          </div>
+          <div class="as-main">
+            <h3>Vos garanties</h3>
+            <ul>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-file-text"/></svg><span><b>Devis gratuit sous 24h</b>Sans engagement, avec le prix total et la date de mise en ligne.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-pencil-ruler"/></svg><span><b>Maquette validée par vous</b>Avant la première ligne de code.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-wallet"/></svg><span><b>Solde payé à la livraison</b>Quand le site vous convient.</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-users"/></svg><span><b>Prise en main expliquée</b>À la mise en ligne, pour que vous soyez autonome.</span></li>
+            </ul>
+            <p class="pay-note"><span>Paiement par</span> <strong class="pay-chip is-mtn">MTN Mobile Money</strong><span class="sr-only">,</span> <strong class="pay-chip is-orange">Orange Money</strong> <span class="sr-only">ou</span> <strong class="pay-chip">Virement</strong></p>
+          </div>
         </div>
       </div>
     </section>

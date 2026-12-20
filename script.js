@@ -473,72 +473,142 @@
   }
 
   /* ==================================================================
-     Trouver ma formule : trois questions, une recommandation
+     Tarifs : les scènes se jouent quand elles arrivent à l'écran
+     (.is-armed : en attente, .is-play : jouée, .is-away : en pause hors écran)
+     ================================================================ */
+  var playEls = document.querySelectorAll('.price-top[data-play], .assure[data-play], .pricing[data-play] > .plan');
+  if (playEls.length && 'IntersectionObserver' in window && !reduce) {
+    var playIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add('is-play');
+        playIO.unobserve(en.target);
+      });
+    }, { rootMargin: '0px 0px -18% 0px' });
+    var awayIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { en.target.classList.toggle('is-away', !en.isIntersecting); });
+    });
+    playEls.forEach(function (el) {
+      el.classList.add('is-armed');
+      playIO.observe(el);
+      awayIO.observe(el);
+    });
+  }
+
+  // Profondeur à la souris : la photo et les cartes d'une scène se décalent (--mx, --my, comme pour la méthode)
+  var sceneDepth = function (host, scene) {
+    if (!host || !scene || reduce || !pointeurFin) return;
+    var px = 0, py = 0, on = false, frame = 0;
+    var apply = function () {
+      frame = 0;
+      var mx = 0, my = 0;
+      if (on) {
+        var r = scene.getBoundingClientRect();
+        mx = Math.max(-.5, Math.min(.5, (px - (r.left + r.width / 2)) / (r.width * 1.2)));
+        my = Math.max(-.5, Math.min(.5, (py - (r.top + r.height / 2)) / (r.height * 1.2)));
+      }
+      scene.style.setProperty('--mx', mx.toFixed(3));
+      scene.style.setProperty('--my', my.toFixed(3));
+    };
+    host.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      px = e.clientX; py = e.clientY; on = true;
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+    host.addEventListener('pointerleave', function () {
+      on = false;
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+  };
+  sceneDepth(document.querySelector('.price-top'), document.querySelector('.pt-scene'));
+  sceneDepth(document.querySelector('.assure'), document.querySelector('.as-photo'));
+
+  /* ==================================================================
+     Trouver ma formule : trois questions, une recommandation,
+     et le message WhatsApp qui se complète à chaque réponse
      ================================================================ */
   var finder = document.getElementById('finderForm');
-  var finderResult = document.getElementById('finderResult');
-  if (finder && finderResult) {
+  var finderPlan = document.getElementById('finderPlan');
+  var finderMsg = document.getElementById('finderMsg');
+  var finderSend = document.getElementById('finderSend');
+  if (finder && finderPlan && finderMsg && finderSend) {
     var PLANS = {
-      essentiel: { name: 'Essentiel', price: 'Dès 150 000 FCFA, payable en deux fois' },
+      essentiel: { name: 'Essentiel', price: 'Dès 150 000 FCFA, payable en deux fois' },
       business: { name: 'Business', price: 'Sur devis, selon le nombre de pages' },
       'sur-mesure': { name: 'Sur-mesure', price: 'Sur devis, après un échange gratuit' }
     };
     var GOALS = { presenter: 'présenter mon activité', vendre: 'vendre en ligne', gerer: 'gérer des réservations ou des clients' };
     var PAGES = { '5': 'jusqu\'à 5', plus: 'plus de 5', '?': 'je ne sais pas encore' };
     var planCards = document.querySelectorAll('[data-plan-card]');
-    var emptyHtml = finderResult.innerHTML;
+    var emptyHtml = finderPlan.innerHTML;
+    var shownLines = [finderMsg.textContent];
     var joinFr = function (arr) {
       return arr.length < 2 ? arr.join('') : arr.slice(0, -1).join(', ') + ' et ' + arr[arr.length - 1];
+    };
+
+    // Le message affiché est celui qui part : chaque nouvelle ligne s'écrit sous les yeux du visiteur
+    var showMessage = function (lines) {
+      finderMsg.textContent = '';
+      lines.forEach(function (text) {
+        var line = finderMsg.appendChild(document.createElement('span'));
+        line.textContent = text;
+        if (!reduce && shownLines.indexOf(text) < 0) line.className = 'is-new';
+      });
+      shownLines = lines;
+      finderSend.href = waLink(lines.join('\n'));
     };
 
     var recommend = function () {
       var goalEl = finder.querySelector('input[name="goal"]:checked');
       var pagesEl = finder.querySelector('input[name="pages"]:checked');
       var extras = Array.prototype.map.call(finder.querySelectorAll('input[name="extra"]:checked'), function (c) { return c.value; });
-      if (!goalEl) {
-        finderResult.innerHTML = emptyHtml;
-        planCards.forEach(function (c) { c.classList.remove('is-match'); });
-        return;
-      }
-      var goal = goalEl.value;
+      var goal = goalEl ? goalEl.value : '';
       var pages = pagesEl ? pagesEl.value : '';
-      var key, why;
+      var key = '', why = '';
       if (goal === 'vendre') {
         key = 'sur-mesure';
         why = 'Pour vendre en ligne, il faut un catalogue, un panier et le paiement par Mobile Money ou par carte. Ces fonctions font partie de la formule Sur-mesure.';
       } else if (goal === 'gerer') {
         key = 'sur-mesure';
-        why = 'Réservations, espaces clients ou outil de gestion : ces fonctions se conçoivent selon votre façon de travailler, en formule Sur-mesure.';
-      } else if (pages === 'plus' || extras.length) {
+        why = 'Réservations, espaces clients ou outil de gestion : ces fonctions se conçoivent selon votre façon de travailler, en formule Sur-mesure.';
+      } else if (goal && (pages === 'plus' || extras.length)) {
         key = 'business';
         var wants = (pages === 'plus' ? ['plus de 5 pages'] : []).concat(extras);
         why = 'Vous voulez ' + joinFr(wants) + '. La formule Business comprend ces options, en plus de tout ce que contient l\'Essentiel.';
-      } else {
+      } else if (goal) {
         key = 'essentiel';
         why = pages === '?'
           ? 'Accueil, services, à propos, galerie et contact tiennent en 5 pages. S\'il vous en faut plus, le devis s\'ajuste.'
           : 'Jusqu\'à 5 pages pour présenter votre activité, avec WhatsApp sur chaque page et le référencement Google de base.';
       }
 
-      var lines = ['Bonjour SIPA, je souhaite un devis.', 'Mon site doit : ' + GOALS[goal]];
+      var lines = ['Bonjour SIPA, je souhaite un devis.'];
+      if (goal) lines.push('Mon site doit : ' + GOALS[goal]);
       if (pages) lines.push('Nombre de pages : ' + PAGES[pages]);
       if (extras.length) lines.push('Je veux aussi : ' + extras.join(', '));
-      lines.push('Formule conseillée sur votre site : ' + PLANS[key].name);
+      if (key) lines.push('Formule conseillée sur votre site : ' + PLANS[key].name);
+      showMessage(lines);
 
-      finderResult.innerHTML =
-        '<p class="fr-label">Formule conseillée</p><p class="fr-name"></p><p class="fr-price"></p><p class="fr-why"></p>' +
-        '<div class="fr-actions"><a class="btn btn-wa" target="_blank" rel="noopener">' + WA_ICON + 'Recevoir mon devis sur WhatsApp</a>' +
-        '<button class="link-btn" type="button">Voir le détail de la formule</button></div>';
-      finderResult.querySelector('.fr-name').textContent = PLANS[key].name;
-      finderResult.querySelector('.fr-price').textContent = PLANS[key].price;
-      finderResult.querySelector('.fr-why').textContent = why;
-      finderResult.querySelector('.btn-wa').href = waLink(lines.join('\n'));
-      finderResult.querySelector('.link-btn').setAttribute('data-panel', 'formule-' + key);
       planCards.forEach(function (c) { c.classList.toggle('is-match', c.getAttribute('data-plan-card') === key); });
+      // la recommandation n'est réécrite (et annoncée) que si elle change
+      var sig = key ? key + '|' + why : '';
+      if (sig === (finderPlan.getAttribute('data-shown') || '')) return;
+      finderPlan.setAttribute('data-shown', sig);
+      if (!key) {
+        finderPlan.innerHTML = emptyHtml;
+        return;
+      }
+      finderPlan.innerHTML =
+        '<p class="fr-label">Formule conseillée</p><p class="fr-name"></p><p class="fr-price"></p><p class="fr-why"></p>' +
+        '<button class="link-btn" type="button">Voir le détail de la formule</button>';
+      finderPlan.querySelector('.fr-name').textContent = PLANS[key].name;
+      finderPlan.querySelector('.fr-price').textContent = PLANS[key].price;
+      finderPlan.querySelector('.fr-why').textContent = why;
+      finderPlan.querySelector('.link-btn').setAttribute('data-panel', 'formule-' + key);
       if (!reduce) {
-        finderResult.classList.remove('is-updated');
-        void finderResult.offsetWidth;
-        finderResult.classList.add('is-updated');
+        finderPlan.classList.remove('is-updated');
+        void finderPlan.offsetWidth;
+        finderPlan.classList.add('is-updated');
       }
     };
     finder.addEventListener('change', recommend);
