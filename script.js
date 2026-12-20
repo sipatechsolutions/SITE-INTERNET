@@ -437,6 +437,39 @@
     layoutServices();
     if (svcWide.addEventListener) svcWide.addEventListener('change', layoutServices);
     else if (svcWide.addListener) svcWide.addListener(layoutServices);
+
+    // Profondeur : la photo et les cartes de la scène suivent un peu la souris (grand écran, souris seulement)
+    var svcStage = svcBoard.querySelector('.svc-stage');
+    var svcFine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    if (svcStage && svcFine.matches && !svcStill.matches) {
+      var tiltX = 0, tiltY = 0, tiltOn = false, tiltFrame = 0;
+      var tilt = function () {
+        tiltFrame = 0;
+        var mx = 0, my = 0;
+        if (tiltOn && svcBoard.classList.contains('is-staged')) {
+          var b = svcBoard.getBoundingClientRect(), s = svcStage.getBoundingClientRect();
+          mx = Math.max(-.5, Math.min(.5, (tiltX - (b.left + b.width / 2)) / b.width));
+          my = Math.max(-.5, Math.min(.5, (tiltY - (s.top + s.height / 2)) / (s.height * 1.4)));
+        }
+        svcStage.style.setProperty('--mx', mx.toFixed(3));
+        svcStage.style.setProperty('--my', my.toFixed(3));
+      };
+      svcBoard.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        tiltX = e.clientX; tiltY = e.clientY; tiltOn = true;
+        if (!tiltFrame) tiltFrame = requestAnimationFrame(tilt);
+      });
+      svcBoard.addEventListener('pointerleave', function () {
+        tiltOn = false;
+        if (!tiltFrame) tiltFrame = requestAnimationFrame(tilt);
+      });
+    }
+    // Section hors de l'écran : les boucles des scènes se mettent en pause
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        svcBoard.classList.toggle('is-away', !entries[0].isIntersecting);
+      }).observe(svcBoard);
+    }
   }
 
   /* ==================================================================

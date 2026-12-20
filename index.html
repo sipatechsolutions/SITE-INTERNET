@@ -492,89 +492,145 @@
             </li>
           </ul>
 
-          <!-- La scène : ce que chaque service produit, en exemple (décor ; le contenu est dans la liste) -->
+          <!-- La scène : pour chaque service, une situation réelle et ce que le service produit, en exemple (décor ; le contenu est dans la liste) -->
           <div class="svc-stage" aria-hidden="true">
-            <img class="svc-bg" src="assets/img/svc-atelier-700.webp" srcset="assets/img/svc-atelier-700.webp 700w, assets/img/svc-atelier-1100.webp 1100w" sizes="(min-width: 1080px) 520px, 1px" alt="" loading="lazy" width="700" height="667" />
             <div class="svc-scenes">
 
-              <div class="svc-scene is-on" data-scene="vitrine"><div class="sc">
-                <p class="sc-tag"><svg class="ic"><use href="#i-layout"/></svg>Site vitrine</p>
-                <div class="sc-win sc-v">
-                  <div class="sc-bar"><i></i><i></i><i></i><span>pressing-elegance.cm</span></div>
-                  <div class="sc-v-nav"><b class="sc-logo">PE</b><i></i><i></i><i></i></div>
-                  <div class="sc-v-hero">
-                    <div class="sc-v-copy"><i></i><i></i><i></i><span></span></div>
-                    <div class="sc-v-pic"><span></span></div>
+              <div class="svc-scene is-on" data-scene="vitrine" style="--fx: 53%; --fy: 16%">
+                <img class="sc-photo" src="assets/img/svc-vitrine-640.webp" srcset="assets/img/svc-vitrine-640.webp 640w, assets/img/svc-vitrine-1000.webp 1000w" sizes="(min-width: 1080px) 540px, (min-width: 860px) 44vw, (min-width: 600px) 42vw, 92vw" alt="" loading="lazy" decoding="async" width="1000" height="909" />
+                <div class="sc">
+                  <p class="sc-tag"><svg class="ic"><use href="#i-layout"/></svg>Site vitrine</p>
+                  <div class="sc-card sc-phone sc-v" style="--z: 1.3">
+                    <div class="sc-screen"><div class="sc-scroll">
+                      <p class="sc-v-top"><b class="sc-logo">SN</b>Saveurs du Nord<i class="sc-burger"></i></p>
+                      <div class="sc-v-hero"><img src="assets/img/svc-poisson-400.webp" alt="" loading="lazy" decoding="async" width="400" height="270" /><p>Poisson braisé, soya et plats du Nord</p></div>
+                      <p class="sc-v-name">Restaurant à Bonapriso</p>
+                      <p class="sc-v-open"><i></i>Ouvert aujourd'hui, de 11&nbsp;h à 23&nbsp;h</p>
+                      <p class="sc-v-wa"><svg class="ic"><use href="#i-whatsapp"/></svg>Réserver sur WhatsApp<i class="sc-tap"></i></p>
+                      <p class="sc-v-row"><span><svg class="ic"><use href="#i-phone"/></svg>Appeler</span><span><svg class="ic"><use href="#i-map-pin"/></svg>Itinéraire</span></p>
+                      <p class="sc-v-h">Plats du jour</p>
+                      <ul class="sc-v-menu"><li>Poisson braisé<em>4&nbsp;500 F</em></li><li>Poulet DG<em>6&nbsp;000 F</em></li><li>Soya de bœuf<em>2&nbsp;000 F</em></li><li>Jus de foléré<em>500 F</em></li></ul>
+                    </div></div>
                   </div>
-                  <div class="sc-v-contact">
-                    <span class="sc-btn sc-wa"><svg class="ic"><use href="#i-whatsapp"/></svg>WhatsApp</span>
-                    <span class="sc-btn"><svg class="ic"><use href="#i-phone"/></svg>Appeler</span>
-                    <span class="sc-btn"><svg class="ic"><use href="#i-mail"/></svg>E-mail</span>
-                  </div>
-                </div>
-                <p class="sc-chip sc-v-open"><i></i>Ouvert aujourd'hui, de 7&nbsp;h à 20&nbsp;h</p>
-              </div></div>
-
-              <div class="svc-scene" data-scene="boutique"><div class="sc">
-                <p class="sc-tag"><svg class="ic"><use href="#i-shopping-cart"/></svg>Boutique en ligne</p>
-                <div class="sc-phone sc-b">
-                  <div class="sc-b-top"><b>Sacs en cuir et pagnes</b><span class="sc-b-cart"><svg class="ic"><use href="#i-shopping-cart"/></svg><em>1</em></span></div>
-                  <div class="sc-b-pic"><span class="sc-bag"></span></div>
-                  <p class="sc-b-name">Sac cabas en cuir</p>
-                  <p class="sc-b-price">18&nbsp;500 FCFA</p>
-                  <span class="sc-b-add">Ajouter au panier<i class="sc-tap"></i></span>
-                </div>
-                <div class="sc-note sc-b-note"><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span><p><b>Nouvelle commande</b>Payée par Mobile Money, 18&nbsp;500 FCFA</p></div>
-              </div></div>
-
-              <div class="svc-scene" data-scene="application"><div class="sc">
-                <p class="sc-tag"><svg class="ic"><use href="#i-app-window"/></svg>Application web</p>
-                <div class="sc-win sc-a">
-                  <div class="sc-a-side"><b></b><i></i><i></i><i></i><i></i></div>
-                  <div class="sc-a-main">
-                    <div class="sc-a-head"><b>Ventes de la semaine</b><span>Gérant</span></div>
-                    <div class="sc-a-kpis"><p><small>Commandes</small>42</p><p><small>Clients</small>128</p><p><small>Stock bas</small>3</p></div>
-                    <div class="sc-a-chart"><i style="--h:.38"></i><i style="--h:.56"></i><i style="--h:.47"></i><i style="--h:.74"></i><i style="--h:.62"></i><i style="--h:.92"></i><i style="--h:.7"></i></div>
-                    <div class="sc-a-rows"><p><span>Commande 1043</span><em>Payée</em></p><p><span>Commande 1044</span><em class="is-wait">À livrer</em></p></div>
+                  <div class="sc-card sc-note sc-v-msg" style="--z: 2.1">
+                    <span class="sc-wa-ico"><svg class="ic"><use href="#i-whatsapp"/></svg></span>
+                    <p><b>Nouveau message<small>à l'instant</small></b>Bonjour, une table pour 6 samedi soir, c'est possible&nbsp;?</p>
                   </div>
                 </div>
-              </div></div>
+              </div>
 
-              <div class="svc-scene" data-scene="seo"><div class="sc">
-                <p class="sc-tag"><svg class="ic"><use href="#i-search-check"/></svg>Référencement Google</p>
-                <div class="sc-win sc-s">
-                  <div class="sc-s-search"><svg class="ic"><use href="#i-search"/></svg><span class="sc-type">pressing à Douala</span></div>
-                  <div class="sc-s-res is-you"><em>Votre site</em><small>pressing-elegance.cm</small><b>Pressing Élégance, nettoyage à sec à Akwa</b><i></i><i></i></div>
-                  <div class="sc-s-res is-ghost"><small></small><b></b><i></i></div>
-                  <div class="sc-s-res is-ghost"><small></small><b></b><i></i></div>
+              <div class="svc-scene" data-scene="boutique" style="--fx: 27%; --fy: 28%">
+                <img class="sc-photo" src="assets/img/svc-boutique-640.webp" srcset="assets/img/svc-boutique-640.webp 640w, assets/img/svc-boutique-1000.webp 1000w" sizes="(min-width: 1080px) 540px, (min-width: 860px) 44vw, (min-width: 600px) 42vw, 92vw" alt="" loading="lazy" decoding="async" width="1000" height="909" />
+                <div class="sc">
+                  <p class="sc-tag"><svg class="ic"><use href="#i-shopping-cart"/></svg>Boutique en ligne</p>
+                  <div class="sc-card sc-phone sc-b" style="--z: 1.3">
+                    <div class="sc-screen">
+                      <p class="sc-b-top">Pagnes Élise<span class="sc-b-cart"><svg class="ic"><use href="#i-shopping-cart"/></svg><em>1</em></span></p>
+                      <div class="sc-b-pic"><img src="assets/img/svc-pagne-360.webp" alt="" loading="lazy" decoding="async" width="360" height="296" /></div>
+                      <p class="sc-b-name">Pagne wax, 6 yards</p>
+                      <p class="sc-b-price">12&nbsp;500 FCFA</p>
+                      <p class="sc-b-sw"><i style="--c: #d9472b"></i><i style="--c: #1b6fb8"></i><i style="--c: #e9a92a"></i></p>
+                      <p class="sc-b-add">Ajouter au panier<i class="sc-tap"></i></p>
+                    </div>
+                  </div>
+                  <div class="sc-card sc-note sc-b-note" style="--z: 2">
+                    <span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>
+                    <p><b>Commande payée<small>à l'instant</small></b>Mobile Money, 12&nbsp;500 FCFA. Livraison à Akwa demain.</p>
+                  </div>
                 </div>
-                <div class="sc-note sc-s-map"><span class="sc-map"><span class="sc-pin"><svg class="ic"><use href="#i-map-pin"/></svg></span></span><p><b>Pressing Élégance</b>Akwa, Douala</p></div>
-              </div></div>
+              </div>
 
-              <div class="svc-scene" data-scene="identite"><div class="sc">
-                <p class="sc-tag"><svg class="ic"><use href="#i-palette"/></svg>Identité de marque</p>
-                <div class="sc-i-logo">
-                  <svg class="sc-mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" pathLength="1"/><path d="M34 86V36h14a12 12 0 0 1 0 24H34" pathLength="1"/><path d="M86 36H68v50h18M68 61h14" pathLength="1"/></svg>
-                  <p>Pressing Élégance</p>
+              <div class="svc-scene" data-scene="application" style="--fx: 62%; --fy: 34%">
+                <img class="sc-photo" src="assets/img/svc-application-640.webp" srcset="assets/img/svc-application-640.webp 640w, assets/img/svc-application-1000.webp 1000w" sizes="(min-width: 1080px) 540px, (min-width: 860px) 44vw, (min-width: 600px) 42vw, 92vw" alt="" loading="lazy" decoding="async" width="1000" height="909" />
+                <div class="sc">
+                  <p class="sc-tag"><svg class="ic"><use href="#i-app-window"/></svg>Application web</p>
+                  <div class="sc-card sc-note sc-a-kpi" style="--z: 1.8">
+                    <p><small>Commandes, 30 derniers jours</small><b class="sc-a-num"></b><span class="sc-up">+33,6&nbsp;%</span></p>
+                    <svg class="sc-a-spark" viewBox="0 0 120 34" preserveAspectRatio="none"><polyline pathLength="1" points="0,27 10,23 20,25 30,18 40,21 50,14 60,17 70,11 80,15 90,9 100,12 110,5 120,7"/></svg>
+                  </div>
+                  <div class="sc-card sc-win sc-a" style="--z: 1">
+                    <div class="sc-bar"><i></i><i></i><i></i><span>maison-ebene.cm/gestion</span></div>
+                    <div class="sc-a-view"><img src="assets/img/svc-nimbus-652.webp" alt="" loading="lazy" decoding="async" width="652" height="910" /></div>
+                  </div>
+                  <div class="sc-card sc-note sc-a-alert" style="--z: 2.3">
+                    <span class="sc-warn"><svg class="ic"><use href="#i-info"/></svg></span>
+                    <p><b>Stock bas</b>Robe wax «&nbsp;Sawa&nbsp;», 3 pièces</p>
+                  </div>
                 </div>
-                <ul class="sc-i-sw"><li style="--c:#14306b"><span>#14306B</span></li><li style="--c:#3aa0e6"><span>#3AA0E6</span></li><li style="--c:#f2b84b"><span>#F2B84B</span></li><li style="--c:#f6efe3"><span>#F6EFE3</span></li></ul>
-                <p class="sc-i-type"><b>Aa</b><span>Titres et textes</span></p>
-                <div class="sc-i-card"><b>PE</b><span>Pressing Élégance<small>Akwa, Douala</small></span></div>
-              </div></div>
+              </div>
 
-              <div class="svc-scene" data-scene="maintenance"><div class="sc">
-                <p class="sc-tag"><svg class="ic"><use href="#i-shield-check"/></svg>Maintenance</p>
-                <div class="sc-win sc-m">
-                  <div class="sc-m-head"><b>pressing-elegance.cm</b><span class="sc-live"><i></i>En ligne</span></div>
-                  <svg class="sc-m-pulse" viewBox="0 0 300 48" preserveAspectRatio="none"><polyline pathLength="1" points="0,30 70,30 82,30 92,9 103,44 113,21 122,30 196,30 205,15 215,40 224,30 300,30"/></svg>
-                  <ul class="sc-m-list">
-                    <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Sauvegarde de la nuit<em>3&nbsp;h</em></li>
-                    <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Mise à jour de sécurité<em>lundi</em></li>
-                    <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Certificat HTTPS renouvelé<em>valide</em></li>
-                  </ul>
+              <div class="svc-scene" data-scene="seo" style="--fx: 24%; --fy: 20%">
+                <img class="sc-photo" src="assets/img/svc-seo-640.webp" srcset="assets/img/svc-seo-640.webp 640w, assets/img/svc-seo-1000.webp 1000w" sizes="(min-width: 1080px) 540px, (min-width: 860px) 44vw, (min-width: 600px) 42vw, 92vw" alt="" loading="lazy" decoding="async" width="1000" height="909" />
+                <div class="sc">
+                  <p class="sc-tag"><svg class="ic"><use href="#i-search-check"/></svg>Référencement Google</p>
+                  <div class="sc-card sc-phone sc-s" style="--z: 1.3">
+                    <div class="sc-screen">
+                      <p class="sc-s-search"><svg class="ic"><use href="#i-search"/></svg><span class="sc-type">pressing à Akwa</span></p>
+                      <div class="sc-s-map">
+                        <svg viewBox="0 0 200 104" preserveAspectRatio="xMidYMid slice"><rect width="200" height="104" fill="#eef1e6"/><path d="M0 78C40 70 70 92 112 82s58-30 88-24v46H0z" fill="#bfe0f7"/><rect x="128" y="8" width="44" height="26" rx="4" fill="#d6ecc9"/><path d="M-4 40 204 24M62-4l24 112M0 64l200-12M150-4l-12 112" stroke="#fff" stroke-width="7" fill="none"/><path d="M-4 40 204 24M62-4l24 112" stroke="#f7d58a" stroke-width="3" fill="none"/></svg>
+                        <span class="sc-dot" style="left: 20%; top: 30%"></span><span class="sc-dot" style="left: 82%; top: 58%"></span>
+                        <span class="sc-pin" style="left: 54%; top: 44%"><svg class="ic"><use href="#i-map-pin"/></svg></span>
+                      </div>
+                      <div class="sc-s-res is-you">
+                        <b>Pressing Élégance</b><small>Nettoyage à sec, Akwa</small><span class="sc-s-open">Ouvert, ferme à 20&nbsp;h</span>
+                        <p class="sc-s-acts"><span><svg class="ic"><use href="#i-phone"/></svg>Appeler</span><span><svg class="ic"><use href="#i-map-pin"/></svg>Itinéraire</span></p>
+                      </div>
+                      <div class="sc-s-res is-ghost"><b>Pressing, Bonanjo</b><small>Blanchisserie</small></div>
+                      <div class="sc-s-res is-ghost"><b>Laverie, Deïdo</b><small>Lavage au kilo</small></div>
+                    </div>
+                  </div>
+                  <div class="sc-card sc-note sc-s-fiche" style="--z: 2">
+                    <p><b>Votre fiche Google Maps</b></p>
+                    <ul>
+                      <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Adresse et horaires</li>
+                      <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Photos de la boutique</li>
+                      <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Lien vers votre site</li>
+                    </ul>
+                  </div>
                 </div>
-                <div class="sc-chat"><p class="is-in">Pouvez-vous changer nos horaires&nbsp;?</p><p class="is-out">C'est fait, le site est à jour.</p></div>
-              </div></div>
+              </div>
+
+              <div class="svc-scene" data-scene="identite" style="--fx: 52%; --fy: 30%">
+                <img class="sc-photo" src="assets/img/svc-identite-640.webp" srcset="assets/img/svc-identite-640.webp 640w, assets/img/svc-identite-1000.webp 1000w" sizes="(min-width: 1080px) 540px, (min-width: 860px) 44vw, (min-width: 600px) 42vw, 92vw" alt="" loading="lazy" decoding="async" width="1000" height="909" />
+                <div class="sc">
+                  <p class="sc-tag"><svg class="ic"><use href="#i-palette"/></svg>Identité de marque</p>
+                  <div class="sc-card sc-note sc-i-chart" style="--z: 1.6">
+                    <ul class="sc-i-sw"><li style="--c: #14306b"></li><li style="--c: #3aa0e6"></li><li style="--c: #f2b84b"></li><li style="--c: #f6efe3"></li></ul>
+                    <p class="sc-i-type"><b>Aa</b><span>Titres et textes<small>Bleu nuit, ciel, or et crème</small></span></p>
+                  </div>
+                  <div class="sc-card sc-i-logo" style="--z: 1.1">
+                    <svg class="sc-mark" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" pathLength="1"/><path d="M34 86V36h14a12 12 0 0 1 0 24H34" pathLength="1"/><path d="M86 36H68v50h18M68 61h14" pathLength="1"/></svg>
+                    <p>Pressing Élégance<small>Nettoyage à sec, Akwa</small></p>
+                  </div>
+                  <div class="sc-card sc-i-card" style="--z: 2.2">
+                    <b>PE</b><span>Pressing Élégance<small>Akwa, Douala</small></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="svc-scene" data-scene="maintenance" style="--fx: 20%; --fy: 36%">
+                <img class="sc-photo" src="assets/img/svc-maintenance-640.webp" srcset="assets/img/svc-maintenance-640.webp 640w, assets/img/svc-maintenance-1000.webp 1000w" sizes="(min-width: 1080px) 540px, (min-width: 860px) 44vw, (min-width: 600px) 42vw, 92vw" alt="" loading="lazy" decoding="async" width="1000" height="909" />
+                <div class="sc">
+                  <p class="sc-tag"><svg class="ic"><use href="#i-shield-check"/></svg>Maintenance</p>
+                  <div class="sc-card sc-note sc-m" style="--z: 1.4">
+                    <p class="sc-m-head"><b>pressing-elegance.cm</b><span class="sc-live"><i></i>En ligne</span></p>
+                    <svg class="sc-m-pulse" viewBox="0 0 300 48" preserveAspectRatio="none"><polyline class="is-base" pathLength="1" points="0,30 70,30 82,30 92,9 103,44 113,21 122,30 196,30 205,15 215,40 224,30 300,30"/><polyline class="is-trace" pathLength="1" points="0,30 70,30 82,30 92,9 103,44 113,21 122,30 196,30 205,15 215,40 224,30 300,30"/></svg>
+                    <ul class="sc-m-list">
+                      <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Sauvegarde de la nuit<em>3&nbsp;h</em></li>
+                      <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Mise à jour de sécurité<em>lundi</em></li>
+                      <li><span class="sc-ok"><svg class="ic"><use href="#i-check"/></svg></span>Certificat HTTPS<em>valide</em></li>
+                    </ul>
+                  </div>
+                  <div class="sc-card sc-chat" style="--z: 2">
+                    <p class="sc-chat-head"><b>S</b><span>SIPA Tech Solutions<small>en ligne</small></span></p>
+                    <div class="sc-chat-body">
+                      <p class="is-out">Pouvez-vous changer nos horaires&nbsp;?</p>
+                      <p class="sc-typing"><i></i><i></i><i></i></p>
+                      <p class="is-in">C'est fait, le site est à jour.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
             </div>
           </div>
@@ -1643,6 +1699,6 @@
   <script src="assets/js/SplitText.min.js?v=3.15.1" defer></script>
   <script src="assets/js/lenis.min.js?v=1.3.30" defer></script>
   <script src="script.js" defer></script>
-  <script src="assets/js/motion.js?v=6" defer></script>
+  <script src="assets/js/motion.js?v=7" defer></script>
 </body>
 </html>

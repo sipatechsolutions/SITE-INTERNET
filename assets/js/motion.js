@@ -114,13 +114,13 @@
   }
 
   // Volet qui s'ouvre de bas en haut sur une photo, l'image se resserre dedans
-  function wipe(fig, delay, start) {
-    var im = $('img', fig);
+  function wipe(fig, delay, start, target, from) {
+    var im = target || $('img', fig);
     gsap.set(fig, { clipPath: 'inset(100% 0% 0% 0%)', boxShadow: 'none' });
     var run = function () {
       pending.delete(fig);
       gsap.to(fig, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', delay: delay || 0, clearProps: 'clipPath,boxShadow' });
-      if (im) gsap.fromTo(im, { scale: 1.3 }, { scale: 1, duration: 2.1, ease: EASE, delay: delay || 0, clearProps: 'transform' });
+      if (im) gsap.fromTo(im, { scale: from || 1.3 }, { scale: 1, duration: 2.1, ease: EASE, delay: delay || 0, clearProps: 'transform' });
     };
     onView(fig, run, start);
   }
@@ -691,7 +691,9 @@
   }
 
   function photos() {
-    $$('.side-photo, .svc-stage').forEach(function (fig) { wipe(fig, 0, 'top 88%'); });
+    $$('.side-photo').forEach(function (fig) { wipe(fig, 0, 'top 88%'); });
+    // la scène des services : chaque scène a sa photo, le rideau agrandit l'ensemble
+    $$('.svc-stage').forEach(function (fig) { wipe(fig, 0, 'top 88%', $('.svc-scenes', fig), 1.12); });
   }
 
   /* ------------------------------------------------- fonds photo en parallaxe */
