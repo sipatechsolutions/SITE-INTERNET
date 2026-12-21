@@ -473,11 +473,11 @@
   }
 
   /* ==================================================================
-     Tarifs et FAQ : les scènes se jouent quand elles arrivent à l'écran
+     Tarifs, FAQ et Contact : les scènes se jouent quand elles arrivent à l'écran
      (.is-armed : en attente, .is-play : jouée, .is-away : en pause hors écran).
      L'événement « sceneplay » prévient une scène qui a sa propre suite (la conversation de la FAQ).
      ================================================================ */
-  var playEls = document.querySelectorAll('.price-top[data-play], .assure[data-play], .pricing[data-play] > .plan, .fq-scene[data-play]');
+  var playEls = document.querySelectorAll('.price-top[data-play], .assure[data-play], .pricing[data-play] > .plan, .fq-scene[data-play], .ct-scene[data-play]');
   if (playEls.length && 'IntersectionObserver' in window && !reduce) {
     var playIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
@@ -1145,11 +1145,78 @@
     sceneDepth(document.querySelector('#faq .fq-board'), fqScene);
   }
 
-  /* Formulaire de devis -> message WhatsApp pré-rempli */
+  /* Formulaire de devis -> message WhatsApp pré-rempli.
+     La scène voisine montre ce message pendant qu'on remplit le formulaire : chaque champ s'y inscrit,
+     le curseur se place sur la ligne du champ actif, et la ligne d'un champ facultatif n'apparaît
+     que s'il est rempli (ou en cours de saisie), comme dans le message envoyé. */
   var form = document.getElementById('contactForm');
   if (form) {
     var success = document.getElementById('formSuccess');
     var fsName = document.getElementById('fsName');
+    var ctChat = document.getElementById('ctChat');
+    var ctText = document.getElementById('ctText');
+    var ctCaret = ctText && ctText.querySelector('.ct-caret');
+    var ctSend = ctChat && ctChat.querySelector('.ct-send');
+    var ctFocus = null, ctTyping = 0;
+    var val = function (sel) { return form.querySelector(sel).value.trim(); };
+    // Les lignes du message, dans l'ordre (k : le nom du champ et la ligne de l'aperçu)
+    var quoteParts = function () {
+      var features = Array.prototype.map.call(form.querySelectorAll('input[name="features"]:checked'), function (c) { return c.value; });
+      return [
+        { k: 'name', p: 'Nom : ', v: val('#name') },
+        { k: 'phone', p: 'WhatsApp / Tél : ', v: val('#phone') },
+        { k: 'email', p: 'Email : ', v: val('#email'), opt: true },
+        { k: 'type', p: 'Type de projet : ', v: form.querySelector('#type').value },
+        { k: 'features', p: 'Fonctions souhaitées : ', v: features.join(', '), opt: true },
+        { k: 'message', p: 'Projet : ', v: val('#message') }
+      ];
+    };
+    var quoteText = function () {
+      return ['Bonjour SIPA Tech Solutions, je souhaite un devis :'].concat(quoteParts()
+        .filter(function (l) { return l.v || !l.opt; })
+        .map(function (l) { return l.p + l.v; })).join('\n');
+    };
+    // Aperçu : quiet = sans le reflet sur les lignes modifiées (chargement, remise à zéro)
+    var preview = function (quiet) {
+      if (!ctText) return;
+      var h0 = ctText.offsetHeight;
+      quoteParts().forEach(function (l) {
+        var line = ctText.querySelector('[data-k="' + l.k + '"]');
+        if (!line) return;
+        var out = line.querySelector('.ct-v');
+        var v = l.k === 'message' && l.v.length > 80 ? '…' + l.v.slice(-79) : l.v; // la fin du texte, là où l'on écrit
+        var hide = !!l.opt && !v && ctFocus !== l.k;
+        line.classList.toggle('is-focus', ctFocus === l.k);
+        if (out.textContent === v && line.hidden === hide) return;
+        out.textContent = v;
+        line.hidden = hide;
+        if (!quiet && !hide && !reduce && line.animate) {
+          line.animate([{ backgroundColor: 'rgba(0,168,132,.24)', offset: 0 }], { duration: 900, easing: 'ease-out' });
+        }
+      });
+      var caretLine = ctText.querySelector('[data-k="' + (ctFocus || 'message') + '"]') || ctText.lastElementChild;
+      if (ctCaret && ctCaret.parentNode !== caretLine) caretLine.appendChild(ctCaret);
+      ctChat.classList.toggle('is-ready', val('#name') !== '' && val('#phone') !== '' && val('#message') !== '');
+      var first = ctText.querySelector('div:not([hidden])');
+      ctText.classList.toggle('is-long', !!first && first.getBoundingClientRect().top < ctText.getBoundingClientRect().top - 1);
+      var h1 = ctText.offsetHeight;
+      if (h0 && h1 !== h0 && !reduce && ctText.animate) {
+        ctText.animate([{ height: h0 + 'px' }, { height: h1 + 'px' }], { duration: 340, easing: 'cubic-bezier(.22,1,.36,1)' });
+      }
+    };
+    // Envoi : le message quitte la zone de saisie, puis le modèle vide revient
+    var previewSent = function () {
+      if (!ctText) return;
+      if (reduce || !ctText.animate) { preview(true); return; }
+      if (ctSend) ctSend.animate([{ transform: 'scale(1)' }, { transform: 'scale(.8)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'ease-out' });
+      var leave = ctText.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(-.9em)' }], { duration: 380, easing: 'ease-in', fill: 'forwards' });
+      leave.onfinish = function () {
+        preview(true);
+        leave.cancel();
+        ctText.animate([{ opacity: 0, transform: 'translateY(.6em)' }, { opacity: 1, transform: 'none' }], { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)' });
+      };
+    };
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var firstInvalid = null;
@@ -1161,22 +1228,13 @@
       });
       if (firstInvalid) { firstInvalid.focus(); return; }
 
-      var name = form.querySelector('#name').value.trim();
-      var email = form.querySelector('#email').value.trim();
-      var features = Array.prototype.map.call(form.querySelectorAll('input[name="features"]:checked'), function (c) { return c.value; });
-      var lines = [
-        'Bonjour SIPA Tech Solutions, je souhaite un devis :',
-        'Nom : ' + name,
-        'WhatsApp / Tél : ' + form.querySelector('#phone').value.trim(),
-        email ? 'Email : ' + email : '',
-        'Type de projet : ' + form.querySelector('#type').value,
-        features.length ? 'Fonctions souhaitées : ' + features.join(', ') : '',
-        'Projet : ' + form.querySelector('#message').value.trim()
-      ].filter(Boolean);
-      window.open(waLink(lines.join('\n')), '_blank', 'noopener');
+      var name = val('#name');
+      window.open(waLink(quoteText()), '_blank', 'noopener');
       fsName.textContent = name.split(' ')[0];
       success.hidden = false;
       form.reset();
+      ctFocus = null;
+      previewSent();
     });
     form.addEventListener('input', function (e) {
       var field = e.target.closest('.field');
@@ -1184,11 +1242,33 @@
         field.classList.remove('invalid');
         e.target.removeAttribute('aria-invalid');
       }
+      if (!ctChat) return;
+      preview(false);
+      // pendant la frappe, le curseur reste plein ; il clignote de nouveau à l'arrêt
+      ctChat.classList.add('is-typing');
+      clearTimeout(ctTyping);
+      ctTyping = setTimeout(function () { ctChat.classList.remove('is-typing'); }, 700);
+    });
+    form.addEventListener('change', function () { preview(false); });
+    form.addEventListener('focusin', function (e) {
+      if (!ctChat) return;
+      ctFocus = e.target.name || null;
+      preview(false);
+    });
+    form.addEventListener('focusout', function () {
+      if (!ctChat) return;
+      requestAnimationFrame(function () {
+        if (form.contains(document.activeElement)) return;
+        ctFocus = null;
+        preview(false);
+      });
     });
     form.querySelector('.fs-again').addEventListener('click', function () {
       success.hidden = true;
       form.querySelector('#name').focus();
     });
+    preview(true); // valeurs gardées par le navigateur (retour arrière)
+    sceneDepth(document.querySelector('.contact-copy'), document.querySelector('.ct-scene'));
   }
 
   /* Année */

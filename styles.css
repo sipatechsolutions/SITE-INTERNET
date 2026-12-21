@@ -2006,14 +2006,83 @@ html.lenis { scroll-behavior: auto !important; }
   .fq-scene, .fq-scene * { animation: none !important; }
 }
 
-/* ---------- Contact : sur photo, panneau vitré ---------- */
-#contact.section { padding-block: clamp(96px, 11vw, 160px); }
-.section-photo { isolation: isolate; overflow: hidden; background: var(--night); }
-#contact .sec-bg img { opacity: .7; object-position: 50% 45%; }
-#contact .sec-bg::after { background: linear-gradient(90deg, rgba(7,14,36,.94) 0%, rgba(7,14,36,.72) 48%, rgba(7,14,36,.5) 100%),
-  linear-gradient(0deg, rgba(7,14,36,.7), rgba(7,14,36,0) 50%); }
-.contact { background: rgba(11,26,63,.6); border: 1px solid rgba(255,255,255,.12); backdrop-filter: blur(20px) saturate(1.2); -webkit-backdrop-filter: blur(20px) saturate(1.2);
-  box-shadow: 0 60px 120px -50px rgba(0,0,0,.8); }
+/* ---------- Contact : la demande s'écrit sous les yeux du visiteur ----------
+   Sous l'introduction, une commerçante et le message WhatsApp que le formulaire prépare :
+   chaque champ rempli s'y inscrit (script.js). Sans script, le modèle du message reste affiché. */
+#contact.section { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(96px, 11vw, 160px); background: var(--night); }
+#contact.section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(48% 42% at 10% 6%, rgba(58,160,230,.2), transparent 72%), radial-gradient(42% 46% at 94% 98%, rgba(58,160,230,.13), transparent 72%); }
+.contact { background: linear-gradient(165deg, var(--indigo-2) 0%, var(--indigo) 58%); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 60px 120px -50px rgba(0,0,0,.8); }
+.contact-copy { display: flex; flex-direction: column; }
+.ct-scene { position: relative; overflow: hidden; isolation: isolate; container-type: inline-size; flex: 1 0 auto; aspect-ratio: 16 / 11; margin-top: 28px;
+  border-radius: 24px; background: var(--indigo-2); box-shadow: 0 40px 70px -40px rgba(0,0,0,.7); --fx: 26%; --fy: 40%; --ox: 40%; }
+/* le zoom lent part du bord droit du visage : il grandit vers la gauche, loin de la carte */
+.ct-scene .sc-photo { object-position: var(--fx) var(--fy); transform-origin: var(--ox) var(--fy); }
+.ct-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,14,36,0) 55%, rgba(7,14,36,.35)); }
+.ct-scene .sc { font-size: max(4.3cqw, 17px); }
+.ct-scene + .contact-methods { margin-top: 24px; }
+.ct-chat { right: 4%; bottom: 5%; width: 53%; overflow: hidden; border-radius: .8em; background: #efeae2; color: #111b21;
+  box-shadow: 0 1.6em 3.2em -1.2em rgba(4,10,28,.8), 0 .2em .6em rgba(4,10,28,.16); --z: .8; --in: .55s; --fd: 8s; }
+.ct-head { display: flex; align-items: center; gap: .45em; padding: .45em .6em; border-bottom: 1px solid #e6e1d8; background: #fff; }
+.ct-head img { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; box-shadow: 0 0 0 1px #e3e9f1; }
+.ct-head > span { display: grid; min-width: 0; font-size: .62em; font-weight: 750; line-height: 1.25; }
+.ct-head small { overflow: hidden; font-size: .86em; font-weight: 500; white-space: nowrap; text-overflow: ellipsis; color: #667781; }
+.ct-body { position: relative; isolation: isolate; display: grid; gap: .4em; padding: .45em .4em .4em; }
+.ct-body::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--stitch) 0 0 / 8em 8em; opacity: .05; }
+.ct-day { justify-self: center; padding: .28em .7em; border-radius: .5em; background: rgba(255,255,255,.92); font-size: .5em; font-weight: 600; color: #54656f;
+  box-shadow: 0 1px 1px rgba(0,0,0,.06); }
+.ct-compose { display: flex; align-items: flex-end; gap: .25em; }
+.ct-field { display: flex; flex: 1; align-items: flex-end; gap: .3em; min-width: 0; padding: .55em .65em; border-radius: 1.2em; background: #fff;
+  font-size: .56em; line-height: 1.4; box-shadow: 0 1px 1.5px rgba(0,0,0,.13); }
+.ct-emoji { flex: none; width: 1.35em; height: 1.35em; margin-bottom: .02em; fill: none; stroke: #8696a0; stroke-width: 1.6; stroke-linecap: round; }
+.ct-emoji .ct-eye { fill: #8696a0; stroke: none; }
+.ct-text { display: flex; flex: 1; flex-direction: column; justify-content: flex-end; min-width: 0; max-height: 9.8em; overflow: hidden; color: #111b21; overflow-wrap: anywhere; }
+.ct-text.is-long { -webkit-mask-image: linear-gradient(transparent, #000 1.6em); mask-image: linear-gradient(transparent, #000 1.6em); }
+.ct-text > div { flex: none; margin-inline: -.2em; padding-inline: .2em; border-radius: .3em; }
+.ct-text > [hidden] { display: none; }
+.ct-text > .is-focus { background: rgba(0,168,132,.1); }
+.ct-v:empty::before { content: '…'; color: #8696a0; }
+/* un numéro ou une adresse passe entier à la ligne plutôt que d'être coupé */
+[data-k="phone"] .ct-v, [data-k="email"] .ct-v { display: inline-block; }
+.ct-chat.is-typing .ct-caret { animation: none; }
+.ct-caret { display: inline-block; width: 1.5px; height: 1.15em; margin-left: .1em; vertical-align: -.22em; background: #00a884; animation: ct-blink 1.1s steps(1, end) infinite; }
+.ct-send { display: grid; flex: none; place-items: center; width: 1.8em; height: 1.8em; border-radius: 50%; background: var(--wa); color: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.18); }
+.ct-send svg { width: .95em; height: .95em; margin-left: .1em; fill: currentColor; }
+.ct-chat.is-ready .ct-send { animation: sc-ring 1.7s ease-out infinite; }
+@keyframes ct-blink { 50% { opacity: 0; } }
+/* Entrée : la photo se dévoile, la carte arrive, puis la scène respire */
+.ct-scene.is-armed:not(.is-play) { clip-path: inset(100% 0 0 0); }
+.ct-scene.is-armed:not(.is-play) .ct-chat { opacity: 0; }
+.ct-scene.is-play { animation: as-wipe 1.3s var(--ease-out) backwards; }
+.ct-scene.is-play .sc-photo { animation: sc-kb 20s ease-in-out .2s infinite alternate; }
+.ct-scene.is-play .ct-chat { animation: sc-up .9s var(--ease-out) var(--in) backwards, sc-float var(--fd) ease-in-out calc(var(--in) + .9s) infinite alternate; }
+.ct-scene.is-away, .ct-scene.is-away * { animation-play-state: paused; }
+/* Photo en portrait, carte en bas : tablette large (scène à droite des coordonnées) et téléphone */
+@media (min-width: 900px) and (max-width: 1080px), (max-width: 599px) {
+  .ct-scene { --fx: 47%; --fy: 26%; --ox: 47%; }
+  .ct-chat { right: 5%; bottom: 4.5%; width: 84%; }
+}
+@media (min-width: 900px) and (max-width: 1080px) {
+  .contact-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(28px, 4.5vw, 48px); align-items: start; }
+  .contact-copy > * { grid-column: 1; }
+  .ct-scene { grid-column: 2; grid-row: 1 / -1; align-self: stretch; min-height: 440px; margin-top: 0; aspect-ratio: auto; }
+  .ct-scene .sc { font-size: 5.4cqw; }
+}
+/* Petite tablette : la scène en pleine largeur sous l'introduction, photo en paysage */
+@media (max-width: 899px) {
+  .ct-scene { flex: none; border-radius: 20px; }
+  .ct-scene .sc { font-size: clamp(15px, 4.3cqw, 24px); }
+}
+/* Téléphone */
+@media (max-width: 599px) {
+  .ct-scene { align-self: center; width: 100%; max-width: 460px; aspect-ratio: 4 / 4.6; }
+  .ct-scene .sc { font-size: 5.4cqw; }
+  .ct-day { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-scene, .ct-scene * { animation: none !important; }
+  .ct-chat.is-ready .ct-send { box-shadow: 0 0 0 .3em rgba(37,211,102,.35); }
+}
 
 /* ---------- Pied de page (accueil) : nuit indigo et grande signature ---------- */
 .home .site-footer { position: relative; overflow: hidden; padding-top: 84px; background: var(--night); border-top: 0; color: var(--on-dark-2); --focus: var(--sky-2); }
