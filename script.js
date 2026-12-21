@@ -473,15 +473,17 @@
   }
 
   /* ==================================================================
-     Tarifs : les scènes se jouent quand elles arrivent à l'écran
-     (.is-armed : en attente, .is-play : jouée, .is-away : en pause hors écran)
+     Tarifs et FAQ : les scènes se jouent quand elles arrivent à l'écran
+     (.is-armed : en attente, .is-play : jouée, .is-away : en pause hors écran).
+     L'événement « sceneplay » prévient une scène qui a sa propre suite (la conversation de la FAQ).
      ================================================================ */
-  var playEls = document.querySelectorAll('.price-top[data-play], .assure[data-play], .pricing[data-play] > .plan');
+  var playEls = document.querySelectorAll('.price-top[data-play], .assure[data-play], .pricing[data-play] > .plan, .fq-scene[data-play]');
   if (playEls.length && 'IntersectionObserver' in window && !reduce) {
     var playIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         en.target.classList.add('is-play');
+        en.target.dispatchEvent(new CustomEvent('sceneplay'));
         playIO.unobserve(en.target);
       });
     }, { rootMargin: '0px 0px -18% 0px' });
@@ -1028,6 +1030,120 @@
       faqItems.forEach(function (o) { if (o !== d) o.open = false; });
     });
   });
+
+  /* FAQ : la conversation de la scène suit les questions ouvertes.
+     La question part comme un message du client, SIPA « écrit… », puis répond.
+     Sans script, le premier échange (écrit dans le HTML) reste affiché. */
+  var fqScene = document.querySelector('.fq-scene');
+  var fqChat = document.getElementById('faqChat');
+  var fqThread = document.getElementById('faqThread');
+  if (fqScene && fqChat && fqThread) {
+    var fqMinute = 2;      // 10:02, l'heure du premier échange
+    var fqLast = null;     // la dernière question envoyée
+    var fqTimers = [];
+    var fqPending = null;  // la réponse en cours d'écriture
+    var fqIntro = null;    // le premier échange, rejoué quand la scène arrive à l'écran
+    var fqTicks = '<svg class="fq-ticks" viewBox="0 0 16 10"><path d="M1 5.4l3 3 6.4-6.8M6.2 7.8l.6.6 6.4-6.8"/></svg>';
+
+    var fqRow = function (me, text, time, anim) {
+      var row = document.createElement('div');
+      row.className = 'fq-row' + (me ? ' is-me' : '');
+      var msg = document.createElement('div');
+      msg.className = 'fq-msg' + (anim ? ' is-new' : '');
+      msg.appendChild(document.createTextNode(text));
+      var meta = document.createElement('span');
+      meta.className = 'fq-meta';
+      meta.textContent = time;
+      if (me) meta.insertAdjacentHTML('beforeend', fqTicks);
+      msg.appendChild(meta);
+      row.appendChild(msg);
+      return row;
+    };
+    // La ligne grandit (de « from » px à sa hauteur) et pousse les messages précédents vers le haut
+    var fqGrow = function (row, from) {
+      if (!row.animate) return;
+      var to = row.offsetHeight;
+      if (Math.abs(to - from) < 1) return;
+      row.animate([{ height: from + 'px' }, { height: to + 'px' }], { duration: 420, easing: 'cubic-bezier(.22, 1, .36, 1)' });
+    };
+    var fqTrim = function () {
+      while (fqThread.children.length > 8) fqThread.removeChild(fqThread.firstElementChild);
+    };
+    // Une réponse encore « en cours d'écriture » s'affiche tout de suite
+    var fqFlush = function () {
+      fqTimers.forEach(clearTimeout);
+      fqTimers = [];
+      if (fqPending) { var p = fqPending; fqPending = null; p(); }
+    };
+    var fqSend = function (ask, reply, instant) {
+      fqFlush();
+      var anim = !reduce && !instant;
+      var time = '10:' + (fqMinute < 10 ? '0' : '') + fqMinute;
+      var q = fqRow(true, ask, time, anim);
+      var typing = null;
+      fqThread.appendChild(q);
+      if (anim) fqGrow(q, 0);
+      var answer = function () {
+        var r = fqRow(false, reply, time, anim);
+        q.classList.add('is-read');
+        fqChat.classList.remove('is-typing');
+        if (typing && typing.parentNode) {
+          var from = typing.offsetHeight;
+          fqThread.replaceChild(r, typing);
+          if (anim) fqGrow(r, from);
+        } else {
+          fqThread.appendChild(r);
+          if (anim) fqGrow(r, 0);
+        }
+        fqTrim();
+      };
+      if (!anim) { answer(); return; }
+      fqPending = answer;
+      // lu (coches bleues), puis « écrit… » ; la durée suit la longueur de la réponse
+      fqTimers.push(setTimeout(function () {
+        q.classList.add('is-read');
+        fqChat.classList.add('is-typing');
+        typing = document.createElement('div');
+        typing.className = 'fq-row';
+        typing.innerHTML = '<div class="fq-msg fq-dots is-new"><i></i><i></i><i></i></div>';
+        fqThread.appendChild(typing);
+        fqGrow(typing, 0);
+      }, 650));
+      fqTimers.push(setTimeout(function () {
+        var a = fqPending;
+        fqPending = null;
+        if (a) a();
+      }, 650 + Math.min(2200, 900 + reply.length * 9)));
+    };
+    var fqStart = function (instant) {
+      if (!fqIntro) return;
+      var intro = fqIntro;
+      fqIntro = null;
+      fqSend(intro[0], intro[1], instant);
+    };
+
+    // Scène en attente (voir « .is-armed ») : le premier échange est retiré, puis rejoué à son arrivée
+    if (fqScene.classList.contains('is-armed')) {
+      var fqFirst = fqThread.querySelectorAll('.fq-msg');
+      if (fqFirst.length === 2) {
+        fqIntro = [fqFirst[0].firstChild.nodeValue, fqFirst[1].firstChild.nodeValue];
+        fqThread.querySelectorAll('.fq-row').forEach(function (r) { r.remove(); });
+        fqScene.addEventListener('sceneplay', function () {
+          fqTimers.push(setTimeout(function () { fqStart(false); }, 1100));
+        });
+      }
+    }
+    faqItems.forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open || d === fqLast || !d.dataset.ask) return;
+        fqLast = d;
+        fqStart(true); // la scène n'a pas encore joué : le premier échange s'affiche d'abord
+        fqMinute = Math.min(fqMinute + 1, 59);
+        fqSend(d.dataset.ask, d.dataset.reply || '', false);
+      });
+    });
+    sceneDepth(document.querySelector('#faq .fq-board'), fqScene);
+  }
 
   /* Formulaire de devis -> message WhatsApp pré-rempli */
   var form = document.getElementById('contactForm');
