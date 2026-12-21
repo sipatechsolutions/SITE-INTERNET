@@ -2007,7 +2007,7 @@ html.lenis { scroll-behavior: auto !important; }
 }
 
 /* ---------- Contact : la demande s'écrit sous les yeux du visiteur ----------
-   Sous l'introduction, une commerçante et le message WhatsApp que le formulaire prépare :
+   Sous l'introduction, une couturière dans son atelier et le message WhatsApp que le formulaire prépare :
    chaque champ rempli s'y inscrit (script.js). Sans script, le modèle du message reste affiché. */
 #contact.section { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(96px, 11vw, 160px); background: var(--night); }
 #contact.section::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
@@ -2015,13 +2015,13 @@ html.lenis { scroll-behavior: auto !important; }
 .contact { background: linear-gradient(165deg, var(--indigo-2) 0%, var(--indigo) 58%); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 60px 120px -50px rgba(0,0,0,.8); }
 .contact-copy { display: flex; flex-direction: column; }
 .ct-scene { position: relative; overflow: hidden; isolation: isolate; container-type: inline-size; flex: 1 0 auto; aspect-ratio: 16 / 11; margin-top: 28px;
-  border-radius: 24px; background: var(--indigo-2); box-shadow: 0 40px 70px -40px rgba(0,0,0,.7); --fx: 26%; --fy: 40%; --ox: 40%; }
-/* le zoom lent part du bord droit du visage : il grandit vers la gauche, loin de la carte */
+  border-radius: 24px; background: var(--indigo-2); box-shadow: 0 40px 70px -40px rgba(0,0,0,.7); --fx: 60%; --fy: 20%; --ox: 61%; }
+/* Paysage : elle à droite, la carte à gauche. Le zoom lent part du bord gauche du chapeau : il grandit vers la droite, loin de la carte */
 .ct-scene .sc-photo { object-position: var(--fx) var(--fy); transform-origin: var(--ox) var(--fy); }
 .ct-scene::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(7,14,36,0) 55%, rgba(7,14,36,.35)); }
 .ct-scene .sc { font-size: max(4.3cqw, 17px); }
 .ct-scene + .contact-methods { margin-top: 24px; }
-.ct-chat { right: 4%; bottom: 5%; width: 53%; overflow: hidden; border-radius: .8em; background: #efeae2; color: #111b21;
+.ct-chat { left: 4%; bottom: 5%; width: 51%; overflow: hidden; border-radius: .8em; background: #efeae2; color: #111b21;
   box-shadow: 0 1.6em 3.2em -1.2em rgba(4,10,28,.8), 0 .2em .6em rgba(4,10,28,.16); --z: .8; --in: .55s; --fd: 8s; }
 .ct-head { display: flex; align-items: center; gap: .45em; padding: .45em .6em; border-bottom: 1px solid #e6e1d8; background: #fff; }
 .ct-head img { flex: none; width: 1.7em; height: 1.7em; border-radius: 50%; box-shadow: 0 0 0 1px #e3e9f1; }
@@ -2059,8 +2059,8 @@ html.lenis { scroll-behavior: auto !important; }
 .ct-scene.is-away, .ct-scene.is-away * { animation-play-state: paused; }
 /* Photo en portrait, carte en bas : tablette large (scène à droite des coordonnées) et téléphone */
 @media (min-width: 900px) and (max-width: 1080px), (max-width: 599px) {
-  .ct-scene { --fx: 47%; --fy: 26%; --ox: 47%; }
-  .ct-chat { right: 5%; bottom: 4.5%; width: 84%; }
+  .ct-scene { --fx: 50%; --fy: 25%; --ox: 50%; }
+  .ct-chat { left: 11%; bottom: 4.5%; width: 84%; }
 }
 @media (min-width: 900px) and (max-width: 1080px) {
   .contact-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(28px, 4.5vw, 48px); align-items: start; }
