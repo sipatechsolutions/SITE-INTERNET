@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Le Baobab — Restaurant et chambres à Akwa, Douala (démo)</title>
+  <meta name="description" content="Démo SIPA Tech Solutions : site de restaurant et chambres avec menu en photos, commande WhatsApp, réservation de table et de chambre, version anglaise." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#14281d" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314281d'/%3E%3Cpath d='M16 7c-5 0-8 3-8 6 0 2 2 3 4 3h2v9h4v-9h2c2 0 4-1 4-3 0-3-3-6-8-6z' fill='%23f2b440'/%3E%3C/svg%3E" />
+  <link rel="preload" href="../assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="../assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" as="image" href="img/hero-960.webp" imagesrcset="img/hero-640.webp 640w, img/hero-960.webp 960w" imagesizes="(min-width: 980px) 44vw, 100vw" />
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <defs>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+      <symbol id="i-checks" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+      <symbol id="i-snow" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M12 2v20"/><path d="m4.9 4.9 14.2 14.2"/><path d="m19.1 4.9-14.2 14.2"/></symbol>
+      <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01"/><path d="M2 8.8a15 15 0 0 1 20 0"/><path d="M5 12.9a10 10 0 0 1 14 0"/><path d="M8.5 16.4a5 5 0 0 1 7 0"/></symbol>
+      <symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2"/><path d="m17 2-5 5-5-5"/></symbol>
+      <symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></symbol>
+      <symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9"/><path d="M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/></symbol>
+      <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+      <symbol id="i-bike" viewBox="0 0 24 24"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></symbol>
+      <symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+      <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+      <symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.6 1.4 5.6 1.4h.2c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4C5.5 18 5 16.5 5 15 5 9.5 9.9 5 16 5s11 4.5 11 10-4.9 9.8-11 9.8zm5.6-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></symbol>
+      <symbol id="i-tree" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 3c-6.4 0-11 3.6-11 7.6 0 2.7 2.4 4.4 5.2 4.4h2.6l-1.3 11.6c-.1.8.5 1.4 1.3 1.4h6.4c.8 0 1.4-.6 1.3-1.4L19.2 15h2.6c2.8 0 5.2-1.7 5.2-4.4C27 6.6 22.4 3 16 3z"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="demo-bar" role="note">
+    <a class="db-back" href="../#demos" target="_top">← SIPA Tech Solutions</a>
+    <span class="db-text">Site de démonstration&nbsp;: restaurant, plats, prix et chambres fictifs</span>
+    <a class="db-cta" data-wa="Bonjour SIPA, j'ai vu la démo Le Baobab et je veux un site pour mon restaurant ou mon hôtel." href="https://wa.me/237655282559" target="_blank" rel="noopener">Je veux un site comme celui-ci</a>
+  </div>
+
+  <header class="top" id="top">
+    <div class="wrap top-in">
+      <a class="logo" href="#accueil" aria-label="Le Baobab, accueil"><svg class="logo-mark" aria-hidden="true"><use href="#i-tree"/></svg><span>Le Baobab<small data-en="Restaurant &amp; rooms">Restaurant et chambres</small></span></a>
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#menu" data-en="Menu">Le menu</a>
+        <a href="#reserver" data-en="Book a table">Réserver</a>
+        <a href="#chambres" data-en="Rooms">Chambres</a>
+        <a href="#galerie" data-en="Gallery">Ambiance</a>
+        <a href="#infos" data-en="Visit us">Infos</a>
+      </nav>
+      <div class="top-actions">
+        <button class="lang" id="langBtn" type="button" aria-label="Read this site in English" data-en-aria="Lire le site en français"><span class="lang-on">FR</span><span>EN</span></button>
+        <a class="btn btn-palm btn-sm top-book" href="#reserver" data-en="Book">Réserver</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ ACCUEIL ============ -->
+    <section class="hero" id="accueil">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <p class="status" id="status"><i aria-hidden="true"></i><span>Ouvert jusqu'à 23&nbsp;h</span></p>
+          <h1 data-en="Sunday ndolé, every day of the week.">Le ndolé du dimanche, tous les jours de la semaine.</h1>
+          <p class="hero-lead" data-en="Cameroonian cooking from lunch until late, a shaded terrace and twelve quiet rooms in the heart of Akwa, Douala.">Cuisine camerounaise du midi à tard le soir, une terrasse à l'ombre et douze chambres au calme, au cœur d'Akwa, à Douala.</p>
+          <div class="hero-cta">
+            <a class="btn btn-palm" href="#reserver"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><span data-en="Book a table">Réserver une table</span></a>
+            <a class="btn btn-ghost" href="#menu"><span data-en="See the menu">Voir le menu</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="perks">
+            <li><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><span data-en="Guarded parking">Parking gardé</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-bike"/></svg><span data-en="Delivery in Douala">Livraison à Douala</span></li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span data-en="Mobile Money &amp; cards">Mobile Money et cartes</span></li>
+          </ul>
+        </div>
+        <div class="hero-media">
+          <img class="hero-img" src="img/hero-960.webp" srcset="img/hero-640.webp 640w, img/hero-960.webp 960w" sizes="(min-width: 980px) 44vw, 100vw" width="960" height="1200" alt="La salle du restaurant, sous des suspensions en raphia" data-en-alt="The dining room, under raffia pendant lamps" fetchpriority="high" />
+          <article class="today">
+            <img src="img/ndole-360.webp" width="360" height="270" alt="" />
+            <div>
+              <p class="today-k" data-en="Today's special">Plat du jour</p>
+              <p class="today-n" data-en="Ndolé with prawns, plantains">Ndolé crevettes, plantains</p>
+              <p class="today-p">6&nbsp;500&nbsp;FCFA</p>
+            </div>
+            <button class="today-add" type="button" data-add="ndole" aria-label="Ajouter le plat du jour à la commande" data-en-aria="Add today's special to your order"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </article>
+          <a class="room-chip" href="#chambres"><svg class="ic" aria-hidden="true"><use href="#i-bed"/></svg><span data-en="Rooms from &lt;b&gt;25,000 FCFA&lt;/b&gt; a night">Chambres dès <b>25&nbsp;000&nbsp;FCFA</b> la nuit</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MENU ============ -->
+    <section class="sec sec-menu" id="menu">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-en="The menu">Le menu</h2>
+          <p data-en="Prices in FCFA. Add your dishes, then order for pickup or delivery on WhatsApp.">Prix en FCFA. Ajoutez vos plats, puis commandez à emporter ou en livraison, sur WhatsApp.</p>
+        </div>
+        <div class="cats" role="tablist" aria-label="Catégories du menu" id="cats">
+          <button role="tab" type="button" aria-selected="true" data-cat="tout" data-en="All">Tout</button>
+          <button role="tab" type="button" aria-selected="false" data-cat="plats" data-en="Mains" tabindex="-1">Plats</button>
+          <button role="tab" type="button" aria-selected="false" data-cat="grill" data-en="Grills" tabindex="-1">Grillades</button>
+          <button role="tab" type="button" aria-selected="false" data-cat="acc" data-en="Sides" tabindex="-1">Accompagnements</button>
+          <button role="tab" type="button" aria-selected="false" data-cat="matin" data-en="Breakfast &amp; drinks" tabindex="-1">Matin et boissons</button>
+        </div>
+        <div class="dishes" id="dishes" role="tabpanel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ============ RÉSERVATION ============ -->
+    <section class="sec sec-resa" id="reserver">
+      <div class="wrap resa-in">
+        <form class="resa-form" id="resaForm" novalidate>
+          <div class="sec-head sec-head-light">
+            <h2 data-en="Book a table">Réserver une table</h2>
+            <p data-en="Pick the day, the time and the number of guests. Your request goes to our WhatsApp and we confirm your table.">Choisissez le jour, l'heure et le nombre de couverts. La demande part sur notre WhatsApp, et nous vous confirmons la table.</p>
+          </div>
+          <fieldset class="field">
+            <legend data-en="Day">Jour</legend>
+            <div class="days" id="days"></div>
+          </fieldset>
+          <fieldset class="field">
+            <legend data-en="Time">Heure</legend>
+            <div class="slots" id="slots"></div>
+          </fieldset>
+          <div class="field-row">
+            <div class="field">
+              <span class="label" id="guestsLabel" data-en="Guests">Couverts</span>
+              <div class="stepper" role="group" aria-labelledby="guestsLabel">
+                <button type="button" data-step="-1" aria-label="Une personne de moins" data-en-aria="One guest less"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button>
+                <output id="guests" aria-live="polite">2</output>
+                <button type="button" data-step="1" aria-label="Une personne de plus" data-en-aria="One more guest"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button>
+              </div>
+            </div>
+            <fieldset class="field">
+              <legend data-en="Where would you like to sit?">Où préférez-vous&nbsp;?</legend>
+              <div class="seg" id="zones">
+                <label><input type="radio" name="zone" value="salle" checked /><span data-en="Indoors">En salle</span></label>
+                <label><input type="radio" name="zone" value="terrasse" /><span data-en="Terrace">Terrasse</span></label>
+                <label><input type="radio" name="zone" value="salon" /><span data-en="Private room">Salon privé</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <p class="hint" id="bigGroup" hidden data-en="From 11 guests, we seat you in the private room (up to 40).">À partir de 11 personnes, nous vous installons dans le salon privé (jusqu'à 40).</p>
+          <div class="field-row">
+            <label class="field">
+              <span class="label" data-en="Your name">Votre nom</span>
+              <input id="rName" name="name" autocomplete="name" required />
+              <small class="err" data-en="Tell us your name.">Indiquez votre nom.</small>
+            </label>
+            <label class="field">
+              <span class="label" data-en="Phone (WhatsApp)">Téléphone (WhatsApp)</span>
+              <input id="rPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX" required />
+              <small class="err" data-en="A Cameroon number has 9 digits.">Un numéro camerounais compte 9 chiffres.</small>
+            </label>
+          </div>
+          <label class="field">
+            <span class="label" data-en="An occasion? (optional)">Une occasion&nbsp;? (facultatif)</span>
+            <select id="rOcc">
+              <option value="" data-en="No, just a meal">Non, juste un repas</option>
+              <option value="anniv" data-en="A birthday">Un anniversaire</option>
+              <option value="affaires" data-en="A business lunch">Un repas d'affaires</option>
+              <option value="famille" data-en="A family meal">Un repas en famille</option>
+            </select>
+          </label>
+          <button class="btn btn-palm btn-block" type="submit"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Send my request">Envoyer ma demande</span></button>
+        </form>
+
+        <div class="resa-side" aria-live="polite">
+          <img class="resa-img" src="img/resa-840.webp" srcset="img/resa-560.webp 560w, img/resa-840.webp 840w" sizes="(min-width: 980px) 38vw, 90vw" width="840" height="1050" alt="" loading="lazy" />
+          <div class="chat" id="resaChat">
+            <div class="chat-head"><span class="chat-av"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg></span><p><b>Le Baobab</b><small data-en="usually replies within minutes">répond en général en quelques minutes</small></p></div>
+            <div class="chat-body">
+              <p class="bub bub-me" id="resaMsg"></p>
+              <p class="bub bub-them" id="resaReply" hidden></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CHAMBRES ============ -->
+    <section class="sec sec-rooms" id="chambres">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-en="Stay at Le Baobab">Dormir au Baobab</h2>
+          <p data-en="Twelve air-conditioned rooms around the courtyard, away from the street noise, with breakfast from our kitchen.">Douze chambres climatisées autour de la cour, loin du bruit de la rue, avec le petit-déjeuner du restaurant.</p>
+        </div>
+        <div class="rooms" id="rooms"></div>
+        <form class="stay" id="stayForm" novalidate>
+          <label class="field"><span class="label" data-en="Check-in">Arrivée</span><input type="date" id="sIn" required /></label>
+          <label class="field"><span class="label" data-en="Check-out">Départ</span><input type="date" id="sOut" required /></label>
+          <label class="field field-room"><span class="label" data-en="Room">Chambre</span><select id="sRoom"></select></label>
+          <label class="field field-xs"><span class="label" data-en="Guests">Personnes</span><select id="sGuests"><option>1</option><option selected>2</option><option>3</option><option>4</option></select></label>
+          <div class="stay-total" aria-live="polite"><span id="sNights">1 nuit</span><b id="sTotal">25&nbsp;000&nbsp;FCFA</b></div>
+          <button class="btn btn-leaf" type="submit"><span data-en="Request these dates">Demander ces dates</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+          <p class="stay-msg" id="stayMsg" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============ ÉVÉNEMENTS ============ -->
+    <section class="sec sec-events">
+      <div class="wrap events-in">
+        <img src="img/events-1100.webp" srcset="img/events-720.webp 720w, img/events-1100.webp 1100w" sizes="(min-width: 980px) 50vw, 100vw" width="1100" height="733" alt="" loading="lazy" />
+        <div class="events-copy">
+          <h2 data-en="Birthdays, meetings, weddings">Anniversaires, réunions, mariages</h2>
+          <p data-en="Our private room seats up to 40 guests. For events at home or at the office, our catering team comes to you anywhere in Douala.">Le salon privé reçoit jusqu'à 40 personnes. Pour vos fêtes à la maison ou au bureau, notre service traiteur se déplace partout à Douala.</p>
+          <a class="btn btn-plantain" href="#infos" data-demo="traiteur"><span data-en="Ask for a catering quote">Demander un devis traiteur</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AMBIANCE ============ -->
+    <section class="sec sec-gallery" id="galerie">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2 data-en="The atmosphere">L'ambiance</h2>
+          <p data-en="The bar, the terrace, the grill. Tap a photo to see it full screen.">Le bar, la terrasse, la braise. Touchez une photo pour l'agrandir.</p>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+
+    <!-- ============ INFOS ============ -->
+    <section class="sec sec-infos" id="infos">
+      <div class="wrap infos-in">
+        <div class="infos-copy">
+          <h2 data-en="Visit us">Infos pratiques</h2>
+          <div class="info">
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg><span data-en="Opening hours">Horaires</span></h3>
+            <table class="hours" id="hours"></table>
+          </div>
+          <div class="info">
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-en="Address">Adresse</span></h3>
+            <p data-en="Rue des Manguiers, Akwa, Douala. Guarded parking in the courtyard.">Rue des Manguiers, Akwa, Douala. Parking gardé dans la cour.</p>
+          </div>
+          <div class="info">
+            <h3><svg class="ic" aria-hidden="true"><use href="#i-card"/></svg><span data-en="Payment">Paiement</span></h3>
+            <p data-en="Cash, MTN Mobile Money, Orange Money, Visa and Mastercard.">Espèces, MTN Mobile Money, Orange Money, cartes Visa et Mastercard.</p>
+          </div>
+          <div class="info-cta">
+            <a class="btn btn-palm" href="#infos" data-demo="wa"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Write to us">Nous écrire</span></a>
+            <a class="btn btn-line" href="#infos" data-demo="call"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><span data-en="Call">Appeler</span></a>
+          </div>
+        </div>
+        <figure class="map">
+          <svg viewBox="0 0 520 420" aria-hidden="true" focusable="false">
+            <rect width="520" height="420" fill="#e9e4d8"/>
+            <path d="M-20 300C80 260 150 280 230 240S380 130 540 150" fill="none" stroke="#9cc3d8" stroke-width="38" stroke-linecap="round"/>
+            <g fill="none" stroke="#fff" stroke-linecap="round">
+              <path d="M40 -10 120 430" stroke-width="16"/>
+              <path d="M-10 90H530" stroke-width="12"/>
+              <path d="M260 -10 300 430" stroke-width="20"/>
+              <path d="M-10 190 530 210" stroke-width="10"/>
+              <path d="M420 -10 380 430" stroke-width="10"/>
+              <path d="M140 -10 190 200" stroke-width="7"/>
+              <path d="M330 90 470 330" stroke-width="7"/>
+            </g>
+            <g fill="#d8d0bf"><rect x="60" y="110" width="58" height="56" rx="6"/><rect x="152" y="22" width="80" height="50" rx="6"/><rect x="312" y="110" width="70" height="70" rx="6"/><rect x="440" y="20" width="60" height="54" rx="6"/><rect x="150" y="225" width="90" height="40" rx="6"/><rect x="430" y="230" width="70" height="60" rx="6"/></g>
+            <rect x="196" y="110" width="52" height="60" rx="8" fill="#b9d3a4"/>
+          </svg>
+          <span class="pin"><svg class="ic" aria-hidden="true"><use href="#i-tree"/></svg></span>
+          <figcaption><b>Le Baobab</b><span>Rue des Manguiers, Akwa</span><a href="https://www.google.com/maps/search/?api=1&amp;query=Akwa%2C%20Douala" target="_blank" rel="noopener" data-en="Directions">Itinéraire</a></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p class="logo logo-foot"><svg class="logo-mark" aria-hidden="true"><use href="#i-tree"/></svg><span>Le Baobab<small data-en="Restaurant &amp; rooms, Akwa, Douala">Restaurant et chambres, Akwa, Douala</small></span></p>
+      <p class="foot-note" data-en="Demo website built by SIPA Tech Solutions. The dishes, prices and rooms are fictional.">Site de démonstration réalisé par SIPA Tech Solutions. Les plats, les prix et les chambres sont fictifs.</p>
+    </div>
+  </footer>
+
+  <!-- Barre de commande -->
+  <div class="cartbar" id="cartbar" hidden>
+    <p><b id="cartCount">1 plat</b><span id="cartSum">0&nbsp;FCFA</span></p>
+    <button class="btn btn-palm" type="button" id="cartOpen"><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-en="Order">Commander</span></button>
+  </div>
+
+  <dialog class="sheet" id="cartDlg" aria-labelledby="cartTitle">
+    <form class="sheet-in" id="orderForm" method="dialog" novalidate>
+      <div class="sheet-head">
+        <h2 id="cartTitle" data-en="Your order">Votre commande</h2>
+        <button class="x" type="button" data-close aria-label="Fermer" data-en-aria="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+      </div>
+      <ul class="lines" id="lines"></ul>
+      <fieldset class="field">
+        <legend data-en="How?">Comment&nbsp;?</legend>
+        <div class="seg seg-2">
+          <label><input type="radio" name="mode" value="emporter" checked /><span><svg class="ic" aria-hidden="true"><use href="#i-bag"/></svg><span data-en="Pickup">À emporter</span></span></label>
+          <label><input type="radio" name="mode" value="livraison" /><span><svg class="ic" aria-hidden="true"><use href="#i-bike"/></svg><span data-en="Delivery">Livraison</span></span></label>
+        </div>
+      </fieldset>
+      <div class="deliv" id="deliv" hidden>
+        <label class="field"><span class="label" data-en="Neighbourhood">Quartier</span><select id="oZone"></select></label>
+        <label class="field"><span class="label" data-en="Landmark">Repère</span><input id="oLandmark" placeholder="En face de la boulangerie…" data-en-placeholder="Opposite the bakery…" /><small class="err" data-en="Give the rider a landmark.">Donnez un repère au livreur.</small></label>
+      </div>
+      <div class="field-row">
+        <label class="field"><span class="label" data-en="Your name">Votre nom</span><input id="oName" autocomplete="name" /><small class="err" data-en="Tell us your name.">Indiquez votre nom.</small></label>
+        <label class="field"><span class="label" data-en="Phone">Téléphone</span><input id="oPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX" /><small class="err" data-en="A Cameroon number has 9 digits.">Un numéro camerounais compte 9 chiffres.</small></label>
+      </div>
+      <dl class="sums">
+        <div><dt data-en="Subtotal">Sous-total</dt><dd id="oSub">0</dd></div>
+        <div id="oFeeRow" hidden><dt data-en="Delivery">Livraison</dt><dd id="oFee">0</dd></div>
+        <div class="sum-total"><dt>Total</dt><dd id="oTotal">0</dd></div>
+      </dl>
+      <button class="btn btn-palm btn-block" type="submit" id="orderSend"><svg class="ic" aria-hidden="true"><use href="#i-wa"/></svg><span data-en="Send my order on WhatsApp">Envoyer ma commande sur WhatsApp</span></button>
+      <div class="sent" id="orderSent" hidden>
+        <p class="bub bub-me" id="orderMsg"></p>
+        <p class="sent-note" data-en="Demo: on a real site, this message opens in the restaurant's WhatsApp, ready to send.">Démo&nbsp;: sur un vrai site, ce message s'ouvre dans le WhatsApp du restaurant, prêt à partir.</p>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo">
+    <img id="lbImg" alt="" />
+    <p class="lb-cap" id="lbCap"></p>
+    <button class="lb-btn lb-prev" type="button" data-lb="-1" aria-label="Photo précédente" data-en-aria="Previous photo"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <button class="lb-btn lb-next" type="button" data-lb="1" aria-label="Photo suivante" data-en-aria="Next photo"><svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <button class="lb-btn lb-x" type="button" data-close aria-label="Fermer" data-en-aria="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
