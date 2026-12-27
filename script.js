@@ -62,6 +62,57 @@
   nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
+  /* Accueil : le mur de visages s'arrête hors écran, et le message WhatsApp
+     change de métier toutes les quelques secondes (décoratif, masqué aux lecteurs d'écran) */
+  var heroSec = document.querySelector('.hero');
+  var heroVisual = heroSec && heroSec.querySelector('.hero-visual');
+  var heroNotif = heroVisual && heroVisual.querySelector('.hero-notif');
+  if (heroVisual && heroNotif && !reduce) {
+    var HERO_MSGS = [
+      ['Votre restaurant', 'Bonsoir, il vous reste une table pour quatre ce soir ?'],
+      ['Votre clinique', 'Bonjour, un rendez-vous jeudi matin, c’est possible ?'],
+      ['Votre école', 'Bonjour, les inscriptions de septembre sont ouvertes ?'],
+      ['Votre boutique', 'Bonjour, la robe en pagne existe en taille M ?'],
+      ['Votre entreprise', 'Bonjour, pouvez-vous nous envoyer votre offre entreprise ?'],
+      ['Votre pharmacie', 'Bonsoir, vous êtes de garde ce week-end ?'],
+      ['Votre start-up', 'Bonjour, comment ouvrir un compte sur votre application ?'],
+      ['Votre atelier', 'Bonjour, vous faites aussi les tenues de mariage ?'],
+      ['Votre association', 'Bonjour, comment devenir bénévole chez vous ?']
+    ];
+    var hnFrom = heroNotif.querySelector('.hn-txt b');
+    var hnText = heroNotif.querySelector('.hn-txt small');
+    var hnIndex = 0;
+    var hnTimer = 0;
+    var heroSeen = true;
+    var hnNext = function () {
+      heroNotif.classList.remove('is-in');
+      heroNotif.classList.add('is-out');
+      setTimeout(function () {
+        hnIndex = (hnIndex + 1) % HERO_MSGS.length;
+        hnFrom.textContent = HERO_MSGS[hnIndex][0];
+        hnText.textContent = '« ' + HERO_MSGS[hnIndex][1] + ' »';
+        heroNotif.classList.remove('is-out');
+        void heroNotif.offsetWidth;
+        heroNotif.classList.add('is-in');
+      }, 300);
+    };
+    var hnRun = function () {
+      clearInterval(hnTimer);
+      hnTimer = 0;
+      if (heroSeen && !document.hidden) hnTimer = setInterval(hnNext, 4600);
+    };
+    document.addEventListener('visibilitychange', hnRun);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        heroSeen = entries[0].isIntersecting;
+        heroVisual.classList.toggle('is-away', !heroSeen);
+        hnRun();
+      }).observe(heroSec);
+    } else {
+      hnRun();
+    }
+  }
+
   /* Lien actif dans la navigation selon la section visible */
   var links = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]:not(.btn)'));
   if ('IntersectionObserver' in window) {

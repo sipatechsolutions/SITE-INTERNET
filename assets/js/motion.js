@@ -197,15 +197,18 @@
   function hero() {
     var sec = $('.hero');
     if (!sec) return;
-    var photo = $('.hero-photo', sec);
-    var img = photo && $('img', photo);
-    var phone = $('.frame-phone', sec);
+    var visual = $('.hero-visual', sec);
+    var cols = $$('.hw-col', sec);
+    // les photos du premier passage de chaque colonne (celles qu'on voit à l'arrivée)
+    var imgs = cols.reduce(function (acc, col) {
+      var tiles = $$('.hw-tile', col);
+      return acc.concat(tiles.slice(0, Math.ceil(tiles.length / 2)).map(function (t) { return $('img', t); }));
+    }, []).filter(Boolean);
     var narrow = mq('(max-width: 1080px)');
 
-    // Au défilement : la photo glisse moins vite que la page, le téléphone un peu plus vite
+    // Au défilement : le mur de photos glisse moins vite que la page
     var leaving = function () { return { trigger: sec, start: 'top top', end: 'bottom top', scrub: true }; };
-    if (img) gsap.to(img, { yPercent: 12, ease: 'none', scrollTrigger: leaving() });
-    if (phone && !narrow) gsap.to(phone, { yPercent: -16, ease: 'none', scrollTrigger: leaving() });
+    if (visual) gsap.to(visual, { yPercent: narrow ? 8 : 10, ease: 'none', scrollTrigger: leaving() });
 
     if (!heroPending) return;
 
@@ -214,8 +217,6 @@
       title: $('.hero-title', sec),
       lead: $('.hero-lead', sec),
       ctas: $$('.hero-cta > *', sec),
-      browser: $('.frame-browser', sec),
-      tryBtn: $('.sc-try', sec),
       notif: $('.hero-notif', sec),
       facts: $('.hero-facts', sec),
       marquee: $('.marquee', sec)
@@ -224,8 +225,8 @@
     var head = $('#header');
     var headItems = head ? [$('.brand', head)].concat(mq('(max-width: 1160px)') ? [$('.menu-toggle', head)] : $$('.nav > a', head))
       .filter(Boolean) : [];
-    var all = [photo, img, phone, p.eyebrow, p.title, p.lead, p.browser, p.tryBtn, p.notif, p.facts, p.marquee]
-      .filter(Boolean).concat(p.ctas, headItems);
+    var all = [p.eyebrow, p.title, p.lead, p.notif, p.facts, p.marquee]
+      .filter(Boolean).concat(cols, imgs, p.ctas, headItems);
     var split = null;
 
     var fail = function (err) {
@@ -246,10 +247,9 @@
       freeze(p.ctas);
       var tl = heroTl = gsap.timeline({ defaults: { ease: EASE }, onComplete: finish });
 
-      tl.fromTo(one(photo), { clipPath: narrow ? 'inset(0% 0% 100% 0%)' : 'inset(0% 0% 0% 100%)' },
-        { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut' }, 0);
-      // l'image reste légèrement agrandie : marge pour la parallaxe au pointeur
-      tl.fromTo(one(img), { scale: 1.32 }, { scale: 1.04, duration: 2.4 }, 0);
+      // le mur monte colonne par colonne, et chaque photo se resserre doucement
+      tl.fromTo(cols, { autoAlpha: 0, y: narrow ? 56 : 120 }, { autoAlpha: 1, y: 0, duration: 1.8, stagger: .13 }, .04);
+      tl.fromTo(imgs, { scale: 1.18 }, { scale: 1, duration: 2.4, stagger: .025 }, .04);
       if (headItems.length) tl.fromTo(headItems, { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 1, stagger: .045 }, .12);
       tl.fromTo(one(p.eyebrow), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .9 }, .3);
       if (split) {
@@ -260,13 +260,10 @@
       }
       tl.fromTo(one(p.lead), { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 1 }, .74);
       tl.fromTo(p.ctas, { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: .9, stagger: .08 }, .86);
-      tl.fromTo(one(p.browser), { autoAlpha: 0, y: 70, scale: .95 }, { autoAlpha: 1, y: 0, scale: 1, duration: 1.4 }, .55);
-      tl.fromTo(one(phone), { autoAlpha: 0, y: 110 }, { autoAlpha: 1, y: 0, duration: 1.4 }, .8);
-      tl.fromTo(one(p.tryBtn), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: .9 }, 1.2);
       tl.fromTo(one(p.facts), { autoAlpha: 0, y: 34 }, { autoAlpha: 1, y: 0, duration: 1.2 }, .98);
       tl.fromTo(one(p.marquee), { autoAlpha: 0 }, { autoAlpha: 1, duration: 1.2, ease: 'power2.out' }, 1.2);
       tl.fromTo(one(p.notif), { autoAlpha: 0, y: -16, scale: .9 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'back.out(1.6)' }, 1.55);
+        { autoAlpha: 1, y: 0, scale: 1, duration: 1, ease: 'back.out(1.6)' }, 1.45);
       counts(tl, 1.02);
 
       // rotation de l'écran pendant l'entrée : on termine aussitôt
@@ -278,8 +275,7 @@
         window.removeEventListener('resize', onResize);
         if (split) { split.revert(); split = null; }
         root.classList.remove('motion');
-        gsap.set(one(photo), { clearProps: 'clipPath' });
-        gsap.set(p.ctas.concat(one(p.eyebrow), one(p.lead), one(p.tryBtn), one(p.facts)), { clearProps: 'transform' });
+        gsap.set(p.ctas.concat(one(p.eyebrow), one(p.lead), one(p.facts), imgs), { clearProps: 'transform' });
         gsap.set(headItems, { clearProps: 'opacity,transform' });
         thaw(p.ctas);
         heroTl = null;
@@ -816,11 +812,11 @@
     el.addEventListener('pointerleave', function () { to(0, 0, 1.1, 'elastic.out(1, .45)'); });
   }
 
-  // Profondeur du héros : photo, site, téléphone et message bougent à des vitesses différentes
+  // Profondeur du héros : les trois colonnes du mur et le message bougent à des vitesses différentes
   function depth() {
     var sec = $('.hero');
     if (!sec) return;
-    var layers = [['.hero-photo img', -10], ['.hero .frame-browser', 8], ['.hero .frame-phone', 18], ['.hero-notif', 12]];
+    var layers = [['.hw-col-1', -8], ['.hw-col-2', 6], ['.hw-col-3', 16], ['.hero-notif', 12]];
     gsap.matchMedia().add('(min-width: 1081px)', function () {
       var tos = layers.map(function (l) {
         var el = $(l[0]);
