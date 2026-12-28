@@ -244,44 +244,41 @@
   }
 
   /* ==================================================================
-     Votre activité : chaque question des clients, reliée par un fil à la
-     page du site qui y répond (contenu des fiches <template id="p-secteur-…">)
+     Votre activité : à gauche, le site d'un client de ce métier, en action
+     dans un téléphone (assets/js/scenes.js) ; à droite, les questions de ses
+     clients (contenu des fiches <template id="p-secteur-…">). La question en
+     cours ouvre sa réponse ; en choisir une montre sa page dans le téléphone.
      ================================================================ */
-  // Mini-maquettes des pages (64 x 44) ; leurs couleurs sont dans styles.css (.wf)
-  var WF_HEAD = '<rect class="wb" width="64" height="7"/><circle class="wd" cx="4.5" cy="3.5" r="1.1"/>' +
-    '<circle class="wd" cx="8.2" cy="3.5" r="1.1"/><circle class="wd" cx="11.9" cy="3.5" r="1.1"/>';
-  var WF = {
-    grid: '<rect class="f2" x="5" y="11" width="16" height="13" rx="1.5"/><rect class="f2" x="24" y="11" width="16" height="13" rx="1.5"/><rect class="f2" x="43" y="11" width="16" height="13" rx="1.5"/><rect class="ac" x="7" y="13" width="8" height="3.2" rx="1.6"/><rect class="lk" x="5" y="27" width="12" height="2" rx="1"/><rect class="lk" x="24" y="27" width="10" height="2" rx="1"/><rect class="lk" x="43" y="27" width="13" height="2" rx="1"/><rect class="ln" x="5" y="31" width="7" height="2" rx="1"/><rect class="ln" x="24" y="31" width="8" height="2" rx="1"/><rect class="ln" x="43" y="31" width="6" height="2" rx="1"/><rect class="f1" x="5" y="36" width="16" height="10" rx="1.5"/><rect class="f1" x="24" y="36" width="16" height="10" rx="1.5"/><rect class="f1" x="43" y="36" width="16" height="10" rx="1.5"/>',
-    product: '<rect class="f2" x="5" y="11" width="24" height="28" rx="2"/><circle class="f1" cx="17" cy="23" r="6.5"/><rect class="lk" x="33" y="12" width="24" height="3" rx="1.5"/><rect class="ln" x="33" y="18" width="17" height="2" rx="1"/><rect class="ac" x="33" y="23" width="14" height="4.4" rx="2.2"/><rect class="wa" x="33" y="31" width="26" height="8" rx="4"/><circle class="wi" cx="38" cy="35" r="1.7"/><rect class="wi" x="41.5" y="34.2" width="13" height="1.6" rx="0.8"/>',
-    map: '<rect class="f1" x="5" y="11" width="54" height="21" rx="2"/><path class="rd" d="M5 27 21 19.5 38 23.5 59 15"/><path class="rd" d="M27 11 32.5 32"/><path class="ac" d="M45 25.94C42.48 23 40.8 20.48 40.8 16.7A4.2 4.2 0 1 1 49.2 16.7C49.2 20.48 47.52 23 45 25.94Z"/><circle class="wi" cx="45" cy="16.7" r="1.5"/><rect class="lk" x="5" y="36" width="20" height="2.4" rx="1.2"/><rect class="ln" x="29" y="36" width="12" height="2.4" rx="1.2"/><rect class="ln" x="45" y="36" width="14" height="2.4" rx="1.2"/>',
-    delivery: '<rect class="f1" x="5" y="11" width="54" height="21" rx="2"/><path class="f2" d="M8 23.5 12.5 19.5 17 23.5z"/><rect class="f2" x="9" y="23" width="7" height="6" rx="0.8"/><path class="rt" d="M18.5 26c7-11 14 6 22-4"/><path class="ac" d="M47 25.1C44.73 22.45 43.22 20.18 43.22 16.78A3.78 3.78 0 1 1 50.78 16.78C50.78 20.18 49.27 22.45 47 25.1Z"/><circle class="wi" cx="47" cy="16.78" r="1.35"/><rect class="lk" x="5" y="36" width="24" height="2.4" rx="1.2"/><rect class="ln" x="33" y="36" width="18" height="2.4" rx="1.2"/>',
-    list: '<rect class="f2" x="5" y="11" width="7" height="5.5" rx="1"/><rect class="lk" x="15" y="12" width="22" height="2" rx="1"/><rect class="ln" x="15" y="15" width="14" height="1.6" rx="0.8"/><rect class="ac" x="49" y="12.6" width="10" height="2.6" rx="1.3"/><rect class="f2" x="5" y="18.5" width="7" height="5.5" rx="1"/><rect class="lk" x="15" y="19.5" width="18" height="2" rx="1"/><rect class="ln" x="15" y="22.5" width="12" height="1.6" rx="0.8"/><rect class="lk" x="50" y="20.1" width="9" height="2.6" rx="1.3"/><rect class="f2" x="5" y="26" width="7" height="5.5" rx="1"/><rect class="lk" x="15" y="27" width="24" height="2" rx="1"/><rect class="ln" x="15" y="30" width="15" height="1.6" rx="0.8"/><rect class="lk" x="50" y="27.6" width="9" height="2.6" rx="1.3"/><rect class="f2" x="5" y="33.5" width="7" height="5.5" rx="1"/><rect class="lk" x="15" y="34.5" width="16" height="2" rx="1"/><rect class="ln" x="15" y="37.5" width="11" height="1.6" rx="0.8"/><rect class="lk" x="50" y="35.1" width="9" height="2.6" rx="1.3"/>',
-    calendar: '<rect class="lk" x="5" y="11" width="18" height="2.6" rx="1.3"/><rect class="ln" x="47" y="11" width="12" height="2.6" rx="1.3"/><rect class="f1" x="5" y="17.5" width="6" height="5" rx="1"/><rect class="f2" x="12.8" y="17.5" width="6" height="5" rx="1"/><rect class="f2" x="20.6" y="17.5" width="6" height="5" rx="1"/><rect class="f1" x="28.4" y="17.5" width="6" height="5" rx="1"/><rect class="f1" x="36.2" y="17.5" width="6" height="5" rx="1"/><rect class="f1" x="44" y="17.5" width="6" height="5" rx="1"/><rect class="f1" x="51.8" y="17.5" width="6" height="5" rx="1"/><rect class="f1" x="5" y="24.1" width="6" height="5" rx="1"/><rect class="f1" x="12.8" y="24.1" width="6" height="5" rx="1"/><rect class="f1" x="20.6" y="24.1" width="6" height="5" rx="1"/><rect class="f1" x="28.4" y="24.1" width="6" height="5" rx="1"/><rect class="ac" x="36.2" y="24.1" width="6" height="5" rx="1"/><rect class="f1" x="44" y="24.1" width="6" height="5" rx="1"/><rect class="f1" x="51.8" y="24.1" width="6" height="5" rx="1"/><rect class="f2" x="5" y="30.7" width="6" height="5" rx="1"/><rect class="f1" x="12.8" y="30.7" width="6" height="5" rx="1"/><rect class="f1" x="20.6" y="30.7" width="6" height="5" rx="1"/><rect class="f1" x="28.4" y="30.7" width="6" height="5" rx="1"/><rect class="f1" x="36.2" y="30.7" width="6" height="5" rx="1"/><rect class="f2" x="44" y="30.7" width="6" height="5" rx="1"/><rect class="f1" x="51.8" y="30.7" width="6" height="5" rx="1"/>',
-    text: '<rect class="lk" x="5" y="12" width="28" height="4" rx="2"/><rect class="ln" x="5" y="19.5" width="34" height="2" rx="1"/><rect class="ln" x="5" y="23.5" width="31" height="2" rx="1"/><rect class="ln" x="5" y="27.5" width="25" height="2" rx="1"/><rect class="ac" x="5" y="33" width="15" height="6" rx="3"/><rect class="f2" x="43" y="12" width="16" height="27" rx="2"/>',
-    team: '<circle class="f2" cx="15" cy="19" r="5.6"/><circle class="f1" cx="15" cy="17.6" r="1.9"/><path class="f1" d="M11.7 23.2a3.3 3 0 0 1 6.6 0z"/><rect class="lk" x="9" y="28" width="12" height="2" rx="1"/><rect class="ln" x="10.5" y="32" width="9" height="1.8" rx="0.9"/><circle class="ac" cx="32" cy="19" r="5.6"/><circle class="wi" cx="32" cy="17.6" r="1.9"/><path class="wi" d="M28.7 23.2a3.3 3 0 0 1 6.6 0z"/><rect class="lk" x="26" y="28" width="12" height="2" rx="1"/><rect class="ln" x="27.5" y="32" width="9" height="1.8" rx="0.9"/><circle class="f2" cx="49" cy="19" r="5.6"/><circle class="f1" cx="49" cy="17.6" r="1.9"/><path class="f1" d="M45.7 23.2a3.3 3 0 0 1 6.6 0z"/><rect class="lk" x="43" y="28" width="12" height="2" rx="1"/><rect class="ln" x="44.5" y="32" width="9" height="1.8" rx="0.9"/>',
-    call: '<rect class="lk" x="5" y="12" width="30" height="4" rx="2"/><circle class="ac" cx="52" cy="14.5" r="5.2"/><use class="wic" href="#i-phone" x="49.4" y="11.9" width="5.2" height="5.2"/><circle class="f2" cx="7" cy="23" r="1.9"/><rect class="ln" x="11" y="22" width="30" height="2" rx="1"/><circle class="f2" cx="7" cy="29" r="1.9"/><rect class="ln" x="11" y="28" width="24" height="2" rx="1"/><circle class="f2" cx="7" cy="35" r="1.9"/><rect class="ln" x="11" y="34" width="27" height="2" rx="1"/>',
-    form: '<rect class="in" x="5" y="11" width="54" height="6" rx="2"/><rect class="in" x="5" y="19.5" width="26" height="6" rx="2"/><rect class="in" x="33" y="19.5" width="26" height="6" rx="2"/><rect class="in" x="5" y="28" width="54" height="5" rx="2"/><rect class="ac" x="5" y="36" width="20" height="6" rx="3"/>',
-    chart: '<rect class="f2" x="7" y="29" width="4.6" height="9" rx="1"/><rect class="f2" x="13.5" y="24" width="4.6" height="14" rx="1"/><rect class="f2" x="20" y="27" width="4.6" height="11" rx="1"/><rect class="ac" x="26.5" y="18" width="4.6" height="20" rx="1"/><rect class="f1" x="5" y="38.5" width="28" height="1" rx="0.5"/><rect class="lk" x="36" y="12" width="22" height="5" rx="2.5"/><rect class="ln" x="36" y="21" width="18" height="2" rx="1"/><rect class="ln" x="36" y="25" width="14" height="2" rx="1"/><rect class="ln" x="36" y="29" width="20" height="2" rx="1"/>',
-    donate: '<rect class="lk" x="5" y="11" width="26" height="3" rx="1.5"/><rect class="f1" x="5" y="17" width="54" height="4" rx="2"/><rect class="ac gr" x="5" y="17" width="35" height="4" rx="2"/><rect class="in" x="5" y="25" width="16" height="6" rx="3"/><rect class="ch" x="24" y="25" width="16" height="6" rx="3"/><rect class="in" x="43" y="25" width="16" height="6" rx="3"/><rect class="bt" x="5" y="34" width="54" height="6" rx="3"/>',
-    plans: '<rect class="in" x="5" y="11" width="15" height="30" rx="2"/><rect class="lk" x="8" y="15" width="9" height="2.6" rx="1.3"/><rect class="ln" x="8" y="21" width="10" height="1.8" rx="0.9"/><rect class="ln" x="8" y="24.5" width="8" height="1.8" rx="0.9"/><rect class="f2" x="7" y="33" width="11" height="4" rx="2"/><rect class="ch" x="24.5" y="11" width="15" height="30" rx="2"/><rect class="lk" x="27.5" y="15" width="9" height="2.6" rx="1.3"/><rect class="ln" x="27.5" y="21" width="10" height="1.8" rx="0.9"/><rect class="ln" x="27.5" y="24.5" width="8" height="1.8" rx="0.9"/><rect class="ac" x="26.5" y="33" width="11" height="4" rx="2"/><rect class="in" x="44" y="11" width="15" height="30" rx="2"/><rect class="lk" x="47" y="15" width="9" height="2.6" rx="1.3"/><rect class="ln" x="47" y="21" width="10" height="1.8" rx="0.9"/><rect class="ln" x="47" y="24.5" width="8" height="1.8" rx="0.9"/><rect class="f2" x="46" y="33" width="11" height="4" rx="2"/>'
-  };
-  function wireframe(name) {
-    return '<span class="wf" aria-hidden="true"><svg viewBox="0 0 64 44" focusable="false">' +
-      WF_HEAD + (WF[name] || WF.text) + '</svg></span>';
-  }
-
   var sectorPanel = document.getElementById('sectorPanel');
   var sectorTabs = Array.prototype.slice.call(document.querySelectorAll('.sector-tab'));
   if (sectorPanel && sectorTabs.length) {
     var sectorList = sectorTabs[0].parentElement;
-    var sectorStory = sectorPanel.querySelector('.sm-story');
     var sectorBody = sectorPanel.querySelector('.sector-body');
+    var sectorFoot = sectorPanel.querySelector('.sector-foot');
+    var sectorStage = sectorPanel.querySelector('.sector-stage');
     var sectorPhotos = Array.prototype.slice.call(sectorPanel.querySelectorAll('.sm-photos img'));
     var sectorIndex = -1;
     var sectorToken = 0;
     var thumbOn = false;
+    var asks = [];
 
-    var buildSector = function (tpl) {
+    // La question en cours ouvre sa réponse, les autres se replient
+    var setAsk = function (i) {
+      asks.forEach(function (a, k) {
+        a.item.classList.toggle('is-active', k === i);
+        a.btn.setAttribute('aria-expanded', String(k === i));
+      });
+    };
+    var stage = null;
+    if (window.SipaScenes && sectorStage) {
+      try {
+        stage = window.SipaScenes.sector(sectorStage, { root: sectorPanel, body: sectorBody, onStep: setAsk });
+      } catch (err) {
+        stage = null;
+      }
+    }
+
+    var buildSector = function (tpl, key) {
       var c = tpl.content;
       var heads = c.querySelectorAll('.pn-h');
       var lead = c.querySelector('.pn-lead');
@@ -289,55 +286,72 @@
       var small = c.querySelector('.pn-small');
       var demo = c.querySelector('.pn-demo');
       var extra = tpl.getAttribute('data-extra');
-
-      // Sur la photo : le métier, et ce que ses clients attendent
-      var story = document.createDocumentFragment();
-      story.appendChild(make('p', 'sm-title')).textContent = tpl.getAttribute('data-title') || '';
-      if (lead) story.appendChild(make('p', 'sm-lead', lead.innerHTML));
-
-      // À côté : chaque question du client, puis la page qui lui répond
       var body = document.createDocumentFragment();
-      var qa = body.appendChild(make('div', 'qa'));
-      var head = qa.appendChild(make('div', 'qa-head'));
-      head.appendChild(make('p', 'qa-label')).textContent = heads[0] ? heads[0].textContent : 'Ce que vos clients se demandent';
-      head.appendChild(make('p', 'qa-label')).textContent = 'Les pages de votre site qui leur répondent';
-      var rows = qa.appendChild(make('ul', 'qa-rows'));
-      c.querySelectorAll('.pn-asks li').forEach(function (li) {
-        var row = rows.appendChild(make('li', 'qa-row'));
-        var q = row.appendChild(make('p', 'qa-q'));
-        q.appendChild(make('span', 'qa-bubble')).textContent = li.textContent;
-        q.appendChild(make('i', 'qa-thread')).setAttribute('aria-hidden', 'true');
-        var a = row.appendChild(make('div', 'qa-a', wireframe(li.getAttribute('data-w'))));
-        var txt = a.appendChild(make('p'));
-        txt.appendChild(make('span', 'sr-only')).textContent = 'Réponse : la page ';
-        txt.appendChild(make('b')).textContent = li.getAttribute('data-page') || '';
-        txt.appendChild(make('span', 'qa-d')).textContent = li.getAttribute('data-a') || '';
+      var foot = document.createDocumentFragment();
+      var list = [];
+
+      body.appendChild(make('h3', 'sb-title')).textContent = tpl.getAttribute('data-title') || '';
+      if (lead) body.appendChild(make('p', 'sb-lead', lead.innerHTML));
+      body.appendChild(make('p', 'ask-label')).textContent = heads[0] ? heads[0].textContent : 'Ce que vos clients se demandent';
+      // Chaque question du client, et la page du site qui y répond
+      var ol = body.appendChild(make('ol', 'ask-list'));
+      Array.prototype.forEach.call(c.querySelectorAll('.pn-asks li'), function (li, k) {
+        var item = ol.appendChild(make('li', 'ask'));
+        item.style.setProperty('--k', k);
+        var id = key + '-r' + (k + 1);
+        var btn = item.appendChild(make('button', 'ask-q'));
+        btn.type = 'button';
+        btn.setAttribute('aria-expanded', 'false');
+        btn.setAttribute('aria-controls', id);
+        btn.appendChild(make('span', 'ask-n')).textContent = String(k + 1);
+        btn.appendChild(make('span', 'ask-t')).textContent = li.textContent;
+        btn.appendChild(make('i', 'ask-bar')).setAttribute('aria-hidden', 'true');
+        var ans = item.appendChild(make('div', 'ask-a'));
+        ans.id = id;
+        var txt = ans.appendChild(make('p')).appendChild(make('span'));
+        txt.appendChild(make('span', 'sr-only')).textContent = 'Réponse : la page ';
+        var page = txt.appendChild(make('b', null, '<svg class="ic" aria-hidden="true"><use href="#i-smartphone"/></svg>'));
+        page.appendChild(document.createTextNode(li.getAttribute('data-page') || ''));
+        txt.appendChild(document.createTextNode(li.getAttribute('data-a') || ''));
+        list.push({ item: item, btn: btn });
       });
+      // Sous la scène : le reste des pages utiles, les formules et les boutons
       if (extra) {
-        var more = body.appendChild(make('p', 'sp-extra'));
-        more.appendChild(make('b')).textContent = 'Et aussi : ';
+        var more = foot.appendChild(make('p', 'sp-extra'));
+        more.appendChild(make('b')).textContent = 'Et aussi : ';
         more.appendChild(document.createTextNode(extra));
       }
       if (small) {
-        var note = body.appendChild(make('p', 'sp-note'));
+        var note = foot.appendChild(make('p', 'sp-note'));
         var h = small.previousElementSibling;
-        if (h && h.classList.contains('pn-h')) note.appendChild(make('b')).textContent = h.textContent + ' : ';
+        if (h && h.classList.contains('pn-h')) note.appendChild(make('b')).textContent = h.textContent + ' : ';
         Array.prototype.forEach.call(small.childNodes, function (n) { note.appendChild(n.cloneNode(true)); });
       }
-      var foot = body.appendChild(make('div', 'sp-foot'));
+      var end = foot.appendChild(make('div', 'sp-foot'));
       if (facts) {
         var dl = facts.cloneNode(true);
         dl.className = 'sp-facts';
-        foot.appendChild(dl);
+        end.appendChild(dl);
       }
-      var actions = foot.appendChild(make('div', 'sp-actions'));
+      var actions = end.appendChild(make('div', 'sp-actions'));
       var wa = actions.appendChild(make('a', 'btn btn-wa', WA_ICON + 'Demander un devis'));
       wa.href = waLink(tpl.getAttribute('data-wa') || 'Bonjour SIPA, je souhaite un devis pour mon activité.');
       wa.target = '_blank';
       wa.rel = 'noopener';
       if (demo) actions.appendChild(demo.cloneNode(true));
-      return { story: story, body: body };
+      return { body: body, foot: foot, asks: list };
     };
+
+    // Choisir une question : sa page passe dans le téléphone (la lecture automatique s'arrête)
+    sectorBody.addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.ask-q') : null;
+      if (!btn) return;
+      for (var k = 0; k < asks.length; k++) {
+        if (asks[k].btn !== btn) continue;
+        if (stage) stage.go(k); else setAsk(k);
+        return;
+      }
+    });
 
     // La nouvelle photo glisse par-dessus l'ancienne, du côté du métier choisi
     var swapPhoto = function (key, dir) {
@@ -407,17 +421,22 @@
       revealTab(tab);
       if (animate) moveThumb(from);
       swapPhoto(key, moving ? (i > from ? 1 : -1) : 0);
-      var built = buildSector(tpl);
+      var built = buildSector(tpl, key);
       var token = ++sectorToken;
       var commit = function () {
         if (token !== sectorToken) return;
-        sectorStory.textContent = '';
-        sectorStory.appendChild(built.story);
         sectorBody.textContent = '';
         sectorBody.appendChild(built.body);
+        if (sectorFoot) {
+          sectorFoot.textContent = '';
+          sectorFoot.appendChild(built.foot);
+        }
+        asks = built.asks;
         sectorPanel.classList.remove('is-swapping');
-        // questions, fils et pages s'animent à chaque changement (motion.js les lance aussi à la première apparition)
+        // le texte et les questions arrivent en cascade (motion.js lance aussi la première apparition)
         if (animate) sectorPanel.classList.add('is-shown');
+        // le téléphone passe au site de ce métier, sur sa première question
+        if (!stage || !stage.set(key)) setAsk(0);
       };
       if (moving) {
         sectorPanel.classList.add('is-swapping');
@@ -426,6 +445,14 @@
     };
     tablist(sectorTabs, function (i, focus) { renderSector(i, focus, true); });
     renderSector(0, false, false);
+  }
+
+  /* Le parcours en trois étapes : l'exemple d'un hôtel, d'une boutique ou d'une entreprise (assets/js/scenes.js) */
+  var journeyList = document.querySelector('.statement .journey');
+  if (journeyList && window.SipaScenes) {
+    try {
+      window.SipaScenes.journey(journeyList, { chips: document.querySelector('.jr-stories') });
+    } catch (err) { /* les cartes écrites dans la page restent */ }
   }
 
   /* ==================================================================

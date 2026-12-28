@@ -395,7 +395,7 @@
     });
   }
 
-  // Une scène : la photo s'ouvre, puis le morceau d'écran se pose dessus et s'anime
+  // Une scène : la photo s'ouvre, puis la carte d'écran se pose dessus et se joue (scenes.js)
   function scene(step, k) {
     var fig = $('.jr-photo', step);
     if (!fig) return;
@@ -412,9 +412,8 @@
       if (!ui) return;
       tl.fromTo(ui, { opacity: 0, y: 28, scale: .96 },
         { opacity: 1, y: 0, scale: 1, duration: 1.1, ease: 'back.out(1.4)', clearProps: 'opacity,transform' }, 1);
-      if (ui.classList.contains('jr-search')) typing(tl, ui, 1.35);
-      else if (ui.classList.contains('jr-site')) page(tl, ui, 1.2);
-      else if (ui.classList.contains('jr-chat')) message(tl, ui, 1.2);
+      // la carte posée, scenes.js joue son écran : la recherche se tape, le prix défile, les demandes arrivent
+      tl.call(function () { step.dispatchEvent(new CustomEvent('jr:ready')); }, null, 1.05);
     };
     pending.set(fig, run);
     if (ui) pending.set(ui, run);
@@ -422,48 +421,6 @@
       trigger: fig, start: 'top 86%', once: true,
       onEnter: function () { if (pending.get(fig) === run) run(); }
     });
-  }
-
-  // 1. la recherche se tape lettre à lettre, à un rythme irrégulier, puis le résultat apparaît
-  function typing(tl, ui, at) {
-    var q = $('.jr-q-text', ui);
-    var caret = $('.jr-caret', ui);
-    var hit = $('.jr-hit', ui);
-    if (!q) return;
-    var full = q.textContent;
-    var type = function (i) { q.textContent = full.slice(0, i); };
-    tl.call(type, [0], 0);
-    if (hit) tl.set(hit, { opacity: 0, y: -10 }, 0);
-    if (caret) tl.call(function () { caret.classList.add('is-typing'); }, null, at);
-    var t = at;
-    for (var i = 1; i <= full.length; i++) {
-      t += .04 + (i * 7 % 5) * .014 + (full.charAt(i - 1) === ' ' ? .05 : 0);
-      tl.call(type, [i], t);
-    }
-    if (caret) tl.call(function () { caret.classList.remove('is-typing'); }, null, t + .05);
-    if (hit) tl.to(hit, { opacity: 1, y: 0, duration: .8, ease: EASE, clearProps: 'opacity,transform' }, t + .35);
-  }
-
-  // 2. la page de la boutique se remplit, le bouton WhatsApp lance une onde
-  function page(tl, ui, at) {
-    var rows = $$('.jr-name, .jr-row', ui);
-    var btn = $('.jr-btn', ui);
-    if (rows.length) tl.fromTo(rows, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: .7, ease: EASE, stagger: .09, clearProps: 'opacity,transform' }, at);
-    if (!btn) return;
-    tl.fromTo(btn, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: .7, ease: EASE, clearProps: 'opacity,transform' }, at + .3);
-    tl.fromTo(btn, { boxShadow: '0 0 0 0 rgba(37,211,102,.55)' },
-      { boxShadow: '0 0 0 14px rgba(37,211,102,0)', duration: 1.3, ease: 'power2.out', clearProps: 'boxShadow' }, at + .95);
-  }
-
-  // 3. « en train d'écrire… », puis le message arrive
-  function message(tl, ui, at) {
-    var dots = $('.jr-dots', ui);
-    var msg = $('.jr-msg', ui);
-    if (!dots || !msg) return;
-    tl.set(dots, { display: 'flex' }, 0);
-    tl.set(dots, { display: 'none' }, at + 1.1);
-    tl.fromTo(msg, { opacity: 0, scale: .92, transformOrigin: '0% 0%' },
-      { opacity: 1, scale: 1, duration: .6, ease: 'back.out(1.8)', clearProps: 'opacity,transform,transformOrigin' }, at + 1.1);
   }
 
   /* --------------------------- réalisations : les démos défilent dans leurs écrans */
