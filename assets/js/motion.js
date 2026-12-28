@@ -216,7 +216,7 @@
       eyebrow: $('.hero-eyebrow', sec),
       title: $('.hero-title', sec),
       lead: $('.hero-lead', sec),
-      ctas: $$('.hero-cta > *', sec),
+      ctas: $$('.hero-cta > *, .hero-alt', sec),
       notif: $('.hero-notif', sec),
       facts: $('.hero-facts', sec),
       marquee: $('.marquee', sec)

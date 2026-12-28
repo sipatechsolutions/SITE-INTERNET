@@ -62,25 +62,35 @@
   nav.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  /* Accueil : le mur de visages s'arrête hors écran, et le message WhatsApp
-     change de métier toutes les quelques secondes (décoratif, masqué aux lecteurs d'écran) */
+  /* Accueil : le mur de visages s'arrête hors écran, et la demande posée dessus change
+     de métier et de canal (réservation, e-mail, WhatsApp, appel, formulaire) toutes les
+     quelques secondes (décoratif, masqué aux lecteurs d'écran) */
   var heroSec = document.querySelector('.hero');
   var heroVisual = heroSec && heroSec.querySelector('.hero-visual');
   var heroNotif = heroVisual && heroVisual.querySelector('.hero-notif');
   if (heroVisual && heroNotif && !reduce) {
+    var HERO_CH = {
+      resa: ['i-calendar-check', 'Réservation'], wa: ['i-whatsapp', 'WhatsApp'], mail: ['i-mail', 'E-mail'],
+      call: ['i-phone', 'Appel'], form: ['i-file-text', 'Formulaire']
+    };
     var HERO_MSGS = [
-      ['Votre restaurant', 'Bonsoir, il vous reste une table pour quatre ce soir ?'],
-      ['Votre clinique', 'Bonjour, un rendez-vous jeudi matin, c’est possible ?'],
-      ['Votre école', 'Bonjour, les inscriptions de septembre sont ouvertes ?'],
-      ['Votre boutique', 'Bonjour, la robe en pagne existe en taille M ?'],
-      ['Votre entreprise', 'Bonjour, pouvez-vous nous envoyer votre offre entreprise ?'],
-      ['Votre pharmacie', 'Bonsoir, vous êtes de garde ce week-end ?'],
-      ['Votre start-up', 'Bonjour, comment ouvrir un compte sur votre application ?'],
-      ['Votre atelier', 'Bonjour, vous faites aussi les tenues de mariage ?'],
-      ['Votre association', 'Bonjour, comment devenir bénévole chez vous ?']
+      ['resa', 'Votre hôtel', 'Chambre double, 2 nuits, du 12 au 14 janvier'],
+      ['wa', 'Votre boutique', '« Bonjour, la robe en pagne existe en taille M ? »'],
+      ['mail', 'Votre entreprise', 'Objet : demande de devis pour le transport de 12 conteneurs'],
+      ['wa', 'Votre restaurant', '« Bonsoir, il vous reste une table pour quatre ce soir ? »'],
+      ['mail', 'Votre hôtel', 'Objet : séminaire de 30 personnes, salle et déjeuner'],
+      ['resa', 'Votre clinique', 'Rendez-vous : consultation pédiatrique, jeudi à 10 h'],
+      ['wa', 'Votre atelier', '« Bonjour, vous faites aussi les tenues de mariage ? »'],
+      ['call', 'Votre pharmacie', 'Appel reçu depuis le bouton « Appeler » de votre site'],
+      ['form', 'Votre école', 'Pré-inscription : classe de 6e, rentrée de septembre'],
+      ['mail', 'Votre cabinet', 'Objet : rendez-vous pour l\'audit de nos comptes'],
+      ['form', 'Votre association', 'Nouveau bénévole inscrit depuis la page « Nous rejoindre »'],
+      ['wa', 'Votre start-up', '« Bonjour, comment ouvrir un compte sur votre application ? »']
     ];
     var hnFrom = heroNotif.querySelector('.hn-txt b');
     var hnText = heroNotif.querySelector('.hn-txt small');
+    var hnUse = heroNotif.querySelector('.hn-ico use');
+    var hnCh = heroNotif.querySelector('.hn-time');
     var hnIndex = 0;
     var hnTimer = 0;
     var heroSeen = true;
@@ -89,8 +99,12 @@
       heroNotif.classList.add('is-out');
       setTimeout(function () {
         hnIndex = (hnIndex + 1) % HERO_MSGS.length;
-        hnFrom.textContent = HERO_MSGS[hnIndex][0];
-        hnText.textContent = '« ' + HERO_MSGS[hnIndex][1] + ' »';
+        var msg = HERO_MSGS[hnIndex];
+        heroNotif.setAttribute('data-ch', msg[0]);
+        hnUse.setAttribute('href', '#' + HERO_CH[msg[0]][0]);
+        hnCh.textContent = HERO_CH[msg[0]][1];
+        hnFrom.textContent = msg[1];
+        hnText.textContent = msg[2];
         heroNotif.classList.remove('is-out');
         void heroNotif.offsetWidth;
         heroNotif.classList.add('is-in');
