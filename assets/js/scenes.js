@@ -875,7 +875,7 @@
 
   var STORIES = {
     hotel: {
-      photos: [null, R + 'ch-confort-480.webp', IMG + 'hero-hotel-p-560.webp'],
+      photos: [IMG + 'jr-hotel-1-480.webp', IMG + 'jr-hotel-2-480.webp', IMG + 'jr-hotel-3-480.webp'],
       site: { name: 'Hôtel Les Palmiers', short: 'LP', url: 'hotel-lespalmiers.cm', ac: '#0f6e6a' },
       q: 'hôtel avec piscine à Kribi',
       hit: 'Hôtel Les Palmiers, Kribi : chambres vue mer et piscine',
@@ -891,7 +891,7 @@
         'Vous recevez la réservation par e-mail, une question sur WhatsApp et un appel.']
     },
     boutique: {
-      photos: [null, IMG + 'col-marche-480.webp', IMG + 'col-caisse-480.webp'],
+      photos: [IMG + 'col-appel-480.webp', IMG + 'col-marche-480.webp', IMG + 'col-caisse-480.webp'],
       site: { name: 'Pagnes Élégance', short: 'PE', url: 'pagnes-elegance.cm', ac: '#a3165a' },
       q: 'pagne wax Bonamoussadi',
       hit: 'Pagnes Élégance : wax et pagnes à Bonamoussadi, livraison à Douala',
@@ -907,11 +907,11 @@
         'Vous recevez sa commande sur WhatsApp, une commande par e-mail et un appel.']
     },
     entreprise: {
-      photos: [null, IMG + 'hero-pme-560.webp', IMG + 'hero-conseil-560.webp'],
+      photos: [IMG + 'jr-ent-1-480.webp', IMG + 'jr-ent-2-480.webp', IMG + 'jr-ent-3-480.webp'],
       site: { name: 'Atlas Conseil', short: 'AC', url: 'atlas-conseil.cm', ac: '#1e3a8a' },
       q: 'cabinet comptable Douala',
       hit: 'Atlas Conseil : comptabilité, audit et paie à Douala',
-      page: { img: IMG + 'hero-entreprise-360.webp', path: '/services', name: 'Comptabilité et fiscalité', price: 0, unit: '',
+      page: { img: U + 'compta-480.webp', path: '/services', name: 'Comptabilité et fiscalité', price: 0, unit: '',
         chips: ['PME', 'Grandes entreprises'], note: 'Devis gratuit, réponse sous 48~h', cta: { ch: 'mail', label: 'Demander un devis' } },
       notifs: [
         { ch: 'mail', app: 'E-mail', t: 'Demande de devis', s: 'Distribution du Littoral, 25~salariés' },
@@ -1002,28 +1002,56 @@
       steps.forEach(function (s, k) {
         if (players[k]) players[k].mount(makers[k](st), animate);
         if (srs[k]) srs[k].textContent = st.sr[k];
-        if (k && st.photos[k]) photo(s.querySelector('.jr-photo'), st.photos[k], animate);
+        if (st.photos[k]) photo(s.querySelector('.jr-photo'), st.photos[k], animate);
         if (animate && played[k]) playStep(k);
       });
     };
-    // La photo d'une étape change avec l'exemple : la nouvelle apparaît en fondu par-dessus la première
-    var photo = function (fig, src, animate) {
-      if (!fig) return;
+    // Chaque exemple a ses trois photos. Celle de l'exemple choisi apparaît en fondu par-dessus les autres,
+    // une fois chargée : l'ancienne reste en place le temps du téléchargement, jamais de cadre vide.
+    var srcOf = function (im) { return im.getAttribute('data-src') || im.getAttribute('src'); };
+    var reveal = function (fig) {
+      var want = fig.getAttribute('data-want');
       var all = Array.prototype.slice.call(fig.querySelectorAll('img'));
       var target = null;
-      all.forEach(function (im) { if ((im.getAttribute('data-src') || im.getAttribute('src')) === src) target = im; });
-      if (!target) {
-        target = h('img', 'jr-alt', null, { src: src, alt: '', decoding: 'async', 'data-src': src });
-        fig.appendChild(target);
-        all.push(target);
-      }
-      fig.classList.toggle('no-fade', !animate);
+      all.forEach(function (im) { if (srcOf(im) === want) target = im; });
+      if (!target || !(target.complete && target.naturalWidth)) return;
       all.forEach(function (im) { im.classList.toggle('is-shown', im === target); });
+    };
+    var pic = function (fig, src) {
+      var im = null;
+      Array.prototype.forEach.call(fig.querySelectorAll('img'), function (x) { if (srcOf(x) === src) im = x; });
+      if (!im) {
+        // même jeu de tailles que les photos écrites dans la page (480 et 800 px de large) ;
+        // « lazy » avant la source, pour que le navigateur diffère bien le téléchargement
+        var big = /-480\.webp$/.test(src) ? src.replace(/-480\.webp$/, '-800.webp') : null;
+        im = fig.appendChild(h('img', 'jr-alt', null, {
+          alt: '', loading: 'lazy', decoding: 'async', 'data-src': src,
+          sizes: big && '(min-width: 901px) 30vw, 88vw', srcset: big && src + ' 480w, ' + big + ' 800w', src: src
+        }));
+      }
+      if (!im.hasAttribute('data-jr')) {
+        im.setAttribute('data-jr', '');
+        im.addEventListener('load', function () { reveal(fig); });
+      }
+      return im;
+    };
+    var photo = function (fig, src, animate) {
+      if (!fig) return;
+      pic(fig, src);
+      fig.setAttribute('data-want', src);
+      fig.classList.toggle('no-fade', !animate);
+      reveal(fig);
     };
 
     // le contenu écrit dans la page (sans script) laisse la place aux scènes
     cards.forEach(function (c) { if (c) c.textContent = ''; });
     render(story, false);
+    // Les photos des autres exemples attendent déjà dans chaque cadre, en chargement différé :
+    // le navigateur les prend à l'approche du parcours, et changer d'exemple n'attend plus le réseau.
+    steps.forEach(function (s, k) {
+      var fig = s.querySelector('.jr-photo');
+      if (fig) STORY_ORDER.forEach(function (key) { if (STORIES[key].photos[k]) pic(fig, STORIES[key].photos[k]); });
+    });
 
     // Chaque carte se joue quand elle apparaît (motion.js prévient ; sinon, à l'écran)
     steps.forEach(function (s, k) {
