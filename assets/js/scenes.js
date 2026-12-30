@@ -507,7 +507,7 @@
           cap: ['La réservation', 'arrive par e-mail.'],
           fresh: { av: 'LP', from: 'Votre site', subject: 'Nouvelle réservation : Confort', preview: '12 → 14~janvier · 2~adultes', time: '14:32' },
           mails: [
-            { av: 'OT', hue: 30, from: 'Office du tourisme', subject: 'Salon de Kribi', time: '11:05' },
+            { av: 'OT', hue: 30, from: 'Office du tourisme', subject: 'Guide des hôtels 2027', time: '11:05' },
             { av: 'SB', hue: 280, from: 'Sylvie B.', subject: 'Re : séminaire de mars', time: 'Hier' },
             { av: 'JE', hue: 160, from: 'Jean E.', subject: 'Facture, chambre~12', time: 'Hier' }
           ],
@@ -877,8 +877,8 @@
     hotel: {
       photos: [IMG + 'jr-hotel-1-480.webp', IMG + 'jr-hotel-2-480.webp', IMG + 'jr-hotel-3-480.webp'],
       site: { name: 'Hôtel Les Palmiers', short: 'LP', url: 'hotel-lespalmiers.cm', ac: '#0f6e6a' },
-      q: 'hôtel avec piscine à Kribi',
-      hit: 'Hôtel Les Palmiers, Kribi : chambres vue mer et piscine',
+      q: 'hôtel près de moi',
+      hit: 'Hôtel Les Palmiers : chambres vue mer et piscine',
       page: { img: R + 'ch-suite-480.webp', path: '/suites', name: 'Suite vue mer', price: 55000, unit: 'la nuit',
         chips: ['12 → 14~janvier', '2~nuits'], cta: { icon: 'calendar-check', label: 'Réserver · 110~000~FCFA' } },
       notifs: [
@@ -886,7 +886,7 @@
         { ch: 'wa', app: 'WhatsApp', t: 'Un client', s: 'Avez-vous une navette depuis Douala~?' },
         { ch: 'call', app: 'Appel', t: 'Appel reçu', s: 'Depuis le bouton «~Appeler~» du site' }
       ],
-      sr: ['Exemple : un client tape « hôtel avec piscine à Kribi » et trouve votre site.',
+      sr: ['Exemple : un client tape « hôtel près de moi » et trouve votre site.',
         'Il voit la suite vue mer à 55 000 FCFA la nuit et choisit ses dates.',
         'Vous recevez la réservation par e-mail, une question sur WhatsApp et un appel.']
     },
