@@ -58,8 +58,8 @@
 .door-arrow .ico { width: 18px; height: 18px; stroke-width: 2.4; }
 
 .door--braiserie { --d-bg: #16100c; --d-ink: #f6ede2; --d-acc: #ffcf3f; --d-acc-ink: #1a120c; --d-name: #ffcf3f; --d-font: "Alfa Slab One", Rockwell, Georgia, serif; --d-r: 12px; }
-.door--maison { --d-bg: #14244a; --d-ink: #fff; --d-acc: #f4b223; --d-acc-ink: #2b1d00; --d-font: "Young Serif", Georgia, serif; }
-.door--maison .door-shade { background: linear-gradient(180deg, rgba(20, 36, 74, 0) 24%, rgba(20, 36, 74, .86) 56%, #14244a 92%); }
+.door--maison { --d-bg: #1d3526; --d-ink: #fff; --d-acc: #f2a83b; --d-acc-ink: #2b1a00; --d-font: "Young Serif", Georgia, serif; }
+.door--maison .door-shade { background: linear-gradient(180deg, rgba(29, 53, 38, 0) 24%, rgba(29, 53, 38, .86) 56%, #1d3526 92%); }
 .door--prestige { --d-bg: #0f1533; --d-ink: #f3eee4; --d-acc: #c9a45c; --d-acc-ink: #0f1533; --d-font: "Bodoni Moda", Didot, "Times New Roman", serif; --d-w: 500; --d-track: -.01em; --d-r: 2px; }
 .door--prestige .door-name { font-size: clamp(2.9rem, 12vw, 4.2rem); }
 .door--prestige .door-go { background: transparent; color: var(--d-acc); box-shadow: inset 0 0 0 1px var(--d-acc); }

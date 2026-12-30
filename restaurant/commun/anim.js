@@ -79,13 +79,15 @@
     pending.forEach(function (it) { if (!it.done && it.el.getBoundingClientRect().top < window.innerHeight) it.run(); });
   }
   function rand(a, b) { return function () { return gsap.utils.random(a, b); }; }
-  function chars(el) { return Split ? new Split(el, { type: 'chars', charsClass: 'ch' }).chars : [el]; }
+  // lettres regroupées par mot : la ligne ne peut se couper qu'entre deux mots (« Le / Manguier », jamais « Le Ma / nguier »)
+  function chars(el) { return Split ? new Split(el, { type: 'words,chars', wordsClass: 'wd', charsClass: 'ch' }).chars : [el]; }
 
   /* ------------------------------------------------------ effets communs */
   function reveals() {
     $$('[data-split]').forEach(function (el) {
       if (!Split) return;
-      var split = new Split(el, { type: 'lines', mask: 'lines', linesClass: 'ln' });
+      // reduceWhiteSpace: false garde les espaces insécables (« 10 h », « 3 000 FCFA ») pendant l'animation
+      var split = new Split(el, { type: 'lines', mask: 'lines', linesClass: 'ln', reduceWhiteSpace: false });
       gsap.set(split.lines, { yPercent: 108 });
       onView(el, function () {
         gsap.to(split.lines, { yPercent: 0, duration: 1.15, ease: EASE, stagger: .085, onComplete: function () { split.revert(); } });
@@ -125,6 +127,14 @@
       onView(box, function () {
         gsap.fromTo(words, { rotation: rand(-16, 16) }, { autoAlpha: 1, scale: 1, y: 0, rotation: 0, duration: .7, ease: 'back.out(2.3)', stagger: .12 });
       });
+    });
+  }
+
+  // photos de fond : elles glissent un peu moins vite que la page (profondeur)
+  function bgParallax() {
+    $$('.sec-bg picture').forEach(function (pic) {
+      var sec = pic.closest('.sec') || pic.parentNode;
+      gsap.fromTo(pic, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
   }
 
@@ -188,16 +198,18 @@
     var h1 = $('h1', hero);
     var letters = chars($$('.h1-line', h1));
     var tl = gsap.timeline({ delay: introDelay });
-    tl.fromTo($('.hero-media img', hero), { scale: 1.22 }, { scale: 1, duration: 2.4, ease: 'power3.out' }, 0)
+    tl.fromTo($('.slides', hero), { scale: 1.22 }, { scale: 1, duration: 2.4, ease: 'power3.out' }, 0)
       // lettres peintes : elles tombent et se plaquent comme sur une enseigne
       .from(letters, { autoAlpha: 0, yPercent: -90, scale: 1.9, rotation: rand(-28, 28), duration: .55, ease: 'back.out(2.6)', stagger: .045 }, .25)
-      .from($$('.hero-sub, .hero .status, .hero-cta > *', hero), { autoAlpha: 0, y: 26, duration: .8, ease: EASE, stagger: .08 }, '-=.3');
+      .from($$('.hero-sub, .hero .status, .hero-cta > *', hero), { autoAlpha: 0, y: 26, duration: .8, ease: EASE, stagger: .08 }, '-=.3')
+      // l'étiquette « sur la braise » arrive en dernier, comme posée sur la photo
+      .from($$('.hero > .sl-nav', hero), { autoAlpha: 0, y: -12, duration: .8, ease: EASE }, .7)
+      .from($$('.hero-chip', hero), { autoAlpha: 0, x: 40, rotation: 6, duration: .9, ease: 'back.out(1.8)' }, 1.1);
     gsap.set(h1, { autoAlpha: 1 });
     gsap.to($('.hero-media', hero), { yPercent: 16, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
     embers($('.embers', hero), hero);
     fireTrack();
     fishBoard();
-    route();
   }
 
   // braises qui montent sur la photo du héros ; s'arrête hors écran
@@ -282,60 +294,43 @@
     });
   }
 
-  // le livreur avance sur le trajet pendant qu'on descend
-  function route() {
-    var r = $('.route');
-    if (!r) return;
-    var bike = $('.route-bike', r), line = $('.route-line', r);
-    var st = { trigger: r, start: 'top 88%', end: 'bottom 40%', scrub: .6, invalidateOnRefresh: true };
-    gsap.fromTo(bike, { x: 0 }, { x: function () { return r.clientWidth - bike.offsetWidth; }, ease: 'none', scrollTrigger: st });
-    gsap.fromTo(line, { scaleX: 0 }, { scaleX: 1, transformOrigin: '0% 50%', ease: 'none', scrollTrigger: st });
-  }
-
   /* ------------------------------------------------------------- maison */
+  // la photo s'ouvre de haut en bas, le nom arrive lettre par lettre, la carte du jour se pose
   function maison() {
     var hero = $('.hero');
-    var h1 = $('h1', hero);
-    var plate = $('.hero-plate', hero), bowl = $('.hero-bowl', hero), sticker = $('.sticker', hero);
-    var words = Split ? new Split(h1, { type: 'lines,words', mask: 'lines', linesClass: 'ln' }).words : [h1];
+    var h1 = $('h1', hero), photo = $('.hero-photo', hero), img = photo && $('img', photo), card = $('.today-card', hero);
+    var letters = chars(h1);
     var tl = gsap.timeline({ delay: introDelay });
-    tl.set([plate, sticker], { visibility: 'inherit' }, 0)
-      .from(words, { yPercent: 110, duration: 1.1, ease: EASE, stagger: .07 }, 0)
-      // l'assiette émaillée arrive en roulant
-      .from(plate, { xPercent: 125, rotation: 320, duration: 1.5, ease: 'power3.out' }, .1)
-      .from(bowl, { y: -170, autoAlpha: 0, duration: 1, ease: 'bounce.out' }, .85)
-      .from(sticker, { scale: 0, rotation: -70, duration: .7, ease: 'back.out(2.6)' }, 1.35)
-      .from($$('.hero-sub, .hero .status, .hero-cta > *', hero), { autoAlpha: 0, y: 24, duration: .8, ease: EASE, stagger: .08 }, .45);
+    if (photo) tl.fromTo(photo, { clipPath: 'inset(0% 0% 100% 0%)', visibility: 'inherit' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, 0);
+    if (img) tl.fromTo(img, { scale: 1.28 }, { scale: 1, duration: 2.3, ease: 'power3.out' }, 0);
+    tl.from(letters, { autoAlpha: 0, yPercent: 70, rotation: rand(-10, 10), duration: .9, ease: 'back.out(1.8)', stagger: .045 }, .4)
+      .from($$('.hero-sub, .hero .status, .hero-cta > *', hero), { autoAlpha: 0, y: 24, duration: .8, ease: EASE, stagger: .08 }, .7);
+    if (card) tl.fromTo(card, { autoAlpha: 0, y: 34, scale: .72, rotation: -7 }, { autoAlpha: 1, y: 0, scale: 1, rotation: 0, duration: 1, ease: 'back.out(2)' }, 1.05);
     gsap.set(h1, { autoAlpha: 1 });
-    var plateImg = $('img', plate);
-    if (plateImg) gsap.to(plateImg, { rotation: 50, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
-    weekPlates();
+    if (img) gsap.to(img, { yPercent: 9, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+    weekCards();
     var cd = $('[data-countdown]');
     if (cd) gsap.from($('[data-cd-clock]', cd), { autoAlpha: 0, scale: .6, duration: .8, ease: 'back.out(2.5)', scrollTrigger: { trigger: cd, start: 'top 82%' } });
   }
 
-  // les sept assiettes de la semaine roulent jusqu'à leur place
-  function weekPlates() {
+  // les sept plats de la semaine se posent l'un après l'autre ; celui du jour reçoit son étiquette
+  function weekCards() {
     var wk = $('[data-week]');
     if (!wk) return;
-    var plates = $$('.plate', wk);
-    gsap.set(plates, { autoAlpha: 0, x: 170 });
-    gsap.set($$('.plate-dish', wk), { rotation: 250 });
+    var cards = $$('.plate', wk);
+    gsap.set(cards, { autoAlpha: 0, y: 70, rotation: function (i) { return i % 2 ? 4 : -4; } });
     onView(wk, function () {
       var tl = gsap.timeline();
-      tl.to(plates, { autoAlpha: 1, x: 0, duration: 1.15, ease: 'power3.out', stagger: .08 }, 0)
-        .to($$('.plate-dish', wk), { rotation: 0, duration: 1.3, ease: 'power3.out', stagger: .08 }, 0);
+      tl.to(cards, { autoAlpha: 1, y: 0, rotation: 0, duration: 1.05, ease: 'power3.out', stagger: .075, clearProps: 'transform' }, 0);
       var tag = $('.plate.is-today .plate-tag', wk);
-      if (tag) tl.fromTo(tag, { scale: 0, rotation: -50 }, { scale: 1, rotation: -8, duration: .6, ease: 'back.out(3)' }, '-=.45');
-    }, 'top 84%');
-    var sec = wk.closest('.week');
-    if (sec) gsap.fromTo(sec, { backgroundPosition: '0px 0px' }, { backgroundPosition: '0px 140px', ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true } });
+      if (tag) tl.fromTo(tag, { scale: 0, rotation: -40 }, { scale: 1, rotation: -4, duration: .65, ease: 'back.out(3)' }, '-=.45');
+    }, 'top 86%');
   }
 
   /* ----------------------------------------------------------- prestige */
   function prestige() {
     var hero = $('.hero');
-    var arch = $('.arch', hero), im = $('img', arch);
+    var arch = $('.arch', hero), im = $('.slides', arch) || $('img', arch);
     var h1 = $('h1', hero);
     var letters = chars(h1);
     var side = window.innerWidth < 760 ? 9 : 25;
@@ -347,7 +342,7 @@
       // mise au point : la photo et le nom passent du flou au net
       .fromTo(im, { scale: 1.3, filter: fine ? 'blur(14px)' : 'none' }, { scale: 1, filter: 'blur(0px)', duration: 2.2, ease: 'power3.out', clearProps: 'filter' }, .2)
       .from(letters, { autoAlpha: 0, yPercent: 40, filter: fine ? 'blur(10px)' : 'none', duration: 1.2, ease: 'power3.out', stagger: .07 }, .7)
-      .from($$('.hero-sub, .hero .status, .hero-cta > *', hero), { autoAlpha: 0, y: 22, duration: .9, ease: EASE, stagger: .08 }, 1.2);
+      .from($$('.hero-sub, .hero .status, .hero-cta > *, .hero-in .sl-nav', hero), { autoAlpha: 0, y: 22, duration: .9, ease: EASE, stagger: .08 }, 1.2);
     gsap.set(h1, { autoAlpha: 1 });
     // au défilement, l'arche s'ouvre jusqu'à remplir l'écran
     gsap.timeline({ scrollTrigger: { trigger: hero, start: 'top top', end: '+=75%', pin: true, scrub: .8, anticipatePin: 1 } })
@@ -365,11 +360,24 @@
     var n = courses.length, cur = -1;
     var prog = $('.taste-progress i', sec);
     var num = $('[data-taste-n]', sec);
+    var amb = $$('.taste-amb img', sec), ambOn = 0;
     sec.classList.add('is-live');
+    // derrière le plat, sa propre lumière : la photo du temps en cours, très floue
+    function ambient(i) {
+      if (amb.length < 2 || !mq('(min-width: 900px)')) return;
+      var src = $('.course-fig img', courses[i]);
+      if (!src) return;
+      var next = amb[1 - ambOn];
+      next.src = (src.getAttribute('src') || '').replace('-960.', '-560.');
+      next.classList.add('is-on');
+      amb[ambOn].classList.remove('is-on');
+      ambOn = 1 - ambOn;
+    }
     function set(i) {
       if (i === cur) return;
       courses.forEach(function (c, k) { c.classList.toggle('is-on', k === i); c.classList.toggle('is-past', k < i); });
       if (num) num.textContent = (i + 1) + ' / ' + n;
+      ambient(i);
       cur = i;
     }
     set(0);
@@ -390,7 +398,7 @@
     var h1 = $('.choix-head h1');
     var tl = gsap.timeline({ delay: introDelay });
     if (h1 && Split) {
-      var sp = new Split(h1, { type: 'lines', mask: 'lines', linesClass: 'ln' });
+      var sp = new Split(h1, { type: 'lines', mask: 'lines', linesClass: 'ln', reduceWhiteSpace: false });
       tl.from(sp.lines, { yPercent: 110, duration: 1.2, ease: EASE, stagger: .09, onComplete: function () { sp.revert(); } }, 0);
     }
     if (h1) gsap.set(h1, { visibility: 'inherit' });
@@ -440,6 +448,7 @@
     else if (page === 'prestige') prestige();
     else if (page === 'choix') choix();
     reveals();
+    bgParallax();
     marquees();
     tilts();
     interactions();

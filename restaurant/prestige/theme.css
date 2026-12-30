@@ -25,9 +25,28 @@
   --r-btn: 2px;
   --r-card: 4px;
   --focus: #c9a45c;
+  --bg-rgb: 15, 21, 51;
+  --glow: rgba(201, 164, 92, .34);
+  --r-step: 4px;
+  --step-bg: rgba(238, 240, 248, .045);
+  /* carte de livraison : plan gravé, trajet en laiton */
+  --map-bg: #121a3f;
+  --map-grid: rgba(201, 164, 92, .08);
+  --map-road: rgba(238, 240, 248, .1);
+  --map-river: rgba(84, 116, 178, .38);
+  --map-node: #5b638a;
+  --map-label: #a9b1cf;
+  --map-label-on: #f3eee4;
+  --map-home-halo: rgba(201, 164, 92, .3);
+  --map-route: #c9a45c;
+  --map-moto-ink: #0f1533;
+  --map-shadow: inset 0 0 0 1px rgba(201, 164, 92, .22);
+  --r-map: 4px;
+  --r-chip: 2px;
   color-scheme: dark;
 }
 .sec-head h2 { letter-spacing: -.01em; }
+.has-bg .sec-head, .stage-copy { text-shadow: 0 2px 22px rgba(10, 15, 38, .75); }
 .kicker { font: italic 500 1.08rem/1.2 var(--font-d); color: var(--accent); }
 .btn { letter-spacing: .02em; font-weight: 600; }
 .btn-ghost { box-shadow: inset 0 0 0 1px currentColor; }
@@ -42,19 +61,25 @@
 /* ---------- Héros : la salle vue par une arche ---------- */
 .hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: calc(100svh - 46px); overflow: hidden; background: var(--bg); }
 .arch { position: absolute; inset: 0; z-index: -2; margin: 0; clip-path: inset(10% 9% 0% 9% round 41vw 41vw 0vw 0vw); }
-.arch picture, .arch img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* les photos du diaporama défilent dans l'arche ; le voile reste par-dessus */
+.arch .slides { z-index: 0; }
+.arch::after { z-index: 1; }
 .arch::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(15, 21, 51, 0) 30%, rgba(15, 21, 51, .5) 58%, rgba(15, 21, 51, .94) 100%); }
 .hero-shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(15, 21, 51, .3), rgba(15, 21, 51, .72) 70%, rgba(15, 21, 51, .9)); opacity: 0; pointer-events: none; }
 .hero-in { display: grid; justify-items: center; padding: 120px 0 clamp(2rem, 6vw, 3.5rem); text-align: center; }
 .hero .status { background: rgba(15, 21, 51, .55); color: var(--ink); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
-.hero h1 { margin-top: .5rem; padding-bottom: .14em; color: var(--ivory); font-weight: 500; font-size: clamp(4.4rem, 23vw, 12.5rem); line-height: .92; letter-spacing: .01em; }
+.hero h1 { margin-top: .5rem; padding-bottom: .14em; color: var(--ivory); font-weight: 500; font-size: clamp(4.4rem, min(23vw, 22svh), 12.5rem); line-height: .92; letter-spacing: .01em; }
 .hero-sub { max-width: 34rem; margin-top: 1rem; color: #d9dcec; font-weight: 300; font-size: clamp(1.02rem, 3.4vw, 1.2rem); line-height: 1.6; }
 .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.6rem; }
 @media (min-width: 760px) { .arch { clip-path: inset(9% 25% 0% 25% round 25vw 25vw 0vw 0vw); } }
 /* avant l'animation d'entrée : l'arche est fermée, rien ne clignote */
 .motion .arch { clip-path: inset(100% 9% 0% 9% round 41vw 41vw 0vw 0vw); }
 @media (min-width: 760px) { .motion .arch { clip-path: inset(100% 25% 0% 25% round 25vw 25vw 0vw 0vw); } }
-.motion .hero h1, .motion .hero-sub, .motion .hero .status, .motion .hero-cta > * { visibility: hidden; }
+.hero-in .sl-nav { width: min(100%, 280px); margin-top: 1.7rem; }
+.hero-in .sl-bar::before { background: rgba(243, 238, 228, .25); }
+.hero-in .sl-bar i { background: var(--accent); }
+.hero-in .sl-pause { width: 30px; height: 30px; border-radius: 2px; background: rgba(10, 15, 38, .55); color: var(--ivory); box-shadow: inset 0 0 0 1px rgba(201, 164, 92, .35); }
+.motion .hero h1, .motion .hero-sub, .motion .hero .status, .motion .hero-cta > *, .motion .hero-in .sl-nav { visibility: hidden; }
 
 /* ---------- La maison ---------- */
 .intro-grid { display: grid; gap: 2rem; }
@@ -77,7 +102,12 @@
 .ndop path { fill: none; stroke: var(--accent); stroke-width: 1.2; stroke-linejoin: round; stroke-dasharray: 1; }
 
 /* ---------- Menu dégustation ---------- */
-.taste { position: relative; background: var(--night); }
+.taste { position: relative; isolation: isolate; background: var(--night); }
+/* derrière chaque temps, sa lumière : la photo du plat, très floue (ordinateur seulement) */
+.taste-amb { position: absolute; inset: 0; z-index: -1; display: none; overflow: hidden; pointer-events: none; }
+.taste-amb img { position: absolute; inset: -12%; width: 124%; height: 124%; object-fit: cover; filter: blur(48px) saturate(1.35); opacity: 0; transition: opacity 1.4s ease; }
+.taste-amb img.is-on { opacity: .34; }
+@media (min-width: 900px) { .taste.is-live .taste-amb { display: block; } }
 .taste-stage { padding-block: clamp(3.75rem, 9vw, 7.5rem); }
 .taste-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: .6rem 2rem; }
 .taste-head .kicker { margin-bottom: .5rem; }
@@ -148,7 +178,7 @@
 }
 
 /* ---------- La carte, comme un menu imprimé ---------- */
-.carte { background: var(--bg-2); }
+.carte { --sec-bg: var(--bg-2); background: var(--bg-2); }
 .m-tab { border-radius: 2px; background: transparent; box-shadow: inset 0 0 0 1px var(--line); font-weight: 600; }
 .m-tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
 .carte .dishes { gap: 0; }
@@ -181,13 +211,13 @@
 }
 
 /* ---------- Réservation, horaires ---------- */
-.resa { background: var(--bg-2); }
+.resa { --sec-bg: var(--bg-2); background: var(--bg-2); }
+.st-ctrl, .st-pop, .ph-pop { border-radius: 4px; }
+.st-pop-ico, .ph-pop-ico { border-radius: 2px; }
 .chip span { border-radius: 2px; }
 .chip input:checked + span { background: var(--accent); color: var(--accent-ink); }
 .inp { border-radius: 2px; }
 .infos .status { background: var(--chip); }
 .hours li { border-radius: 2px; }
 .hours li.is-today { background: rgba(201, 164, 92, .12); color: var(--accent); }
-.zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; margin-top: 1.4rem; }
-.zones li { display: flex; justify-content: space-between; gap: .5rem; padding: .6rem .85rem; border-radius: 2px; background: var(--chip); font-weight: 600; font-size: .92rem; }
-.zones li span:last-child { color: var(--accent); white-space: nowrap; }
+.dm-zone[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }

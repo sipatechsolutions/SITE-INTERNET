@@ -257,6 +257,7 @@
 
   /* ---------- Téléphone : aperçu et simulation ---------- */
   var TICKS = '<svg class="ticks" viewBox="0 0 16 11" aria-hidden="true"><path fill="currentColor" d="M11.07.65 5.38 7.33 2.98 5.1 2 6.13l3.43 3.21L12.12 1.6zM14.6.65 8.9 7.33l-.6-.56-.96 1.03 1.62 1.54L15.64 1.6z"/></svg>';
+  var STOP = {};
   function Phone(rootEl) {
     this.root = rootEl;
     this.front = $('.ph-front', rootEl);
@@ -264,17 +265,31 @@
     this.draft = $('[data-draft]', this.front);
     this.busy = false;
     this.done = false;
+    this.gen = 0;
+    this.lines = [];
   }
+  // le brouillon suit le formulaire ; chaque ligne nouvelle ou modifiée s'allume un instant
   Phone.prototype.setDraft = function (text) {
     if (this.busy) return;
     if (this.done) this.reset();
-    $('p', this.draft).innerHTML = bubbleHTML(text);
+    var prev = this.lines;
+    var lines = String(text).split('\n');
+    $('p', this.draft).innerHTML = lines.map(function (l) {
+      return '<span class="ln' + (prev.length && prev.indexOf(l) < 0 ? ' ln-new' : '') + '">' + bubbleHTML(l) + '</span>';
+    }).join('\n');
+    this.lines = lines;
+  };
+  // arrête une simulation en cours (démo automatique interrompue par le visiteur)
+  Phone.prototype.cancel = function () {
+    this.gen++;
+    this.busy = false;
+    this.reset();
   };
   Phone.prototype.reset = function () {
     this.done = false;
     this.root.classList.remove('is-flipped');
     this.draft.classList.add('is-draft');
-    this.draft.classList.remove('is-read', 'pop-in');
+    this.draft.classList.remove('is-read', 'pop-in', 'is-typing');
     $$('.sim', this.root).forEach(function (n) { n.remove(); });
     $('.t', this.draft).innerHTML = '';
     var notif = $('.ph-notif', this.root);
@@ -282,14 +297,18 @@
     var typing = $('.ph-typing', this.back);
     if (typing) typing.classList.remove('is-on');
   };
+  // envoie le brouillon, retourne le téléphone et montre la réponse du restaurant ;
+  // la promesse rend true à la fin, false si la simulation a été arrêtée (cancel)
   Phone.prototype.run = function (o) {
     var self = this;
-    if (self.busy) return Promise.resolve();
+    if (self.busy) return Promise.resolve(false);
     self.busy = true;
+    var gen = ++self.gen;
+    var alive = function () { if (gen !== self.gen) throw STOP; };
     var t = now().hhmm;
     var dr = self.draft;
     $('p', dr).innerHTML = bubbleHTML(o.text);
-    dr.classList.remove('is-draft');
+    dr.classList.remove('is-draft', 'is-typing');
     dr.classList.add('pop-in');
     $('.t', dr).innerHTML = t + ' ' + TICKS;
     var bt = $('.ph-thread', self.back);
@@ -298,37 +317,51 @@
     var av = $('.ph-bar .ph-av', self.back);
     if (av) av.textContent = (o.client || '?').charAt(0).toUpperCase();
     var notif = $('.ph-notif', self.root);
+    var typing = $('.ph-typing', bt);
     return wait(800).then(function () {
+      alive();
       dr.classList.add('is-read');
       return wait(700);
     }).then(function () {
+      alive();
       var inc = document.createElement('div');
       inc.className = 'bub in sim';
       inc.innerHTML = '<p>' + bubbleHTML(o.text) + '</p><span class="t">' + t + '</span>';
-      bt.insertBefore(inc, $('.ph-typing', bt));
+      bt.insertBefore(inc, typing);
       if (notif) {
         $('[data-n-title]', notif).textContent = o.notifTitle;
         $('[data-n-text]', notif).textContent = o.notifText;
       }
       self.root.classList.add('is-flipped');
       document.dispatchEvent(new CustomEvent('resto:flip', { detail: { phone: self.root } }));
-      return wait(950).then(function () { if (notif) notif.classList.add('is-on'); return wait(2300); })
-        .then(function () { if (notif) notif.classList.remove('is-on'); });
+      return wait(950);
     }).then(function () {
-      var typing = $('.ph-typing', bt);
+      alive();
+      if (notif) notif.classList.add('is-on');
+      return wait(2300);
+    }).then(function () {
+      alive();
+      if (notif) notif.classList.remove('is-on');
       bt.appendChild(typing);
       typing.classList.add('is-on');
-      return wait(1600).then(function () {
-        typing.classList.remove('is-on');
-        var rep = document.createElement('div');
-        rep.className = 'bub out is-read pop-in sim';
-        rep.innerHTML = '<p>' + bubbleHTML(o.reply) + '</p><span class="t">' + now().hhmm + ' ' + TICKS + '</span>';
-        bt.insertBefore(rep, typing);
-        return wait(1500);
-      });
+      return wait(1600);
     }).then(function () {
+      alive();
+      typing.classList.remove('is-on');
+      var rep = document.createElement('div');
+      rep.className = 'bub out is-read pop-in sim';
+      rep.innerHTML = '<p>' + bubbleHTML(o.reply) + '</p><span class="t">' + now().hhmm + ' ' + TICKS + '</span>';
+      bt.insertBefore(rep, typing);
+      return wait(1500);
+    }).then(function () {
+      alive();
       self.busy = false;
       self.done = true;
+      return true;
+    }, function (e) {
+      if (e === STOP) return false;
+      self.busy = false;
+      throw e;
     });
   };
 
@@ -431,7 +464,7 @@
         notifTitle: pr + ', nouvelle commande',
         notifText: n + (n > 1 ? ' articles, ' : ' article, ') + fmt(tot),
         reply: fill(replies[val('mode')] || replies.livraison, { prenom: pr, total: fmt(tot), heure: etaLabel(), salut: greet() })
-      }).then(function () { showPop('order'); });
+      }).then(function (ok) { if (ok) showPop('order'); });
     });
   }
 
@@ -530,7 +563,11 @@
         notifTitle: pr + ', réservation',
         notifText: persLabel(n) + ', ' + full + ' à ' + rv('slot'),
         reply: fill(C.resaReply, { prenom: pr, date: full, heure: rv('slot'), pers: persLabel(n), salut: greet() })
-      }).then(function () { showPop('resa'); });
+      }).then(function (ok) {
+        if (!ok) return;
+        showPop('resa');
+        document.dispatchEvent(new CustomEvent('resto:resa', { detail: { pers: persLabel(n), when: full + ' à ' + rv('slot') } }));
+      });
     });
     resaCompose();
   }
@@ -626,8 +663,19 @@
       if (isT) {
         d.setAttribute('aria-current', 'date');
         $$('[data-today-name]').forEach(function (el) { el.textContent = d.getAttribute('data-name'); });
-        $$('[data-today-day]').forEach(function (el) { el.textContent = DAYS[tdow]; });
+        // sans JS, le HTML dit « Le plat du jour » (jamais un jour figé qui serait faux 6 jours sur 7)
+        $$('[data-today-day]').forEach(function (el) { el.textContent = 'Aujourd’hui, ' + DAYS[tdow]; });
         $$('[data-today-price]').forEach(function (el) { el.textContent = fmt(+d.getAttribute('data-price')); });
+        // la scène « déjeuner au bureau » commande le vrai plat du jour
+        var dImg = $('img', d);
+        $$('[data-today-img]').forEach(function (im) { if (dImg) { im.src = dImg.getAttribute('src'); im.alt = ''; } });
+        $$('[data-today-row]').forEach(function (r) {
+          r.setAttribute('data-name', d.getAttribute('data-name'));
+          r.setAttribute('data-price', d.getAttribute('data-price'));
+          var rb = $('.spm-t b', r), rs = $('.spm-t small', r);
+          if (rb) rb.textContent = d.getAttribute('data-name');
+          if (rs) rs.textContent = 'Plat du jour, ' + fmtS(+d.getAttribute('data-price'));
+        });
         $$('[data-add-today]').forEach(function (b) {
           b.addEventListener('click', function () {
             var src = b.getAttribute('data-fly') ? $(b.getAttribute('data-fly')) : null;
@@ -728,7 +776,21 @@
   Resto.now = now;
   Resto.openState = openState;
   Resto.fmt = fmt;
+  Resto.fmtS = fmtS;
+  Resto.esc = esc;
   Resto.cart = function () { return cart; };
   Resto.RM = RM;
+  // pour scene.js : démos automatiques des téléphones et du diaporama
+  Resto.C = C;
+  Resto.add = addAndFly;
+  Resto.fill = fill;
+  Resto.greet = greet;
+  Resto.hLabel = hLabel;
+  Resto.hLabel2 = hLabel2;
+  Resto.addDays = addDays;
+  Resto.dayFull = dayFull;
+  Resto.persLabel = persLabel;
+  Resto.resaPhone = typeof resaPhone !== 'undefined' ? resaPhone : null;
+  Resto.resaCompose = typeof resaCompose === 'function' ? resaCompose : function () {};
   root.classList.add('resto-ready');
 })();
