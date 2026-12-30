@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chez Tantine Rose, poisson braisé à Kotto, Douala (démo SIPA Tech)</title>
+<meta name="description" content="Démo SIPA Tech Solutions : site de braiserie avec poisson au choix, commande WhatsApp, livraison de nuit et réservation de table.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#16100c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Chez Tantine Rose, poisson braisé à Kotto, Douala (démo SIPA Tech)">
+<meta property="og:description" content="Démo SIPA Tech Solutions : site de braiserie avec poisson au choix, commande WhatsApp, livraison de nuit et réservation de table.">
+<meta property="og:url" content="https://sipatechsolutions.vercel.app/restaurant/braiserie/">
+<meta property="og:image" content="https://sipatechsolutions.vercel.app/restaurant/braiserie/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'><circle cx='20' cy='20' r='19' fill='%23ffcf3f'/><path d='M8 20c3.6-4.6 10.2-5.6 15.2-2.6l5.3-3.1v11.4l-5.3-3.1c-5 3-11.6 2-15.2-2.6z' fill='%231a120c'/></svg>">
+<link rel="preload" href="../commun/fonts/alfa-slab-one-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../commun/fonts/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="img/hero-m-720.webp" imagesrcset="img/hero-m-720.webp 720w, img/hero-m-1000.webp 1000w" imagesizes="100vw" media="(max-width: 759px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero-d-1600.webp" imagesrcset="img/hero-d-1000.webp 1000w, img/hero-d-1600.webp 1600w" imagesizes="100vw" media="(min-width: 760px)" fetchpriority="high">
+<link rel="stylesheet" href="../commun/resto.css?v=1">
+<link rel="stylesheet" href="theme.css?v=1">
+<script>(function(d){d.classList.add('js');if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__motion)d.classList.remove('motion')},3500)}})(document.documentElement);</script>
+</head>
+<body data-page="braiserie">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+<symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/></symbol>
+<symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M7 2h10l-.6 6.2A4.4 4.4 0 0 1 12 12.5a4.4 4.4 0 0 1-4.4-4.3Z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-bike" viewBox="0 0 24 24"><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="18.5" cy="17.5" r="3.5"/><path d="M15 6h3l2.5 8"/><path d="M5.5 17.5 9 10h6l3.5 7.5"/><path d="M9 10 8 7H6"/></symbol>
+<symbol id="i-fish" viewBox="0 0 24 24"><path d="M2 12c3-5 9-6.2 14-3l5-3v12l-5-3c-5 3.2-11 2-14-3Z"/><circle cx="6.5" cy="11" r=".6"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+<symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.6 1.4 5.6 1.4h.2c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4C5.5 18 5 16.5 5 15 5 9.5 9.9 5 16 5s11 4.5 11 10-4.9 9.8-11 9.8zm5.6-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></symbol>
+</defs></svg>
+<div class="veil" aria-hidden="true"><b></b></div>
+<div class="demo-bar" role="region" aria-label="Démonstration SIPA Tech">
+  <a class="db-back" href="../" aria-label="Toutes les démos restaurant"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg><span>Démos <b>SIPA Tech</b></span></a>
+  <span class="db-tag">Restaurant fictif</span>
+  <nav class="db-switch" aria-label="Changer d’ambiance"><a href="../braiserie/" data-switch data-veil="#16100c" data-name="Chez Tantine Rose" data-font="&#x27;Alfa Slab One&#x27;, Rockwell, Georgia, serif" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-flame"/></svg><span class="long">Braiserie</span><span class="short">Braise</span></a><a href="../maison/" data-switch data-veil="#2350c8" data-name="Le Manguier" data-font="&#x27;Young Serif&#x27;, Georgia, serif"><svg class="ico" aria-hidden="true"><use href="#i-plate"/></svg><span class="long">Cuisine maison</span><span class="short">Maison</span></a><a href="../prestige/" data-switch data-veil="#0f1533" data-name="Nyanga" data-font="&#x27;Bodoni Moda&#x27;, Didot, &#x27;Times New Roman&#x27;, serif"><svg class="ico" aria-hidden="true"><use href="#i-wine"/></svg><span class="long">Haut de gamme</span><span class="short">Chic</span></a></nav>
+  <a class="db-cta" href="https://wa.me/237655282559" data-lead aria-label="Je veux ce site, écrire à SIPA sur WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span class="txt">Je veux ce site</span></a>
+</div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#accueil" aria-label="Chez Tantine Rose, retour en haut"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#ffcf3f"/><path d="M8 19c3.6-4.6 10.2-5.6 15.2-2.6l5.3-3.1v11.4l-5.3-3.1c-5 3-11.6 2-15.2-2.6z" fill="#1a120c"/><circle cx="12.6" cy="18.2" r="1.2" fill="#ffcf3f"/><path d="M13 30.5c1.3-1.9 2.6-1.9 3.9 0 1.3-1.9 2.6-1.9 3.9 0 1.3-1.9 2.6-1.9 3.9 0" stroke="#d42a1f" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span class="logo-name">Chez Tantine Rose<small>Braiserie, Kotto</small></span></a>
+    <nav class="nav" aria-label="Sections"><a href="#poisson">Le poisson</a><a href="#carte">La carte</a><a href="#livraison">Livraison</a><a href="#reserver">Réserver</a><a href="#infos">Horaires</a></nav>
+    <a class="btn btn-main" href="#carte" data-open-order aria-label="Commander"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><span class="top-cta-txt">Commander</span></a>
+    <button class="burger" type="button" data-burger aria-controls="mnav" aria-expanded="false" aria-label="Ouvrir le menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" data-lenis-prevent>
+  <div class="mnav-head"><span class="logo-name">Chez Tantine Rose</span><button class="mnav-close" type="button" data-close-nav aria-label="Fermer le menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Sections"><a href="#poisson">Le poisson</a><a href="#carte">La carte</a><a href="#livraison">Livraison</a><a href="#reserver">Réserver</a><a href="#infos">Horaires</a></nav>
+  <a class="btn btn-wa btn-block" href="#reserver"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Réserver une table</a>
+</div>
+<main id="accueil">
+<section class="hero" aria-labelledby="heroTitle">
+  <div class="hero-media">
+    <picture>
+      <source media="(min-width: 760px)" srcset="img/hero-d-1000.webp 1000w, img/hero-d-1600.webp 1600w" sizes="100vw">
+      <img src="img/hero-m-720.webp" srcset="img/hero-m-720.webp 720w, img/hero-m-1000.webp 1000w" sizes="100vw" alt="Une rangée de poissons sur une longue grille, au-dessus des braises" width="720" height="960" fetchpriority="high">
+    </picture>
+  </div>
+  <canvas class="embers" aria-hidden="true"></canvas>
+  <div class="wrap hero-in">
+    <p class="status" data-status>Ouvert tous les soirs</p>
+    <h1 id="heroTitle"><span class="h1-line h1-small">Chez</span><span class="h1-line">Tantine</span><span class="h1-line">Rose</span></h1>
+    <p class="hero-sub">Maquereau, carpe et bar braisés au charbon de bois, soya et plantain. À Kotto, Douala, tous les soirs de 17 h à 2 h.</p>
+    <div class="hero-cta">
+      <a class="btn btn-main" href="#poisson"><svg class="ico" aria-hidden="true"><use href="#i-fish"/></svg>Choisir mon poisson</a>
+      <a class="btn btn-ghost" href="#reserver">Réserver une table</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true" data-duration="32">
+  <div class="mq-track">
+    <div class="mq-group"><span>Maquereau</span><svg class="ico"><use href="#i-flame"/></svg><span>Carpe</span><svg class="ico"><use href="#i-flame"/></svg><span>Bar</span><svg class="ico"><use href="#i-flame"/></svg><span>Soya</span><svg class="ico"><use href="#i-flame"/></svg><span>Poulet braisé</span><svg class="ico"><use href="#i-flame"/></svg><span>Plantain</span><svg class="ico"><use href="#i-flame"/></svg><span>Bobolo</span><svg class="ico"><use href="#i-flame"/></svg><span>Miondo</span><svg class="ico"><use href="#i-flame"/></svg><span>Foléré</span><svg class="ico"><use href="#i-flame"/></svg></div>
+    <div class="mq-group"><span>Maquereau</span><svg class="ico"><use href="#i-flame"/></svg><span>Carpe</span><svg class="ico"><use href="#i-flame"/></svg><span>Bar</span><svg class="ico"><use href="#i-flame"/></svg><span>Soya</span><svg class="ico"><use href="#i-flame"/></svg><span>Poulet braisé</span><svg class="ico"><use href="#i-flame"/></svg><span>Plantain</span><svg class="ico"><use href="#i-flame"/></svg><span>Bobolo</span><svg class="ico"><use href="#i-flame"/></svg><span>Miondo</span><svg class="ico"><use href="#i-flame"/></svg><span>Foléré</span><svg class="ico"><use href="#i-flame"/></svg></div>
+  </div>
+</div>
+
+<section class="sec fish" id="poisson" data-fish data-size="1">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Le poisson à la braise</p>
+      <h2 data-split>Choisissez votre poisson, on le braise à la commande.</h2>
+      <p>Le poisson, la taille, l’accompagnement : le prix s’affiche avant de commander. Le piment est servi à part.</p>
+    </div>
+    <div class="fish-grid">
+      <div class="fish-stage">
+        <div class="fish-pic" data-fish-pic>
+          <img class="is-on" data-fish-img="maquereau" src="img/maquereau-800.webp" srcset="img/maquereau-480.webp 480w, img/maquereau-800.webp 800w" sizes="(min-width: 900px) 560px, 100vw" alt="Maquereau braisé sur la grille" loading="lazy" decoding="async" width="800" height="600">
+          <img data-fish-img="carpe" src="img/carpe-800.webp" srcset="img/carpe-480.webp 480w, img/carpe-800.webp 800w" sizes="(min-width: 900px) 560px, 100vw" alt="Carpes braisées sur une grille ronde" loading="lazy" decoding="async" width="800" height="600">
+          <img data-fish-img="bar" src="img/bar-800.webp" srcset="img/bar-480.webp 480w, img/bar-800.webp 800w" sizes="(min-width: 900px) 560px, 100vw" alt="Bars braisés sur la grille" loading="lazy" decoding="async" width="800" height="600">
+        </div>
+        <div class="board" data-tilt aria-live="polite">
+          <p class="board-title" data-fish-title>Maquereau moyen</p>
+          <p class="board-side" data-fish-side>avec plantain braisé</p>
+          <p class="board-price" data-fish-price>3 000 FCFA</p>
+          <p class="board-note">Prix d’exemple</p>
+        </div>
+      </div>
+      <form class="fish-form" action="#" onsubmit="return false">
+        <fieldset class="opt"><legend>Le poisson</legend><div class="chips">
+          <label class="chip"><input type="radio" name="fish" value="maquereau" data-name="Maquereau" data-prices="2000,2500,3500" checked><span>Maquereau<small>dès 2 000 F</small></span></label>
+          <label class="chip"><input type="radio" name="fish" value="carpe" data-name="Carpe" data-g="f" data-prices="3000,4000,5500"><span>Carpe<small>dès 3 000 F</small></span></label>
+          <label class="chip"><input type="radio" name="fish" value="bar" data-name="Bar" data-prices="4000,5500,7500"><span>Bar<small>dès 4 000 F</small></span></label>
+        </div></fieldset>
+        <fieldset class="opt"><legend>La taille</legend><div class="chips sizes">
+          <label class="chip"><input type="radio" name="size" value="0" data-label="petit" data-label-f="petite"><span><svg class="ico fish-ico s0" aria-hidden="true"><use href="#i-fish"/></svg>Petit</span></label>
+          <label class="chip"><input type="radio" name="size" value="1" data-label="moyen" data-label-f="moyenne" checked><span><svg class="ico fish-ico s1" aria-hidden="true"><use href="#i-fish"/></svg>Moyen</span></label>
+          <label class="chip"><input type="radio" name="size" value="2" data-label="gros" data-label-f="grosse"><span><svg class="ico fish-ico s2" aria-hidden="true"><use href="#i-fish"/></svg>Gros</span></label>
+        </div></fieldset>
+        <fieldset class="opt"><legend>L’accompagnement</legend><div class="chips">
+          <label class="chip"><input type="radio" name="side" value="plantain" data-label="plantain braisé" data-extra="500" checked><span>Plantain braisé<small>+500 F</small></span></label>
+          <label class="chip"><input type="radio" name="side" value="bobolo" data-label="bobolo" data-extra="300"><span>Bobolo<small>+300 F</small></span></label>
+          <label class="chip"><input type="radio" name="side" value="frites" data-label="frites de plantain" data-extra="700"><span>Frites de plantain<small>+700 F</small></span></label>
+        </div></fieldset>
+        <button type="button" class="btn btn-main btn-block" data-fish-add><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>Ajouter au panier</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="fire" id="braise" aria-label="La braise, le soir à Kotto">
+  <div class="fire-track">
+    <article class="fire-panel">
+      <p class="bw-line"><span class="bw">Le feu</span> <span class="bw">s’allume</span> <span class="bw bw-hot">à 17 h.</span></p>
+      <figure class="fire-fig"><img src="img/grill-poulets-960.webp" srcset="img/grill-poulets-560.webp 560w, img/grill-poulets-960.webp 960w" sizes="(min-width: 760px) 40vw, 86vw" alt="Poulets entiers et brochettes sur la braise" loading="lazy" decoding="async" width="560" height="700"><figcaption>Poulets entiers et brochettes, tournés toute la soirée.</figcaption></figure>
+    </article>
+    <article class="fire-panel">
+      <p class="bw-line"><span class="bw">On braise</span> <span class="bw">devant</span> <span class="bw bw-hot">vous.</span></p>
+      <figure class="fire-fig"><img src="img/fumee-960.webp" srcset="img/fumee-560.webp 560w, img/fumee-960.webp 960w" sizes="(min-width: 760px) 40vw, 86vw" alt="Brochettes sur le grill, dans la fumée" loading="lazy" decoding="async" width="560" height="700"><figcaption>Soya, ailes et plantain : suivez la fumée.</figcaption></figure>
+    </article>
+    <article class="fire-panel">
+      <p class="bw-line"><span class="bw">Ouvert</span> <span class="bw">jusqu’à</span> <span class="bw bw-hot">2 h du matin.</span></p>
+      <figure class="fire-fig wide"><img src="img/nuit-1600.webp" srcset="img/nuit-960.webp 960w, img/nuit-1600.webp 1600w" sizes="(min-width: 760px) 70vw, 160vw" alt="Grillades de rue la nuit, sous les lampes" loading="lazy" decoding="async" width="960" height="540"><figcaption>Kotto, la nuit, quand les grilles sont pleines.</figcaption></figure>
+    </article>
+  </div>
+</section>
+
+<section class="sec carte" id="carte">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">La carte</p>
+      <h2 data-split>Grillades, poissons et tout ce qui va avec.</h2>
+      <p>Ajoutez vos plats, le total se calcule tout seul et la commande part sur WhatsApp en un message. Prix d’exemple.</p>
+    </div>
+    <div class="m-tabs" role="toolbar" aria-label="Catégories de la carte"><button type="button" class="m-tab" data-cat="tout" aria-selected="true">Tout</button><button type="button" class="m-tab" data-cat="braises" aria-selected="false">Braisés</button><button type="button" class="m-tab" data-cat="cote" aria-selected="false">À côté</button></div>
+    <div class="dishes" data-stagger>
+<article class="dish" data-id="poisson-miondo" data-name="Poisson braisé et miondo" data-price="4000" data-cat="braises"><div class="dish-img"><img src="img/poisson-plat-480.webp" srcset="img/poisson-plat-320.webp 320w, img/poisson-plat-480.webp 480w, img/poisson-plat-800.webp 800w" sizes="(min-width: 1080px) 360px, (min-width: 720px) 46vw, 104px" alt="Poisson braisé, oignons et miondo sur un plateau en métal" loading="lazy" decoding="async" width="480" height="360"></div><div class="dish-body"><h3>Poisson braisé et miondo</h3><p class="dish-desc">Poisson du jour, oignons crus, bâtons de miondo.</p><p class="dish-tags"><span>Piment à part</span></p></div><div class="dish-foot"><p class="price">4 000 <small>FCFA</small></p><button type="button" class="add" data-add aria-label="Ajouter Poisson braisé et miondo au panier"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button><span class="qty"><button type="button" data-q="-1" aria-label="Retirer un Poisson braisé et miondo"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-q="1" aria-label="Ajouter un Poisson braisé et miondo"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></article>
+<article class="dish" data-id="soya" data-name="Soya de bœuf" data-price="1000" data-cat="braises"><div class="dish-img"><img src="img/soya-480.webp" srcset="img/soya-320.webp 320w, img/soya-480.webp 480w, img/soya-800.webp 800w" sizes="(min-width: 1080px) 360px, (min-width: 720px) 46vw, 104px" alt="Brochettes de soya sur le grill" loading="lazy" decoding="async" width="480" height="360"></div><div class="dish-body"><h3>Soya de bœuf</h3><p class="dish-desc">Brochettes de bœuf épicées, oignons et piment.</p><p class="dish-tags"><span>5 bâtons</span></p></div><div class="dish-foot"><p class="price">1 000 <small>FCFA</small></p><button type="button" class="add" data-add aria-label="Ajouter Soya de bœuf au panier"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button><span class="qty"><button type="button" data-q="-1" aria-label="Retirer un Soya de bœuf"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-q="1" aria-label="Ajouter un Soya de bœuf"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></article>
+<article class="dish" data-id="poulet" data-name="Poulet braisé" data-price="3500" data-cat="braises"><div class="dish-img"><img src="img/poulet-480.webp" srcset="img/poulet-320.webp 320w, img/poulet-480.webp 480w, img/poulet-800.webp 800w" sizes="(min-width: 1080px) 360px, (min-width: 720px) 46vw, 104px" alt="Poulet braisé sur une assiette blanche" loading="lazy" decoding="async" width="480" height="360"></div><div class="dish-body"><h3>Poulet braisé</h3><p class="dish-desc">Demi-poulet mariné, braisé lentement.</p></div><div class="dish-foot"><p class="price">3 500 <small>FCFA</small></p><button type="button" class="add" data-add aria-label="Ajouter Poulet braisé au panier"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button><span class="qty"><button type="button" data-q="-1" aria-label="Retirer un Poulet braisé"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-q="1" aria-label="Ajouter un Poulet braisé"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></article>
+<article class="dish" data-id="ailes" data-name="Ailes de poulet" data-price="2500" data-cat="braises"><div class="dish-img"><img src="img/ailes-480.webp" srcset="img/ailes-320.webp 320w, img/ailes-480.webp 480w, img/ailes-800.webp 800w" sizes="(min-width: 1080px) 360px, (min-width: 720px) 46vw, 104px" alt="Ailes de poulet et plantains braisés" loading="lazy" decoding="async" width="480" height="360"></div><div class="dish-body"><h3>Ailes de poulet</h3><p class="dish-desc">Ailes braisées, sauce piment de la maison.</p><p class="dish-tags"><span>Bien pimenté</span></p></div><div class="dish-foot"><p class="price">2 500 <small>FCFA</small></p><button type="button" class="add" data-add aria-label="Ajouter Ailes de poulet au panier"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button><span class="qty"><button type="button" data-q="-1" aria-label="Retirer un Ailes de poulet"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-q="1" aria-label="Ajouter un Ailes de poulet"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></article>
+<article class="dish" data-id="grand-poisson" data-name="Grand poisson et bobolo" data-price="9000" data-cat="braises"><div class="dish-img"><img src="img/bobolo-480.webp" srcset="img/bobolo-320.webp 320w, img/bobolo-480.webp 480w, img/bobolo-720.webp 720w" sizes="(min-width: 1080px) 360px, (min-width: 720px) 46vw, 104px" alt="Grand poisson braisé et bâtons de bobolo" loading="lazy" decoding="async" width="480" height="360"></div><div class="dish-body"><h3>Grand poisson et bobolo</h3><p class="dish-desc">Un gros poisson à partager, bâtons de bobolo.</p><p class="dish-tags"><span>Pour 3 ou 4</span></p></div><div class="dish-foot"><p class="price">9 000 <small>FCFA</small></p><button type="button" class="add" data-add aria-label="Ajouter Grand poisson et bobolo au panier"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button><span class="qty"><button type="button" data-q="-1" aria-label="Retirer un Grand poisson et bobolo"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-q="1" aria-label="Ajouter un Grand poisson et bobolo"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></article>
+<article class="dish" data-id="brochettes-plantain" data-name="Brochettes de plantain" data-price="500" data-cat="cote"><div class="dish-img"><img src="img/plantain-480.webp" srcset="img/plantain-320.webp 320w, img/plantain-480.webp 480w, img/plantain-800.webp 800w" sizes="(min-width: 1080px) 360px, (min-width: 720px) 46vw, 104px" alt="Brochettes de plantain mûr sur la braise" loading="lazy" decoding="async" width="480" height="360"></div><div class="dish-body"><h3>Brochettes de plantain</h3><p class="dish-desc">Plantain mûr braisé sur bâtonnet.</p></div><div class="dish-foot"><p class="price">500 <small>FCFA</small></p><button type="button" class="add" data-add aria-label="Ajouter Brochettes de plantain au panier"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button><span class="qty"><button type="button" data-q="-1" aria-label="Retirer un Brochettes de plantain"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-q="1" aria-label="Ajouter un Brochettes de plantain"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></article>
+<article class="dish" data-id="plantain-mur" data-name="Plantain mûr braisé" data-price="700" data-cat="cote"><div class="dish-img"><img src="img/plantain-frit-480.webp" srcset="img/plantain-frit-320.webp 320w, img/plantain-frit-480.webp 480w, img/plantain-frit-800.webp 800w" sizes="(min-width: 1080px) 360px, (min-width: 720px) 46vw, 104px" alt="Tranches de plantain mûr grillées" loading="lazy" decoding="async" width="480" height="360"></div><div class="dish-body"><h3>Plantain mûr braisé</h3><p class="dish-desc">Tranches de plantain caramélisées sur la grille.</p></div><div class="dish-foot"><p class="price">700 <small>FCFA</small></p><button type="button" class="add" data-add aria-label="Ajouter Plantain mûr braisé au panier"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button><span class="qty"><button type="button" data-q="-1" aria-label="Retirer un Plantain mûr braisé"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-q="1" aria-label="Ajouter un Plantain mûr braisé"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></article>
+<article class="dish" data-id="folere" data-name="Jus de foléré" data-price="500" data-cat="cote"><div class="dish-img"><img src="img/folere-480.webp" srcset="img/folere-320.webp 320w, img/folere-480.webp 480w, img/folere-800.webp 800w" sizes="(min-width: 1080px) 360px, (min-width: 720px) 46vw, 104px" alt="Gobelet de jus de foléré" loading="lazy" decoding="async" width="480" height="360"></div><div class="dish-body"><h3>Jus de foléré</h3><p class="dish-desc">Hibiscus et gingembre, servi bien frais.</p><p class="dish-tags"><span>Fait maison</span></p></div><div class="dish-foot"><p class="price">500 <small>FCFA</small></p><button type="button" class="add" data-add aria-label="Ajouter Jus de foléré au panier"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span>Ajouter</span></button><span class="qty"><button type="button" data-q="-1" aria-label="Retirer un Jus de foléré"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output aria-live="polite">0</output><button type="button" data-q="1" aria-label="Ajouter un Jus de foléré"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec deliv" id="livraison">
+  <div class="wrap deliv-grid">
+    <figure class="deliv-fig" data-clip><img src="img/boite-960.webp" srcset="img/boite-560.webp 560w, img/boite-960.webp 960w" sizes="(min-width: 900px) 40vw, 100vw" alt="Barquette à emporter avec poulet et plantain" loading="lazy" decoding="async" width="560" height="700"></figure>
+    <div class="deliv-body">
+      <div class="sec-head">
+        <p class="kicker">Livraison</p>
+        <h2 data-split>Livré chaud, jusqu’à 1 h du matin.</h2>
+        <p>Payez à la livraison, par MTN Mobile Money ou par Orange Money. Le livreur vous appelle en arrivant à votre repère.</p>
+      </div>
+      <ol class="steps">
+        <li><div><b>Choisissez vos plats</b><small>Le poisson, la taille, l’accompagnement.</small></div></li>
+        <li><div><b>Envoyez sur WhatsApp</b><small>La commande part déjà écrite, avec le total.</small></div></li>
+        <li><div><b>Le livreur vous appelle</b><small>Il arrive à votre repère avec la commande encore chaude.</small></div></li>
+      </ol>
+      <div class="route" aria-hidden="true"><span class="route-line"></span><span class="route-bike"><svg class="ico"><use href="#i-bike"/></svg></span><span class="route-a">Kotto</span><span class="route-b">Chez vous</span></div>
+      <ul class="zones" aria-label="Frais de livraison par quartier"><li><span>Kotto</span><span>500 F</span></li><li><span>Bonamoussadi</span><span>1 000 F</span></li><li><span>Makepe</span><span>1 000 F</span></li><li><span>Logpom</span><span>1 000 F</span></li><li><span>Ndogbong</span><span>1 500 F</span></li><li><span>Akwa</span><span>2 000 F</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec resa" id="reserver" data-resa>
+  <div class="wrap resa-in">
+    <div class="resa-form">
+      <div class="sec-head">
+        <p class="kicker">Réserver</p>
+        <h2 data-split>Une table pour le match ou un anniversaire ?</h2>
+        <p>Choisissez le jour et l’heure : le message part sur WhatsApp et Tantine Rose confirme.</p>
+      </div>
+      <form id="resaForm" novalidate>
+        <div class="fields">
+          <fieldset class="field"><legend>Le jour</legend><div class="chips" data-days></div></fieldset>
+          <fieldset class="field"><legend>L’heure</legend><div class="chips" data-slots><p class="empty">Les créneaux s’affichent ici.</p></div></fieldset>
+          <div class="field"><span>Nombre de personnes</span>
+            <div class="stepper"><button type="button" data-g="-1" aria-label="Une personne de moins"><svg class="ico" aria-hidden="true"><use href="#i-minus"/></svg></button><output data-g-out aria-live="polite">2</output><button type="button" data-g="1" aria-label="Une personne de plus"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
+            <input type="hidden" name="guests" value="2">
+          </div>
+          <fieldset class="field"><legend>L’occasion</legend><div class="chips"><label class="chip"><input type="radio" name="occasion" value="" checked><span>Entre amis</span></label><label class="chip"><input type="radio" name="occasion" value="Anniversaire"><span>Anniversaire</span></label><label class="chip"><input type="radio" name="occasion" value="Soirée match"><span>Soirée match</span></label></div></fieldset>
+          
+          <div class="two">
+            <label class="field"><span>Votre nom</span><input class="inp" name="rname" autocomplete="name" placeholder="Ex. : Aïcha Ngono"><em class="err">Indiquez votre nom.</em></label>
+            <label class="field"><span>Téléphone</span><input class="inp" name="rphone" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX"><em class="err">Numéro à 9 chiffres, par exemple 699 12 34 56.</em></label>
+          </div>
+          <label class="field"><span>Précision (facultatif)</span><textarea class="inp" name="rnote" rows="2" placeholder="Ex. : une chaise pour bébé"></textarea></label>
+        </div>
+        <button class="btn btn-wa btn-block" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Réserver sur WhatsApp</button>
+        <p class="send-note">Démo : rien n’est envoyé. Le téléphone montre ce que le restaurant recevrait.</p>
+      </form>
+    </div>
+    <div class="phone-wrap">
+  <p class="phone-label">Le message que reçoit le restaurant</p>
+  <div class="phone" data-phone>
+    <div class="ph-face ph-front" aria-hidden="true">
+      <div class="ph-bar"><span class="ph-av">TR</span><span class="ph-who"><b>Chez Tantine Rose</b><small>en ligne</small></span></div>
+      <div class="ph-thread"><span class="ph-day">Aujourd’hui</span><div class="bub out is-draft" data-draft><p></p><span class="t"></span></div></div>
+      <div class="ph-input"><span>Message</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.02 6.5L15 12 3.42 13.9z"/></svg></i></div>
+    </div>
+    <div class="ph-face ph-back" aria-hidden="true">
+      <div class="ph-bar"><span class="ph-av">C</span><span class="ph-who"><b data-ph-who>Client</b><small>reçu sur le téléphone du restaurant</small></span></div>
+      <div class="ph-notif"><span class="ph-av"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span><span><b data-n-title></b><span data-n-text></span></span></div>
+      <div class="ph-thread"><span class="ph-day">Aujourd’hui</span><div class="ph-typing"><i></i><i></i><i></i></div></div>
+      <div class="ph-input"><span>Répondre</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.02 6.5L15 12 3.42 13.9z"/></svg></i></div>
+    </div>
+  </div>
+</div>
+  </div>
+</section>
+
+<section class="sec infos" id="infos">
+  <div class="wrap infos-grid">
+    <div>
+      <div class="sec-head">
+        <p class="kicker">Horaires et adresse</p>
+        <h2 data-split>Tous les soirs, de 17 h à 2 h.</h2>
+        <p><span class="status" data-status>Ouvert tous les soirs</span></p>
+      </div>
+      <ul class="info-list">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Kotto, Douala<small>Adresse de démonstration</small></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-card"/></svg><span>Espèces, MTN Mobile Money, Orange Money<small>À la livraison ou au comptoir</small></span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-bike"/></svg><span>Livraison de 17 h à 1 h<small>Kotto, Bonamoussadi, Makepe, Logpom, Ndogbong, Akwa</small></span></li>
+      </ul>
+    </div>
+    <ul class="hours" data-hours aria-label="Horaires de la semaine"><li data-day="1"><span>Lundi</span><span>17 h – 2 h</span></li><li data-day="2"><span>Mardi</span><span>17 h – 2 h</span></li><li data-day="3"><span>Mercredi</span><span>17 h – 2 h</span></li><li data-day="4"><span>Jeudi</span><span>17 h – 2 h</span></li><li data-day="5"><span>Vendredi</span><span>17 h – 2 h</span></li><li data-day="6"><span>Samedi</span><span>17 h – 2 h</span></li><li data-day="0"><span>Dimanche</span><span>17 h – 2 h</span></li></ul>
+  </div>
+</section>
+
+</main>
+<section class="offer" id="site" aria-labelledby="offerTitle">
+  <div class="wrap offer-in">
+    <div>
+      <p class="offer-from">SIPA Tech Solutions, sites pour restaurants au Cameroun</p>
+      <h2 id="offerTitle">Ce site peut être celui de votre braiserie.</h2>
+      <p>Votre poisson au choix avec les prix, la commande sur WhatsApp, la livraison de nuit et les horaires en direct. On le construit avec vos plats, vos prix et vos photos.</p>
+      <ul class="offer-facts"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>À partir de 150 000 FCFA</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Devis gratuit sous 24 h</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Paiement Mobile Money en deux fois</span></li></ul>
+    </div>
+    <div class="offer-cta">
+      <a class="btn btn-wa btn-block" href="https://wa.me/237655282559" data-lead><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Je veux ce site pour mon restaurant</a>
+      <a class="btn btn-ghost btn-block" href="../../">Voir SIPA Tech Solutions</a>
+      <div class="offer-switch"><a href="../braiserie/" data-switch data-veil="#16100c" data-name="Chez Tantine Rose" data-font="&#x27;Alfa Slab One&#x27;, Rockwell, Georgia, serif" aria-current="page"><span>Braiserie : Chez Tantine Rose<small>Poisson braisé, soya, livraison de nuit</small></span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="../maison/" data-switch data-veil="#2350c8" data-name="Le Manguier" data-font="&#x27;Young Serif&#x27;, Georgia, serif"><span>Cuisine maison : Le Manguier<small>Plat du jour, déjeuner livré au bureau</small></span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="../prestige/" data-switch data-veil="#0f1533" data-name="Nyanga" data-font="&#x27;Bodoni Moda&#x27;, Didot, &#x27;Times New Roman&#x27;, serif"><span>Haut de gamme : Nyanga<small>Menu dégustation, réservation, salon privé</small></span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Chez Tantine Rose</b> est un restaurant fictif, créé par <a href="../../">SIPA Tech Solutions</a> pour montrer un site de restaurant. Les plats, les prix, les horaires et l’adresse sont des exemples.</p>
+    <details class="credits"><summary>Crédits photos</summary>
+      <p>Via Wikimedia Commons, photos recadrées et compressées : <a href="https://commons.wikimedia.org/wiki/File:Poisson_braisé_à_la_façon_du_Cameroun,_Kribi.JPG">« Poisson braisé à la façon du Cameroun, Kribi »</a>, Aso bolo, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Le_grillarde_traditionnelle_du_poisson_-_3.jpg">« Le grillarde traditionnelle du poisson - 3 »</a>, Sid Mbog, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Soya_or_Suya.jpg">« Soya or Suya »</a>, Adesolive, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Poulet_braisé,_frites_et_bières..JPG">« Poulet braisé, frites et bières. »</a>, Vickyndende, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Poisson_plantain_miondo.JPG">« Poisson plantain miondo »</a>, GuillaumeG, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Roasted_fish_and_bobolo.jpg">« Roasted fish and bobolo »</a>, Aderiqueza, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Night_Street_Barbecue_01.jpg">« Night Street Barbecue 01 »</a>, Alvy Bih, <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Poulets_braisés_et_brochettes.jpg">« Poulets braisés et brochettes »</a>, Minette Lontsie, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+      <p>Autres photos : Pexels (licence Pexels).</p>
+    </details>
+  </div>
+</footer>
+<button class="cartbar" id="cartbar" type="button" hidden data-open-order>
+  <span class="cb-count"><svg class="ico" aria-hidden="true"><use href="#i-bag"/></svg><b data-cb-n>0</b></span>
+  <span class="cb-text"><small data-cb-label>0 article</small><b data-cb-total>0 FCFA</b></span>
+  <span class="cb-go">Commander <svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></span>
+</button>
+<dialog class="sheet" id="orderSheet" aria-labelledby="sheetTitle" data-lenis-prevent>
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="sheetTitle">Votre commande</h2><button class="x" type="button" data-close-sheet aria-label="Fermer la commande"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-body">
+      <form novalidate>
+        <div class="lines" data-lines></div>
+        <div class="fields">
+          <fieldset class="field"><legend>Comment voulez-vous manger ?</legend><div class="chips"><label class="chip"><input type="radio" name="mode" value="livraison" checked><span>Livraison</span></label><label class="chip"><input type="radio" name="mode" value="emporter"><span>À emporter</span></label><label class="chip"><input type="radio" name="mode" value="place"><span>Sur place</span></label></div></fieldset>
+          <div class="two" data-if-delivery>
+            <label class="field"><span>Quartier</span><select class="inp" name="zone"><option value="">Choisir le quartier</option><option value="Kotto">Kotto (+500 F)</option><option value="Bonamoussadi">Bonamoussadi (+1 000 F)</option><option value="Makepe">Makepe (+1 000 F)</option><option value="Logpom">Logpom (+1 000 F)</option><option value="Ndogbong">Ndogbong (+1 500 F)</option><option value="Akwa">Akwa (+2 000 F)</option></select><em class="err">Choisissez votre quartier.</em></label>
+            <label class="field"><span>Repère pour le livreur</span><input class="inp" name="spot" placeholder="Ex. : face à la pharmacie, portail vert"><em class="err">Donnez un repère au livreur.</em></label>
+          </div>
+          <fieldset class="field"><legend>Pour quand ?</legend><div class="chips"><label class="chip"><input type="radio" name="when" value="vite" checked><span>Dès que possible</span></label><label class="chip"><input type="radio" name="when" value="heure"><span>À une heure précise</span></label></div></fieldset>
+          <label class="field" data-if-time hidden><span>Heure souhaitée</span><select class="inp" name="time"></select></label>
+          <div class="two">
+            <label class="field"><span>Votre nom</span><input class="inp" name="name" autocomplete="name" placeholder="Ex. : Junior Mbarga"><em class="err">Indiquez votre nom.</em></label>
+            <label class="field"><span>Téléphone</span><input class="inp" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="6XX XX XX XX"><em class="err">Numéro à 9 chiffres, par exemple 699 12 34 56.</em></label>
+          </div>
+          <fieldset class="field"><legend>Paiement</legend><div class="chips"><label class="chip"><input type="radio" name="pay" value="Espèces" checked><span>Espèces</span></label><label class="chip"><input type="radio" name="pay" value="MTN Mobile Money"><span>MTN MoMo</span></label><label class="chip"><input type="radio" name="pay" value="Orange Money"><span>Orange Money</span></label></div></fieldset>
+          <label class="field"><span>Précision (facultatif)</span><textarea class="inp" name="note" rows="2" placeholder="Ex. : piment à part, bien cuit"></textarea></label>
+        </div>
+        <div class="sum" data-sum>
+          <div><span>Plats</span><span data-sum-sub>0 FCFA</span></div>
+          <div data-sum-fee-row><span>Livraison</span><span data-sum-fee>selon le quartier</span></div>
+          <div class="tot"><span>Total</span><span data-sum-tot>0 FCFA</span></div>
+        </div>
+        <button class="btn btn-wa btn-block send" type="submit"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Envoyer sur WhatsApp</button>
+        <p class="send-note">Démo : rien n’est envoyé. Le téléphone montre ce que le restaurant recevrait.</p>
+      </form>
+      <div class="sheet-side"><div class="phone-wrap">
+  <p class="phone-label">Ce que reçoit le restaurant</p>
+  <div class="phone" data-phone>
+    <div class="ph-face ph-front" aria-hidden="true">
+      <div class="ph-bar"><span class="ph-av">TR</span><span class="ph-who"><b>Chez Tantine Rose</b><small>en ligne</small></span></div>
+      <div class="ph-thread"><span class="ph-day">Aujourd’hui</span><div class="bub out is-draft" data-draft><p></p><span class="t"></span></div></div>
+      <div class="ph-input"><span>Message</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.02 6.5L15 12 3.42 13.9z"/></svg></i></div>
+    </div>
+    <div class="ph-face ph-back" aria-hidden="true">
+      <div class="ph-bar"><span class="ph-av">C</span><span class="ph-who"><b data-ph-who>Client</b><small>reçu sur le téléphone du restaurant</small></span></div>
+      <div class="ph-notif"><span class="ph-av"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span><span><b data-n-title></b><span data-n-text></span></span></div>
+      <div class="ph-thread"><span class="ph-day">Aujourd’hui</span><div class="ph-typing"><i></i><i></i><i></i></div></div>
+      <div class="ph-input"><span>Répondre</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.02 6.5L15 12 3.42 13.9z"/></svg></i></div>
+    </div>
+  </div>
+</div></div>
+    </div>
+  </div>
+</dialog>
+<div class="pop" id="pop" hidden role="status">
+  <button class="pop-close" type="button" data-pop-close aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <h3 data-pop-title>Vos clients pourraient commander comme ça.</h3>
+  <p data-pop-text></p>
+  <div class="pop-actions">
+    <a class="btn btn-wa btn-block" data-pop-cta href="https://wa.me/237655282559"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Je veux ce site pour mon restaurant</a>
+    <a class="btn btn-ghost btn-block" href="../">Voir les autres ambiances</a>
+  </div>
+</div>
+<script type="application/json" id="resto-config">{"id": "braiserie", "name": "Chez Tantine Rose", "sipa": "237655282559", "menuId": "carte", "hours": {"0": [[1020, 1560]], "1": [[1020, 1560]], "2": [[1020, 1560]], "3": [[1020, 1560]], "4": [[1020, 1560]], "5": [[1020, 1560]], "6": [[1020, 1560]]}, "zones": [["Kotto", 500], ["Bonamoussadi", 1000], ["Makepe", 1000], ["Logpom", 1000], ["Ndogbong", 1500], ["Akwa", 2000]], "resaSlots": [1080, 1140, 1200, 1260, 1320, 1380], "maxGuests": 20, "orderReply": {"livraison": "Bien reçu {prenom} 🔥 Total : {total}. Le poisson est sur la braise, livraison {heure}. Le livreur vous appelle en arrivant.", "emporter": "Bien reçu {prenom} 🔥 Total : {total}. Votre commande sera prête {heure}, au comptoir.", "place": "Bien reçu {prenom} 🔥 On vous garde une place. Votre commande sera prête {heure}."}, "resaReply": "C’est noté {prenom} 🔥 Table pour {pers}, {date} à {heure}. On vous attend chez Tantine Rose !", "leadMsg": "Bonjour SIPA, j’ai vu la démo « Chez Tantine Rose » (braiserie). Je veux un site comme ça pour mon restaurant.", "popOrderTitle": "Vos clients pourraient commander comme ça.", "popOrderText": "La commande arrive sur votre WhatsApp, déjà écrite, avec le total et le repère du client. Aucune application à installer.", "popResaTitle": "Vos réservations pourraient arriver comme ça.", "popResaText": "Le client choisit un créneau libre, vous recevez un message clair sur WhatsApp. Les jours de fermeture sont bloqués automatiquement."}</script>
+<script src="../commun/resto.js?v=1" defer></script>
+<script src="../../assets/js/gsap.min.js?v=3.15.1" defer></script>
+<script src="../../assets/js/ScrollTrigger.min.js?v=3.15.1" defer></script>
+<script src="../../assets/js/SplitText.min.js?v=3.15.1" defer></script>
+<script src="../../assets/js/lenis.min.js?v=1.3.30" defer></script>
+<script src="../commun/anim.js?v=1" defer></script>
+</body>
+</html>

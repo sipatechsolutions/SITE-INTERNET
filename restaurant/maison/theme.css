@@ -1,0 +1,141 @@
+/* Le Manguier : cuisine maison à Essos. Assiettes émaillées à bord bleu, nappe à carreaux. */
+@font-face { font-family: "Young Serif"; src: url(../commun/fonts/young-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url(../commun/fonts/figtree-400-800.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --bg: #f3f6fb;
+  --bg-2: #e6ecf6;
+  --ink: #14244a;
+  --ink-2: #4a5878;
+  --line: rgba(20, 36, 74, .14);
+  --chip: rgba(35, 80, 200, .08);
+  --card: #ffffff;
+  --card-shadow: inset 0 0 0 2px rgba(35, 80, 200, .16), 0 20px 34px -28px rgba(20, 36, 74, .55);
+  --accent: #2350c8;
+  --accent-ink: #ffffff;
+  --accent-2: #2e7d4f;
+  --mango: #f4b223;
+  --mango-ink: #2b1d00;
+  --leaf: #2e7d4f;
+  --wa: #25d366;
+  --wa-ink: #04301a;
+  --font-d: "Young Serif", Georgia, "Times New Roman", serif;
+  --font-t: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --d-weight: 400;
+  --r-btn: 99px;
+  --r-card: 20px;
+  --focus: #14244a;
+  /* nappe à carreaux (vichy bleu) */
+  --vichy: linear-gradient(90deg, rgba(35, 80, 200, .36) 50%, transparent 0), linear-gradient(rgba(35, 80, 200, .36) 50%, transparent 0);
+  --vichy-soft: linear-gradient(90deg, rgba(35, 80, 200, .075) 50%, transparent 0), linear-gradient(rgba(35, 80, 200, .075) 50%, transparent 0);
+  color-scheme: light;
+}
+.sec-head h2 { letter-spacing: -.01em; }
+
+/* ---------- En-tête ---------- */
+.top { color: var(--ink); }
+.top.is-scrolled { background: rgba(243, 246, 251, .93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+.logo-name { font-size: 1.3rem; }
+
+/* ---------- Héros : l'assiette du jour sur la nappe ---------- */
+.hero { position: relative; isolation: isolate; overflow: hidden; padding-bottom: clamp(2.2rem, 6vw, 3.5rem); }
+.hero-in { display: grid; grid-template-areas: "status" "title" "sub" "scene" "cta"; justify-items: start; padding-top: clamp(1.1rem, 4vw, 2.5rem); }
+.hero .status { grid-area: status; background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+.hero h1 { grid-area: title; margin-top: .8rem; font-size: clamp(3.1rem, 13.6vw, 7.4rem); line-height: .96; letter-spacing: -.025em; }
+.hero-sub { grid-area: sub; max-width: 30rem; margin-top: .9rem; color: var(--ink-2); font-size: clamp(1.05rem, 3.6vw, 1.25rem); line-height: 1.5; }
+.hero-scene { grid-area: scene; justify-self: stretch; position: relative; display: grid; place-items: center; margin: 1.4rem -1.25rem 0; padding: 1.5rem 1.25rem 2rem; background: var(--vichy), #fff; background-size: 30px 30px; box-shadow: inset 0 10px 18px -14px rgba(20, 36, 74, .45), inset 0 -10px 18px -14px rgba(20, 36, 74, .45); }
+.hero-cta { grid-area: cta; display: flex; flex-wrap: wrap; gap: .7rem; margin-top: 1.4rem; }
+
+.hero-plate { position: relative; width: min(68vw, 440px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff 0, #f5f8fd 55%, #e1e8f4 100%); box-shadow: inset 0 0 0 5px var(--accent), inset 0 0 0 7px #fff, inset 0 -12px 24px rgba(20, 36, 74, .1), 0 34px 44px -26px rgba(20, 36, 74, .6), 0 10px 18px -10px rgba(20, 36, 74, .35); }
+.hero-plate img { position: absolute; inset: 10%; width: 80%; height: 80%; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px rgba(20, 36, 74, .06), 0 6px 14px -6px rgba(20, 36, 74, .35); }
+/* deux éclats d'émail sur le bord : on voit l'assiette tourner */
+.hero-plate::after, .plate-dish::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(circle at 50% 4.2%, #1b2b52 0 .2rem, transparent .24rem), radial-gradient(circle at 94.5% 63%, #1b2b52 0 .14rem, transparent .18rem); }
+.hero-bowl { position: absolute; left: 3%; top: 4%; width: min(32vw, 200px); aspect-ratio: 1; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 6px #fff, 0 22px 30px -18px rgba(20, 36, 74, .65); }
+.hero-bowl img { position: absolute; inset: 9%; width: 82%; height: 82%; border-radius: 50%; object-fit: cover; }
+.sticker { position: absolute; right: 2%; bottom: 6%; display: grid; gap: .1rem; max-width: 12.5rem; padding: .7rem .95rem .75rem; border-radius: 16px; background: var(--mango); color: var(--mango-ink); line-height: 1.2; box-shadow: 0 16px 26px -14px rgba(20, 36, 74, .65); transform: rotate(-6deg); }
+.sticker small { font-weight: 700; font-size: .74rem; opacity: .8; }
+.sticker b { font: 400 1.15rem/1.1 var(--font-d); }
+.sticker span { font-weight: 800; font-size: .95rem; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 900px) {
+  .hero { display: grid; align-items: center; min-height: calc(100svh - 46px - 68px); padding-bottom: 0; }
+  .hero::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: 55%; right: 0; background: var(--vichy), #fff; background-size: 40px 40px; box-shadow: inset 14px 0 22px -16px rgba(20, 36, 74, .45); }
+  .hero-in { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto auto auto 1fr; grid-template-areas: ". scene" "status scene" "title scene" "sub scene" "cta scene" ". scene"; column-gap: 3rem; padding-block: 2.5rem; }
+  .hero-scene { margin: 0; padding: 1rem 0; background: none; box-shadow: none; }
+  .sticker { right: 0; bottom: 10%; padding: .9rem 1.15rem; }
+  .sticker b { font-size: 1.35rem; }
+}
+/* avant l'animation d'entrée : rien ne clignote */
+.motion .hero h1, .motion .hero-sub, .motion .hero .status, .motion .hero-cta > *, .motion .hero-plate, .motion .sticker { visibility: hidden; }
+
+/* ---------- La semaine : sept assiettes ---------- */
+.week { background: var(--vichy-soft), #fff; background-size: 36px 36px; }
+.plates { display: flex; gap: .9rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: .6rem 1.25rem 1.6rem; scrollbar-width: none; }
+.plates::-webkit-scrollbar { display: none; }
+.plate { position: relative; flex: none; display: grid; justify-items: center; align-content: start; gap: .15rem; width: min(50vw, 230px); padding: 1rem .8rem 1.15rem; border-radius: 26px; background: rgba(255, 255, 255, .9); box-shadow: inset 0 0 0 2px rgba(35, 80, 200, .12); text-align: center; scroll-snap-align: center; }
+.plate-dish { position: relative; width: 100%; aspect-ratio: 1; margin-bottom: .55rem; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 4px var(--accent), inset 0 0 0 6px #fff, 0 16px 24px -16px rgba(20, 36, 74, .6); }
+.plate-dish img { position: absolute; inset: 9%; width: 82%; height: 82%; border-radius: 50%; object-fit: cover; }
+.plate-day { color: var(--accent); font-weight: 800; font-size: .85rem; }
+.plate h3 { font-size: 1.12rem; line-height: 1.15; }
+.plate-price { font-weight: 800; font-size: .95rem; font-variant-numeric: tabular-nums; }
+.plate-tag { position: absolute; top: .55rem; right: .2rem; display: none; padding: .3rem .65rem; border-radius: 99px; background: var(--mango); color: var(--mango-ink); font-weight: 800; font-size: .75rem; box-shadow: 0 8px 14px -8px rgba(20, 36, 74, .6); transform: rotate(-8deg); }
+.plate .add { display: none; margin-top: .55rem; background: var(--accent); color: #fff; }
+.plate.is-today { background: #fff; box-shadow: inset 0 0 0 3px var(--accent), 0 26px 40px -26px rgba(35, 80, 200, .7); }
+.plate.is-today .plate-tag, .plate.is-today .add { display: inline-flex; }
+@media (min-width: 900px) {
+  .plates { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); width: min(100% - 4rem, 1180px); margin-inline: auto; padding-inline: 0; overflow: visible; }
+  .plate { width: auto; padding: .9rem .55rem 1.05rem; }
+  .plate h3 { font-size: 1.02rem; }
+}
+
+.ticket { display: grid; margin-top: .6rem; overflow: hidden; border-radius: 26px; background: #fff; box-shadow: inset 0 0 0 3px var(--accent), 0 30px 50px -34px rgba(20, 36, 74, .6); }
+.ticket > div { padding: 1.4rem 1.35rem 1.5rem; }
+.ticket-cd { border-top: 2px dashed rgba(35, 80, 200, .3); }
+@media (min-width: 760px) { .ticket { grid-template-columns: 1.1fr .9fr; } .ticket > div { padding: 1.8rem 2rem; } .ticket-cd { border-top: 0; border-left: 2px dashed rgba(35, 80, 200, .3); } }
+.ticket-k { display: flex; align-items: center; gap: .45rem; color: var(--ink-2); font-weight: 700; }
+.ticket-k .ico { color: var(--accent); }
+.ticket-name { margin-top: .3rem; font: 400 clamp(1.8rem, 6.4vw, 2.6rem)/1.05 var(--font-d); }
+.ticket-price { margin-top: .35rem; color: var(--accent); font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.ticket .btn { margin-top: 1.1rem; }
+.cd-clock { margin-top: .35rem; color: var(--leaf); font: 400 clamp(2.4rem, 9vw, 3.4rem)/1 var(--font-d); font-variant-numeric: tabular-nums; }
+.ticket-cd.is-late .cd-clock { color: var(--ink-2); }
+.cd-text { margin-top: .55rem; color: var(--ink-2); }
+
+/* ---------- La carte : plateaux émaillés ---------- */
+.carte { background: var(--bg); }
+.m-tab[aria-selected="true"] { background: var(--accent); color: #fff; }
+.dish .add { background: var(--accent); color: #fff; }
+.dish-tags span { background: rgba(244, 178, 35, .22); color: #5e4100; }
+.qty button { box-shadow: inset 0 0 0 1.5px rgba(35, 80, 200, .2); }
+
+/* ---------- Chez nous : la cour, la salle, la cuisine ---------- */
+.nous { background: var(--bg-2); }
+.collage { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.collage figure { position: relative; margin: 0; overflow: hidden; border-radius: 22px; background: var(--bg); }
+.collage img { width: 100%; height: 100%; object-fit: cover; }
+.c-cour { grid-column: 1 / -1; aspect-ratio: 16 / 10; }
+.c-service, .c-cuisine { aspect-ratio: 4 / 5; }
+.c-comptoir { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.collage figcaption { position: absolute; left: .6rem; bottom: .6rem; padding: .3rem .7rem; border-radius: 99px; background: rgba(255, 255, 255, .93); color: var(--ink); font-weight: 700; font-size: .8rem; }
+@media (min-width: 900px) {
+  .collage { grid-template-columns: 1.45fr 1fr 1fr; grid-template-rows: repeat(2, minmax(0, 1fr)); height: min(78vh, 660px); gap: 1rem; }
+  .c-cour { grid-column: 1; grid-row: 1 / 3; aspect-ratio: auto; }
+  .c-service { grid-column: 2; grid-row: 1; aspect-ratio: auto; }
+  .c-cuisine { grid-column: 3; grid-row: 1; aspect-ratio: auto; }
+  .c-comptoir { grid-column: 2 / 4; grid-row: 2; aspect-ratio: auto; }
+}
+.nous-facts { display: grid; gap: 1.1rem; margin-top: 2rem; }
+@media (min-width: 760px) { .nous-facts { grid-template-columns: repeat(3, 1fr); } }
+.nous-facts li { display: flex; gap: .85rem; align-items: flex-start; font-weight: 700; }
+.nous-facts .ico { width: 2.7rem; height: 2.7rem; padding: .62rem; border-radius: 50%; background: #fff; color: var(--accent); box-shadow: inset 0 0 0 2px rgba(35, 80, 200, .2); }
+.nous-facts small { display: block; color: var(--ink-2); font-weight: 500; }
+
+/* ---------- Réservation, horaires ---------- */
+.resa { background: var(--bg); }
+.chip input:checked + span { background: var(--accent); color: #fff; }
+.infos { background: #fff; }
+.infos .status { background: var(--bg); }
+.hours li.is-today { background: rgba(35, 80, 200, .09); color: var(--accent); }
+.zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; margin-top: 1.4rem; }
+.zones li { display: flex; justify-content: space-between; gap: .5rem; padding: .6rem .85rem; border-radius: 12px; background: var(--bg); font-weight: 700; font-size: .92rem; }
+.zones li span:last-child { color: var(--leaf); white-space: nowrap; }

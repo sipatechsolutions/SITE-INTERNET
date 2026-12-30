@@ -1,0 +1,158 @@
+/* Chez Tantine Rose : braiserie de nuit à Kotto. Enseigne peinte, braise, ardoise des prix. */
+@font-face { font-family: "Alfa Slab One"; src: url(../commun/fonts/alfa-slab-one-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(../commun/fonts/barlow-500.woff2) format("woff2"); font-weight: 400 600; font-display: swap; }
+@font-face { font-family: "Barlow"; src: url(../commun/fonts/barlow-700.woff2) format("woff2"); font-weight: 700 900; font-display: swap; }
+
+:root {
+  --bg: #16100c;
+  --bg-2: #221812;
+  --ink: #f6ede2;
+  --ink-2: #c9b8a6;
+  --line: rgba(246, 237, 226, .14);
+  --chip: rgba(246, 237, 226, .09);
+  --card: #1f1610;
+  --card-shadow: inset 0 0 0 1px rgba(246, 237, 226, .06);
+  --accent: #ffcf3f;
+  --accent-ink: #1a120c;
+  --accent-2: #ff8a4c;
+  --ember: #ff6a2b;
+  --red: #d42a1f;
+  --wa: #25d366;
+  --wa-ink: #04301a;
+  --font-d: "Alfa Slab One", Rockwell, "Roboto Slab", Georgia, serif;
+  --font-t: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --d-weight: 400;
+  --r-btn: 12px;
+  --r-card: 16px;
+  --focus: #ffcf3f;
+  color-scheme: dark;
+}
+body { font-weight: 500; }
+.sec-head h2 { letter-spacing: -.01em; }
+.kicker { color: var(--accent-2); }
+
+/* En-tête posé sur la photo, puis opaque au défilement */
+.top { margin-bottom: -68px; color: #fff; }
+.top.is-scrolled { background: rgba(22, 16, 12, .93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 1px 0 var(--line); }
+.logo-name { color: var(--accent); font-size: 1.12rem; }
+.logo-name small { color: #fff; }
+.burger { color: #fff; }
+.mnav nav a { color: var(--accent); }
+
+/* ---------- Héros ---------- */
+.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: calc(100svh - 46px); overflow: hidden; background: #0d0907; color: #fff; }
+.hero-media { position: absolute; inset: 0; z-index: -3; }
+.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(180deg, rgba(13, 9, 7, .7) 0%, rgba(13, 9, 7, 0) 26%, rgba(13, 9, 7, .12) 46%, rgba(13, 9, 7, .9) 78%, var(--bg) 100%); }
+.embers { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.hero-in { position: relative; padding: 130px 0 clamp(4rem, 9vw, 4.5rem); }
+.hero .status { margin-bottom: 1.1rem; background: rgba(0, 0, 0, .5); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.hero h1 { color: var(--accent); font-size: clamp(3.7rem, 17.4vw, 10.5rem); line-height: .86; letter-spacing: -.005em; text-shadow: .05em .055em 0 var(--red), .085em .1em 0 rgba(0, 0, 0, .45); }
+.h1-line { display: block; }
+.h1-small { margin-bottom: .1em; color: #fff; font-size: .4em; text-shadow: .07em .08em 0 var(--red); }
+.hero-sub { max-width: 31rem; margin-top: 1.25rem; color: #f3e6d6; font-size: clamp(1.05rem, 3.7vw, 1.28rem); line-height: 1.5; }
+.hero-cta { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.7rem; }
+.hero .btn-main { box-shadow: 0 12px 34px -12px rgba(255, 207, 63, .7); }
+.hero .btn-ghost { color: #fff; }
+@media (min-width: 760px) { .hero-in { padding-bottom: 5rem; } .hero-sub { margin-top: 1.6rem; } }
+/* avant l'animation d'entrée : rien ne clignote */
+.motion .hero h1, .motion .hero-sub, .motion .hero .status, .motion .hero-cta > * { visibility: hidden; }
+
+/* ---------- Bande de mots peinte ---------- */
+.marquee { position: relative; z-index: 3; margin: -1.4rem -3vw 0; padding: .9rem 0 .8rem; background: var(--accent); color: var(--accent-ink); rotate: -2deg; box-shadow: 0 18px 30px -18px rgba(0, 0, 0, .9); }
+.mq-group { gap: 1.1rem; padding-right: 1.1rem; font: 400 clamp(1.5rem, 5.4vw, 2.4rem)/1 var(--font-d); }
+.mq-group .ico { width: .8em; height: .8em; color: var(--red); fill: var(--red); stroke: none; }
+
+/* ---------- Poisson au choix ---------- */
+.fish { padding-top: clamp(4.25rem, 10vw, 8rem); background: radial-gradient(110% 70% at 50% 0%, #2b190e 0%, var(--bg) 62%); }
+.fish-grid { display: grid; gap: 2.2rem; }
+@media (min-width: 900px) { .fish-grid { grid-template-columns: 1.08fr .92fr; align-items: center; gap: 3.5rem; } }
+.fish-stage { position: relative; padding-bottom: 4.6rem; perspective: 1000px; }
+.fish-pic { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 22px; background: #0d0907; box-shadow: 0 50px 80px -45px rgba(0, 0, 0, .95), 0 0 0 1px rgba(255, 255, 255, .05), 0 30px 90px -40px rgba(255, 106, 43, .5); }
+.fish-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.12); transition: opacity .55s, transform .9s cubic-bezier(.2, .7, .2, 1); }
+.fish-pic img.is-on { opacity: 1; transform: scale(var(--fs, 1)); }
+.fish[data-size="0"] { --fs: 1; }
+.fish[data-size="1"] { --fs: 1.07; }
+.fish[data-size="2"] { --fs: 1.15; }
+.fish-pic::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(0deg, rgba(255, 106, 43, .32), transparent); mix-blend-mode: screen; pointer-events: none; }
+.board { position: absolute; right: -.2rem; bottom: 0; width: min(80%, 330px); padding: 1rem 1.2rem 1.05rem; border-radius: 12px; background: radial-gradient(circle at 25% 15%, rgba(255, 255, 255, .07), transparent 45%), #1d2521; color: #f4f0e6; box-shadow: 0 0 0 7px #6b4527, 0 0 0 9px #3d2615, 0 34px 50px -22px rgba(0, 0, 0, .95); rotate: 2.5deg; }
+.board-title { font-weight: 700; font-size: 1.2rem; line-height: 1.2; }
+.board-side { color: #c9d1c8; font-size: .92rem; }
+.board-price { margin-top: .35rem; color: var(--accent); font: 400 clamp(2.1rem, 9vw, 2.9rem)/1 var(--font-d); font-variant-numeric: tabular-nums; text-shadow: 0 0 22px rgba(255, 207, 63, .35); }
+.board-note { margin-top: .4rem; color: #9fa89f; font-size: .75rem; }
+.fish-form { display: grid; gap: 1.5rem; }
+.opt { margin: 0; padding: 0; border: 0; }
+.opt legend { margin-bottom: .7rem; padding: 0; color: var(--accent); font: 400 1.3rem/1.1 var(--font-d); }
+.fish-form .chip span { flex-direction: column; align-items: flex-start; justify-content: center; gap: .1rem; min-height: 56px; padding: .55rem 1.05rem; border-radius: 12px; line-height: 1.15; font-size: 1rem; }
+.fish-form .chip small { font-weight: 500; font-size: .8rem; opacity: .75; }
+.fish-form .sizes .chip span { flex-direction: row; align-items: center; gap: .5rem; }
+.fish-form .chip input:checked + span { background: var(--accent); color: var(--accent-ink); box-shadow: 0 0 0 2px var(--accent), 0 0 26px -4px rgba(255, 207, 63, .6); }
+.fish-ico { stroke-width: 1.8; }
+.fish-ico.s0 { width: 1em; height: 1em; }
+.fish-ico.s1 { width: 1.3em; height: 1.3em; }
+.fish-ico.s2 { width: 1.65em; height: 1.65em; }
+.fish-form .btn { margin-top: .3rem; min-height: 56px; font-size: 1.08rem; }
+
+/* ---------- La braise (bande horizontale) ---------- */
+.fire { position: relative; overflow: hidden; background: linear-gradient(180deg, #0f0a07 0%, #0f0a07 78%, var(--bg) 100%); }
+.sec.carte { padding-top: clamp(2.5rem, 6vw, 5rem); }
+.fire-track { display: flex; align-items: center; gap: clamp(1.5rem, 4vw, 4rem); width: max-content; min-height: 100svh; padding: calc(68px + clamp(1rem, 3vw, 2.5rem)) 1.25rem clamp(1.5rem, 4vw, 3rem); }
+.fire-panel { display: grid; align-content: center; gap: 1.3rem; width: max-content; }
+.bw-line { max-width: min(86vw, 640px); font: 400 clamp(2.2rem, 9vw, 4.6rem)/1.02 var(--font-d); }
+.bw { display: inline-block; margin: 0 .1em .18em 0; padding: .05em .26em .1em; background: var(--accent); color: var(--accent-ink); box-shadow: .08em .09em 0 var(--red); rotate: -2deg; }
+.bw:nth-child(2n) { rotate: 1.5deg; }
+.bw-hot { background: var(--ember); color: #fff; box-shadow: .08em .09em 0 #7a1d0b; }
+.fire-fig { position: relative; height: min(50svh, 560px); aspect-ratio: 4 / 5; margin: 0; overflow: hidden; border-radius: 18px; background: #000; }
+.fire-fig.wide { aspect-ratio: 16 / 9; }
+.fire-fig img { width: 100%; height: 100%; object-fit: cover; }
+.fire-fig figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1rem 1rem; background: linear-gradient(0deg, rgba(0, 0, 0, .85), transparent); color: #fff; font-weight: 700; line-height: 1.3; }
+html:not(.motion) .fire { overflow-x: auto; scroll-snap-type: x mandatory; }
+html:not(.motion) .fire-panel { scroll-snap-align: center; }
+
+/* ---------- La carte ---------- */
+.carte { background: var(--bg); }
+.carte .price { color: var(--accent); }
+.dish .add { background: var(--accent); color: var(--accent-ink); }
+.dish-tags span { color: var(--accent-2); }
+@media (min-width: 720px) {
+  .dish { transition: box-shadow .3s, transform .3s; }
+  .dish:hover { box-shadow: inset 0 0 0 1px rgba(255, 207, 63, .3), 0 24px 50px -30px rgba(255, 106, 43, .55); }
+}
+
+/* ---------- Livraison ---------- */
+.deliv { background: linear-gradient(180deg, var(--bg), var(--bg-2)); }
+.deliv-grid { display: grid; gap: 2.5rem; }
+@media (min-width: 900px) { .deliv-grid { grid-template-columns: .85fr 1.15fr; align-items: center; gap: 4rem; } }
+.deliv-fig { margin: 0; overflow: hidden; border-radius: 22px; aspect-ratio: 4 / 5; max-height: 680px; }
+.deliv-fig img { width: 100%; height: 100%; object-fit: cover; }
+.deliv .sec-head { margin-bottom: 1.8rem; }
+.steps { counter-reset: step; display: grid; gap: 1.1rem; }
+.steps li { display: grid; grid-template-columns: 2.7rem 1fr; gap: .9rem; align-items: start; }
+.steps li::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 2.7rem; height: 2.7rem; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 400 1.2rem/1 var(--font-d); }
+.steps b { display: block; font-size: 1.1rem; }
+.steps small { color: var(--ink-2); font-size: .95rem; }
+.route { position: relative; height: 84px; margin: 2rem 0 1.4rem; }
+.route-line { position: absolute; left: 26px; right: 26px; top: 26px; border-top: 3px dashed rgba(255, 207, 63, .85); }
+.route-bike { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--ember); color: #fff; box-shadow: 0 0 34px rgba(255, 106, 43, .65); }
+.route-bike .ico { width: 26px; height: 26px; }
+.route-a, .route-b { position: absolute; bottom: 0; font-weight: 700; font-size: .85rem; color: var(--ink-2); }
+.route-a { left: 0; }
+.route-b { right: 0; }
+.zones { display: grid; grid-template-columns: repeat(2, 1fr); gap: .45rem; }
+.zones li { display: flex; justify-content: space-between; gap: .5rem; padding: .65rem .85rem; border-radius: 12px; background: var(--card); font-weight: 700; font-size: .95rem; }
+.zones li span:last-child { color: var(--accent); white-space: nowrap; }
+
+/* ---------- Réservation, horaires ---------- */
+.resa { background: var(--bg-2); }
+.resa .chip input:checked + span, .sheet .chip input:checked + span { background: var(--accent); color: var(--accent-ink); }
+.infos .status { background: var(--chip); }
+.hours li.is-today { background: rgba(255, 207, 63, .12); color: var(--accent); }
+
+/* téléphone : le titre « Livraison » passe avant la photo */
+@media (max-width: 899px) {
+  .deliv-body { display: contents; }
+  .deliv .sec-head { order: -1; margin-bottom: 0; }
+  .deliv-fig { aspect-ratio: 4 / 3; }
+  .deliv-grid { gap: 1.75rem; }
+  .deliv .route { margin: .25rem 0; }
+}

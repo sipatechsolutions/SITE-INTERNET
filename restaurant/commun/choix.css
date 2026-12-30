@@ -1,0 +1,94 @@
+/* Page de choix des démos restaurant SIPA Tech : trois portes, une par ambiance.
+   La page est celle de SIPA (Bricolage Grotesque, bleu de la marque) ; chaque porte garde les couleurs
+   et la police de son restaurant. Sur téléphone les portes s'empilent, sur ordinateur elles s'ouvrent au survol. */
+@font-face { font-family: "Bricolage Grotesque"; src: url(../../assets/fonts/bricolage-grotesque.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
+@font-face { font-family: "Alfa Slab One"; src: url(fonts/alfa-slab-one-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Young Serif"; src: url(fonts/young-serif-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Bodoni Moda"; src: url(fonts/bodoni-moda-400-800.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+:root {
+  --bg: #f3f6fa;
+  --ink: #0b1630;
+  --ink-2: #4f5d78;
+  --navy: #0a1f44;
+  --blue: #0b5cad;
+  --sky: #8fcaf5;
+  --wa: #25d366;
+  --wa-ink: #04301a;
+  --font-t: "Bricolage Grotesque", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-d: var(--font-t);
+  --d-weight: 800;
+  --r-btn: 99px;
+  --focus: #0b5cad;
+  color-scheme: light;
+}
+.choix .db-cta { margin-left: auto; }
+
+/* ---------- En-tête ---------- */
+.choix-head { display: grid; gap: .85rem; padding-block: clamp(1.75rem, 5vw, 3.25rem) clamp(1.25rem, 3vw, 2.25rem); }
+.choix-from { color: var(--blue); font-weight: 700; font-size: .95rem; }
+.choix-head h1 { font-size: clamp(2.6rem, 9vw, 5.2rem); line-height: .95; letter-spacing: -.04em; color: var(--navy); }
+.choix-lead { max-width: 36rem; color: var(--ink-2); font-size: clamp(1.02rem, 1.5vw, 1.15rem); line-height: 1.55; }
+
+/* ---------- Les portes ---------- */
+.doors { position: relative; padding-bottom: clamp(3rem, 7vw, 4.5rem); }
+.door {
+  --d-r: 99px;
+  position: sticky; top: 14px; display: block; height: clamp(420px, 62svh, 600px); margin-bottom: 14px;
+  border-radius: 22px; overflow: hidden; isolation: isolate; background: var(--d-bg); color: var(--d-ink); text-decoration: none;
+  transform-origin: 50% 0; box-shadow: 0 -12px 30px -20px rgba(5, 10, 30, .6); -webkit-tap-highlight-color: transparent;
+}
+.door:nth-child(2) { top: 26px; }
+.door:nth-child(3) { top: 38px; margin-bottom: 0; }
+.door:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; border-radius: 22px; }
+.door-media { position: absolute; inset: 0; z-index: 0; }
+.door-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.16, 1, .3, 1); }
+.door-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0, 0, 0, 0) 22%, color-mix(in srgb, var(--d-bg) 82%, transparent) 56%, var(--d-bg) 92%); }
+/* lueur qui suit la souris, à la couleur du restaurant */
+.door::before { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0; transition: opacity .5s; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 35%), color-mix(in srgb, var(--d-acc) 30%, transparent), transparent 66%); mix-blend-mode: screen; }
+/* voile posé sur la porte recouverte quand la suivante arrive (téléphone) */
+.door::after { content: ""; position: absolute; inset: 0; z-index: 4; pointer-events: none; background: #050814; opacity: var(--dim, 0); }
+.door-body { position: absolute; inset: auto 0 0 0; z-index: 3; display: grid; justify-items: start; gap: .5rem; padding: clamp(1.25rem, 3vw, 2rem); }
+.door-kind { display: inline-flex; align-items: center; gap: .45rem; color: var(--d-acc); font-weight: 700; font-size: .92rem; }
+.door-kind .ico { width: 1.1rem; height: 1.1rem; }
+.door-name { color: var(--d-name, var(--d-ink)); font-family: var(--d-font); font-weight: var(--d-w, 400); font-size: clamp(2.3rem, 9.5vw, 3.3rem); line-height: .98; letter-spacing: var(--d-track, 0); text-wrap: balance; }
+.door-for { max-width: 23rem; color: color-mix(in srgb, var(--d-ink) 84%, transparent); font-size: 1rem; line-height: 1.45; }
+.door-go { display: inline-flex; align-items: center; gap: .75rem; margin-top: .55rem; padding: .4rem .42rem .4rem 1.1rem; border-radius: var(--d-r); background: var(--d-acc); color: var(--d-acc-ink); font-weight: 800; font-size: .98rem; }
+.door-arrow { display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--d-r); background: var(--d-acc-ink); color: var(--d-acc); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.door-arrow .ico { width: 18px; height: 18px; stroke-width: 2.4; }
+
+.door--braiserie { --d-bg: #16100c; --d-ink: #f6ede2; --d-acc: #ffcf3f; --d-acc-ink: #1a120c; --d-name: #ffcf3f; --d-font: "Alfa Slab One", Rockwell, Georgia, serif; --d-r: 12px; }
+.door--maison { --d-bg: #14244a; --d-ink: #fff; --d-acc: #f4b223; --d-acc-ink: #2b1d00; --d-font: "Young Serif", Georgia, serif; }
+.door--maison .door-shade { background: linear-gradient(180deg, rgba(20, 36, 74, 0) 24%, rgba(20, 36, 74, .86) 56%, #14244a 92%); }
+.door--prestige { --d-bg: #0f1533; --d-ink: #f3eee4; --d-acc: #c9a45c; --d-acc-ink: #0f1533; --d-font: "Bodoni Moda", Didot, "Times New Roman", serif; --d-w: 500; --d-track: -.01em; --d-r: 2px; }
+.door--prestige .door-name { font-size: clamp(2.9rem, 12vw, 4.2rem); }
+.door--prestige .door-go { background: transparent; color: var(--d-acc); box-shadow: inset 0 0 0 1px var(--d-acc); }
+.door--prestige .door-arrow { background: var(--d-acc); color: var(--d-acc-ink); }
+
+@media (min-width: 900px) {
+  .doors { display: flex; gap: 14px; height: clamp(440px, calc(100svh - 370px), 660px); padding-bottom: 0; margin-bottom: clamp(3rem, 6vw, 4.5rem); }
+  .door, .door:nth-child(n) { position: relative; top: auto; flex: 1 1 0; min-width: 0; height: auto; margin: 0; transition: flex-grow .9s cubic-bezier(.16, 1, .3, 1); }
+  .doors:hover .door { flex-grow: .82; }
+  .doors .door:hover, .doors .door:focus-visible { flex-grow: 1.7; }
+  .door:hover .door-media img { transform: scale(1.06); }
+  .door:hover::before { opacity: 1; }
+  .door:hover .door-arrow { transform: translateX(4px); }
+  .door-name { font-size: clamp(2rem, 2.7vw, 2.9rem); }
+  .door--prestige .door-name { font-size: clamp(2.6rem, 3.6vw, 3.9rem); }
+}
+
+/* ---------- Bande des fonctions ---------- */
+.choix-mq { position: relative; z-index: 2; margin: 0 -3vw -1.6rem; padding: 1rem 0 .9rem; background: var(--blue); color: #fff; rotate: -1.6deg; box-shadow: 0 20px 34px -20px rgba(5, 10, 30, .8); }
+.choix-mq .mq-group { gap: 1.2rem; padding-right: 1.2rem; font: 800 clamp(1.25rem, 4.2vw, 2rem)/1 var(--font-t); letter-spacing: -.02em; }
+.choix-mq .ico { width: .7em; height: .7em; fill: var(--sky); stroke: none; }
+
+/* ---------- Offre et pied de page ---------- */
+.choix .offer { padding-top: calc(clamp(4rem, 9vw, 6.5rem) + 1.5rem); }
+.choix .foot { padding-bottom: calc(2.5rem + env(safe-area-inset-bottom)); }
+
+/* ---------- Rideau parti de la porte ---------- */
+.veil.is-grow { transition: clip-path .62s cubic-bezier(.7, 0, .25, 1); }
+.veil.is-grow b { opacity: 1; transition: opacity .3s .3s; }
+
+/* ---------- Animations (la classe « motion » n'existe que si GSAP tourne) ---------- */
+.motion .choix-head > *, .motion .door { visibility: hidden; }
