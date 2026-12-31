@@ -1,0 +1,30 @@
+@font-face { font-family: "Unbounded"; src: url(../../demos-commun/fonts/unbounded-400-700.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Albert Sans"; src: url(../../demos-commun/fonts/albert-sans-400-800.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* Hôtel Les Palmiers : bleu lagon, jaune soleil. Titres en Unbounded, texte en Albert Sans. */
+:root {
+  --bg: #f7f9f8; --bg-rgb: 247, 249, 248; --bg-2: #e6efec; --ink: #0b2e2d; --ink-2: #48625f; --line: #d5e2de; --chip: #e3eeeb;
+  --card: #fff; --card-shadow: 0 1px 0 rgba(11, 46, 45, .06), 0 18px 40px -26px rgba(11, 46, 45, .4);
+  --accent: #0f6e6a; --accent-ink: #fff; --accent-2: #0f6e6a; --sun: #ffc94a;
+  --font-d: "Unbounded", "Arial Black", sans-serif; --font-t: "Albert Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --d-weight: 600;
+  --r-btn: 99px; --r-card: 24px; --r-chip: 99px; --focus: #ff8a00; --glow: rgba(255, 201, 74, .4);
+  --call-bg: #ffc94a; --call-ink: #2a1d00; --mail-bg: #0b2e2d; --mail-ink: #fff;
+  --map-bg: #eef5f2; --map-grid: #dbe8e3; --map-road: #fff; --map-water: #9fd8e0; --map-park: #cfe8d3; --map-node: #8fa9a5; --map-label: #48625f;
+  --map-label-on: #0b2e2d; --map-home-halo: rgba(15, 110, 106, .22); --map-route: #0f6e6a; --map-car-ink: #fff;
+  --dark-bg: #0b2e2d; --dark-bg-rgb: 11, 46, 45; --dark-ink: #f1f7f5; --dark-ink-2: #a9c3bf; --dark-line: rgba(255, 255, 255, .14); --dark-chip: rgba(255, 255, 255, .1); --dark-card: #123c3b;
+  --bb-bg: #fff; --bb-ink: #0b2e2d; --bb-ink-2: #5b7372; --bb-r: 28px;
+  --bw-bg: #ffc94a; --bw-ink: #2a1d00; --bw-bg-2: #0f6e6a; --bw-ink-2: #fff;
+  color-scheme: light;
+}
+.hero h1 { font-size: clamp(3rem, 12vw, 7.2rem); letter-spacing: -.035em; }
+.sec-head h2 { font-size: clamp(1.9rem, 5.4vw, 3.4rem); letter-spacing: -.025em; }
+.stage-copy h2 { font-size: clamp(1.8rem, 4.8vw, 3.1rem); letter-spacing: -.025em; }
+.room h3 { font-size: clamp(1.1rem, 2.2vw, 1.35rem); }
+.pack h3 { font-size: 1.15rem; }
+.bw-line { font-size: clamp(1.5rem, 4.2vw, 2.6rem); letter-spacing: -.02em; }
+.logo-name { font-size: 1.05rem; letter-spacing: -.02em; }
+.mnav nav a { font-size: clamp(1.5rem, 7vw, 2.1rem); }
+.sheet-head h2 { font-size: 1.25rem; }
+.sec.dark { --focus: #ffc94a; }
+.sec.dark .kicker, .sec.dark .svc-ico { color: var(--sun); }
+.bookbar { backdrop-filter: none; }

@@ -1,0 +1,28 @@
+@font-face { font-family: "Marcellus"; src: url(../../demos-commun/fonts/marcellus-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Onest"; src: url(../../demos-commun/fonts/onest-400-700.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+
+/* Le Moabi : bois de moabi, laiton, blanc cassé. Titres en Marcellus, texte en Onest. */
+:root {
+  --bg: #f4f3f1; --bg-rgb: 244, 243, 241; --bg-2: #e9e6e1; --ink: #1a1a1a; --ink-2: #5c5752; --line: #dcd6ce; --chip: #ebe6df;
+  --card: #fff; --card-shadow: 0 1px 0 rgba(26, 26, 26, .05), 0 24px 44px -30px rgba(29, 20, 18, .45);
+  --accent: #7a2e1f; --accent-ink: #fff; --accent-2: #7a2e1f; --brass: #c8a26b;
+  --font-d: "Marcellus", "Trajan Pro", Georgia, serif; --font-t: "Onest", system-ui, -apple-system, "Segoe UI", sans-serif; --d-weight: 400;
+  --r-btn: 6px; --r-card: 10px; --r-chip: 6px; --focus: #0b63ce; --glow: rgba(200, 162, 107, .38);
+  --call-bg: #1d1412; --call-ink: #f4e9d8; --mail-bg: #c8a26b; --mail-ink: #1d1412;
+  --map-bg: #f8f6f2; --map-grid: #ebe5dc; --map-road: #fff; --map-water: #cfe0e6; --map-park: #e3e6d6; --map-node: #a59a8c; --map-label: #5c5752;
+  --map-label-on: #1a1a1a; --map-home-halo: rgba(122, 46, 31, .2); --map-route: #7a2e1f; --map-car-ink: #fff;
+  --dark-bg: #1d1412; --dark-bg-rgb: 29, 20, 18; --dark-ink: #f4ede4; --dark-ink-2: #c2b5a6; --dark-line: rgba(255, 255, 255, .14); --dark-chip: rgba(255, 255, 255, .09); --dark-card: #2a1e1b;
+  --bb-bg: #fff; --bb-ink: #1a1a1a; --bb-ink-2: #6b645d; --bb-r: 10px;
+  --bw-bg: #c8a26b; --bw-ink: #1d1412; --bw-bg-2: #1d1412; --bw-ink-2: #f4ede4;
+  color-scheme: light;
+}
+.hero h1 { font-size: clamp(3.2rem, 12.5vw, 7.4rem); letter-spacing: .01em; }
+.room h3 { color: var(--accent); }
+.kicker { letter-spacing: .01em; }
+.sec.dark { --focus: #e7c999; }
+.sec.dark .kicker { color: var(--brass); }
+.sec.dark .btn-main { background: var(--brass); color: #1d1412; }
+.sec.dark .check:has(input:checked) { box-shadow: inset 0 0 0 2px var(--brass); }
+.sec.dark .check input { accent-color: var(--brass); }
+.sec.dark .inp:focus { border-color: var(--brass); }
+.svc-ico { background: #f3ead9; color: var(--accent); }

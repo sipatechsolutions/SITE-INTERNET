@@ -1,0 +1,33 @@
+@font-face { font-family: "Caprasimo"; src: url(../../demos-commun/fonts/caprasimo-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Hanken Grotesk"; src: url(../../demos-commun/fonts/hanken-grotesk-400-800.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* Le Bon Repos : vert jardin, rouge porte-clés, jaune soleil. Titres en Caprasimo, texte en Hanken Grotesk. */
+:root {
+  --bg: #eef4ef; --bg-rgb: 238, 244, 239; --bg-2: #dfeae1; --ink: #1c2a2b; --ink-2: #4b5d5a; --line: #cfdcd2; --chip: #dde9df;
+  --card: #fff; --card-shadow: 0 1px 0 rgba(28, 42, 43, .05), 0 22px 40px -28px rgba(18, 64, 60, .5);
+  --accent: #b3261e; --accent-ink: #fff; --accent-2: #12403c; --sun: #ffd23f; --tag: #b3261e; --tag-ink: #fff;
+  --font-d: "Caprasimo", Georgia, serif; --font-t: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; --d-weight: 400;
+  --r-btn: 14px; --r-card: 20px; --r-chip: 12px; --focus: #0b63ce; --glow: rgba(255, 210, 63, .45);
+  --call-bg: #12403c; --call-ink: #fff; --mail-bg: #ffd23f; --mail-ink: #3a2c00;
+  --map-bg: #f7faf6; --map-grid: #e3ece4; --map-road: #fff; --map-water: #bfe0e8; --map-park: #d6eadb; --map-node: #9aaca7; --map-label: #4b5d5a;
+  --map-label-on: #1c2a2b; --map-home-halo: rgba(179, 38, 30, .22); --map-route: #b3261e; --map-car-ink: #fff;
+  --dark-bg: #12403c; --dark-bg-rgb: 18, 64, 60; --dark-ink: #f3f7f2; --dark-ink-2: #b9cfc9; --dark-line: rgba(255, 255, 255, .16); --dark-chip: rgba(255, 255, 255, .1); --dark-card: #1a4f4a;
+  --bb-bg: #fff; --bb-ink: #1c2a2b; --bb-ink-2: #5b6a67; --bb-r: 20px;
+  --bw-bg: #ffd23f; --bw-ink: #3a2c00; --bw-bg-2: #b3261e; --bw-ink-2: #fff;
+  color-scheme: light;
+}
+.top.is-scrolled { box-shadow: 0 1px 0 var(--line); }
+.hero h1 { color: var(--accent-2); }
+.hero--split .bookbar { box-shadow: 0 24px 50px -30px rgba(18, 64, 60, .6), inset 0 0 0 1.5px var(--line); }
+@media (min-width: 760px) {
+  .hero--split .bookbar { grid-template-columns: 1fr 1fr 1.2fr; }
+  .hero--split .bb-go { grid-column: 1 / -1; }
+}
+.room h3 { color: var(--accent-2); }
+.room .keytag { top: -4px; }
+.sec.dark { --focus: #ffd23f; }
+.sec.dark .kicker { color: var(--sun); }
+.dark .calc { --bg: #eef4ef; --bg-rgb: 238, 244, 239; --bg-2: #eef4ef; --card: #fff; --ink: #1c2a2b; --ink-2: #4b5d5a; --chip: #e3ece5; --line: #d5e0d8; --focus: #0b63ce; }
+.stage { background: var(--bg-2); }
+.svc-ico { background: #fff3c4; color: var(--accent); }
+.panel .bw { border-radius: 10px; }
