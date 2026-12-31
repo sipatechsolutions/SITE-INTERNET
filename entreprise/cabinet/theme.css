@@ -1,0 +1,23 @@
+@font-face { font-family: "Newsreader"; src: url(../../demos-commun/fonts/newsreader-400-700.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url(../../demos-commun/fonts/public-sans-400-800.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* Atlas Conseil : papier froid, encre marine, bleu Atlas, or du tampon. Titres en Newsreader, texte en Public Sans. */
+:root {
+  --bg: #f4f6fa; --bg-rgb: 244, 246, 250; --bg-2: #e6ebf3; --ink: #0f1b3d; --ink-2: #4a5672; --line: #d5dce8; --chip: #e3e8f1;
+  --card: #fff; --card-shadow: 0 1px 0 rgba(15, 27, 61, .05), 0 22px 44px -30px rgba(15, 27, 61, .45);
+  --accent: #1e3a8a; --accent-ink: #fff; --accent-2: #1e3a8a; --gold: #e3b341;
+  --font-d: "Newsreader", Georgia, serif; --font-t: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --d-weight: 500;
+  --r-btn: 10px; --r-card: 14px; --r-chip: 10px; --focus: #c2410c; --glow: rgba(227, 179, 65, .35);
+  --call-bg: #0f1b3d; --call-ink: #fff; --mail-bg: #e3b341; --mail-ink: #241a00;
+  --map-bg: #f7f9fc; --map-grid: #e4e9f1; --map-road: #fff; --map-water: #c9dcef; --map-park: #dce9df; --map-node: #9aa6bb; --map-label: #4a5672;
+  --map-label-on: #0f1b3d; --map-home-halo: rgba(30, 58, 138, .2); --map-route: #1e3a8a; --map-car-ink: #fff;
+  --dark-bg: #0f1b3d; --dark-bg-rgb: 15, 27, 61; --dark-ink: #f1f4fa; --dark-ink-2: #b4bed3; --dark-line: rgba(255, 255, 255, .14); --dark-chip: rgba(255, 255, 255, .1); --dark-card: #182752;
+  --bw-bg: #e3b341; --bw-ink: #241a00; --bw-bg-2: #1e3a8a; --bw-ink-2: #fff;
+  color-scheme: light;
+}
+.hero h1 { font-size: clamp(2.6rem, 8.4vw, 5.2rem); font-weight: 500; letter-spacing: -.015em; }
+.sec-head h2 { font-weight: 500; letter-spacing: -.01em; }
+.sec.dark .kicker { color: var(--gold); }
+.sec.dark { --focus: #e3b341; }
+.svc-ico { background: #e8edf8; color: var(--accent); }
+.dark .tool { --bg: #f4f6fa; --bg-2: #eef2f8; --card: #fff; --ink: #0f1b3d; --ink-2: #4a5672; --chip: #e3e8f1; --line: #d5dce8; --focus: #c2410c; }

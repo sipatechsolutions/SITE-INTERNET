@@ -1,0 +1,24 @@
+@font-face { font-family: "Big Shoulders Display"; src: url(../../demos-commun/fonts/big-shoulders-display-600-900.woff2) format("woff2"); font-weight: 600 900; font-display: swap; }
+@font-face { font-family: "Archivo"; src: url(../../demos-commun/fonts/archivo-400-800.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* Granit BTP : béton, latérite, jaune de chantier. Titres en Big Shoulders Display, texte en Archivo. */
+:root {
+  --bg: #eeece8; --bg-rgb: 238, 236, 232; --bg-2: #e1ded8; --ink: #1c1917; --ink-2: #57534e; --line: #d4d0c9; --chip: #e2dfd9;
+  --card: #fff; --card-shadow: 0 1px 0 rgba(28, 25, 23, .06), 0 20px 40px -28px rgba(28, 25, 23, .5);
+  --accent: #c2410c; --accent-ink: #fff; --accent-2: #c2410c; --tape: #facc15;
+  --font-d: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif; --font-t: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif; --d-weight: 800;
+  --r-btn: 4px; --r-card: 6px; --r-chip: 4px; --focus: #0b63ce; --glow: rgba(250, 204, 21, .35);
+  --call-bg: #1c1917; --call-ink: #fff; --mail-bg: #facc15; --mail-ink: #2a2000;
+  --map-bg: #f5f3ef; --map-grid: #e5e1da; --map-road: #fff; --map-water: #cfe0e6; --map-park: #dfe3d1; --map-node: #a59f95; --map-label: #57534e;
+  --map-label-on: #1c1917; --map-home-halo: rgba(194, 65, 12, .2); --map-route: #c2410c; --map-car-ink: #fff;
+  --dark-bg: #1c1917; --dark-bg-rgb: 28, 25, 23; --dark-ink: #f5f3ef; --dark-ink-2: #b9b2a8; --dark-line: rgba(255, 255, 255, .14); --dark-chip: rgba(255, 255, 255, .09); --dark-card: #292524;
+  --bw-bg: #facc15; --bw-ink: #2a2000; --bw-bg-2: #c2410c; --bw-ink-2: #fff;
+  color-scheme: light;
+}
+.hero h1 { font-size: clamp(3.4rem, 13vw, 8rem); line-height: .86; letter-spacing: -.005em; }
+.sec-head h2 { font-size: clamp(2.6rem, 8vw, 5rem); line-height: .92; }
+.stage-copy h2 { font-size: clamp(2.4rem, 7vw, 4.4rem); line-height: .92; }
+.sec.dark .kicker { color: var(--tape); }
+.sec.dark { --focus: #facc15; }
+.svc-ico { background: #fde9d9; color: var(--accent); }
+.tool-big b, .rng output { font-weight: 800; }

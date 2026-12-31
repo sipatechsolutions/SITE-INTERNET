@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Atlas Conseil, cabinet comptable (démo SIPA Tech)</title>
+<meta name="description" content="Démo SIPA Tech Solutions : site de cabinet comptable avec estimation des honoraires, prise de rendez-vous et demandes par e-mail ou WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f1b3d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Atlas Conseil, cabinet comptable (démo SIPA Tech)">
+<meta property="og:description" content="Démo SIPA Tech Solutions : site de cabinet comptable avec estimation des honoraires, prise de rendez-vous et demandes par e-mail ou WhatsApp.">
+<meta property="og:url" content="https://sipatechsolutions.vercel.app/entreprise/cabinet/">
+<meta property="og:image" content="https://sipatechsolutions.vercel.app/entreprise/cabinet/og.jpg?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2716%27%20fill%3D%27%231e3a8a%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27Arial%2CHelvetica%2Csans-serif%27%20font-weight%3D%27700%27%20font-size%3D%2726%27%20text-anchor%3D%27middle%27%20fill%3D%27%23fff%27%3EAC%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../../demos-commun/fonts/newsreader-400-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../demos-commun/fonts/public-sans-400-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" imagesrcset="img/hero-560.webp 560w, img/hero-840.webp 840w, img/hero-1040.webp 1040w" imagesizes="(min-width: 900px) 520px, 88vw" fetchpriority="high">
+<link rel="stylesheet" href="../../demos-commun/base.css?v=2">
+<link rel="stylesheet" href="../commun/entreprise.css?v=2">
+<link rel="stylesheet" href="theme.css?v=2">
+<script>(function(d){d.classList.add('js');if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion');setTimeout(function(){if(!window.__motion)d.classList.remove('motion')},3500)}})(document.documentElement);</script>
+</head>
+<body data-page="cabinet">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><defs><symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol><symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol><symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15L19.5 12Z"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-9 5.7a2 2 0 0 1-2 0L2 7"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol><symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><path d="M12 20h.01M2 8.8a15 15 0 0 1 20 0M5 12.9a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7Z"/></symbol><symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5S12.5 5.5 12 3c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7Z"/></symbol><symbol id="i-car" viewBox="0 0 24 24"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></symbol><symbol id="i-coffee" viewBox="0 0 24 24"><path d="M10 2v2M14 2v2M6 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1Z"/><path d="m9 12 2 2 4-4"/></symbol><symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3 13.9 8.1 19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9Z"/><path d="M19 15v4M17 17h4M5 3v3M3.5 4.5h3"/></symbol><symbol id="i-shirt" viewBox="0 0 24 24"><path d="M20.4 3.5 16 2a4 4 0 0 1-8 0L3.6 3.5a2 2 0 0 0-1.3 2.2l.6 3.5a1 1 0 0 0 1 .8H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.2a1 1 0 0 0 1-.8l.6-3.5a2 2 0 0 0-1.4-2.2Z"/></symbol><symbol id="i-waves" viewBox="0 0 24 24"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></symbol><symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4"/></symbol><symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol><symbol id="i-umbrella" viewBox="0 0 24 24"><path d="M22 12a10 10 0 0 0-20 0Z"/><path d="M12 12v8a2 2 0 0 0 4 0M12 2v1"/></symbol><symbol id="i-plane" viewBox="0 0 24 24"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2Z"/></symbol><symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M8 13h8M8 17h5"/></symbol><symbol id="i-screen" viewBox="0 0 24 24"><path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3"/></symbol><symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></symbol><symbol id="i-fan" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M12 10c-1-3 0-7 3-7 2.2 0 3 2.3 1.5 4.2L13.8 10.6M14 12c3-1 7 0 7 3 0 2.2-2.3 3-4.2 1.5L13.4 13.8M12 14c1 3 0 7-3 7-2.2 0-3-2.3-1.5-4.2l2.7-3.4M10 12c-3 1-7 0-7-3 0-2.2 2.3-3 4.2-1.5l3.4 2.7"/></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect width="20" height="15" x="2" y="7" rx="2"/><path d="m17 2-5 5-5-5"/></symbol><symbol id="i-bath" viewBox="0 0 24 24"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.7 3 4 3.7 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5M10 5 8 7M2 12h20M7 19v2M17 19v2"/></symbol><symbol id="i-sofa" viewBox="0 0 24 24"><path d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0ZM4 18v2M20 18v2"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></symbol><symbol id="i-wine" viewBox="0 0 24 24"><path d="M8 22h8M12 15v7M7 2h10l-.6 6.2A4.4 4.4 0 0 1 12 12.5a4.4 4.4 0 0 1-4.4-4.3Z"/></symbol><symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol><symbol id="i-parking" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></symbol><symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol><symbol id="i-gift" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></symbol><symbol id="i-login" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></symbol><symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol><symbol id="i-dot" viewBox="0 0 24 24"><path d="M12 3 14.6 9.4 21 12l-6.4 2.6L12 21l-2.6-6.4L3 12l6.4-2.6Z"/></symbol><symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol><symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2M15 18H9M19 18h2a1 1 0 0 0 1-1v-3.6a1 1 0 0 0-.2-.6l-3.5-4.4A1 1 0 0 0 17.5 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3"/></symbol><symbol id="i-helmet" viewBox="0 0 24 24"><path d="M2 18a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1Z"/><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5M4 15v-3a6 6 0 0 1 6-6M14 6a6 6 0 0 1 6 6v3"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0ZM14.5 12.5l2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M21 8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></symbol><symbol id="i-handshake" viewBox="0 0 24 24"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1 1 0 1 1-3-3l2.8-2.8a5.8 5.8 0 0 1 7.1-.9l.5.3a2 2 0 0 0 1.4.2L21 4"/><path d="m21 3 1 11h-2M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3M3 4h8"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1ZM2 16l3-8 3 8c-.9.7-1.9 1-3 1s-2.1-.3-3-1ZM7 21h10M12 3v18M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol><symbol id="i-graduation" viewBox="0 0 24 24"><path d="M21.4 10.9a1 1 0 0 0 0-1.8L12.8 5.2a2 2 0 0 0-1.7 0L2.6 9.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.7 0ZM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.8 2.2a2 2 0 0 0-1.6 0L2.6 6.1a1 1 0 0 0 0 1.8l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9a1 1 0 0 0 0-1.8ZM2 12a1 1 0 0 0 .6.9l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9A1 1 0 0 0 22 12M2 17a1 1 0 0 0 .6.9l8.6 3.9a2 2 0 0 0 1.6 0l8.6-3.9A1 1 0 0 0 22 17"/></symbol><symbol id="i-wa" viewBox="0 0 32 32"><path fill="currentColor" stroke="none" d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.6 6L4 29l8.2-1.6c1.7.9 3.6 1.4 5.6 1.4h.2c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-4.9 1 1-4.8-.2-.4C5.5 18 5 16.5 5 15 5 9.5 9.9 5 16 5s11 4.5 11 10-4.9 9.8-11 9.8zm5.6-7.4c-.3-.2-1.8-.9-2.1-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0c-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1s0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4s-1 1-1 2.4 1 2.8 1.2 3 2 3.1 4.9 4.3c.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.3-.6-.4z"/></symbol></defs></svg>
+<div class="veil" aria-hidden="true"><b></b></div>
+<div class="demo-bar" role="region" aria-label="Démonstration SIPA Tech">
+  <a class="db-back" href="../" aria-label="Toutes les démos d’entreprise"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg><span>Démos <b>SIPA Tech</b></span></a>
+  <span class="db-tag">Entreprise fictive</span>
+  <nav class="db-switch" aria-label="Changer de démo"><a href="../cabinet/" data-switch data-veil="#0f1b3d" data-name="Atlas Conseil" data-font="Newsreader, Georgia, serif" aria-current="page"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg><span class="long">Cabinet conseil</span><span class="short">Cabinet</span></a><a href="../btp/" data-switch data-veil="#1c1917" data-name="Granit BTP" data-font="&quot;Big Shoulders Display&quot;, Impact, sans-serif"><svg class="ico" aria-hidden="true"><use href="#i-helmet"/></svg><span class="long">Entreprise de BTP</span><span class="short">BTP</span></a><a href="../groupe/" data-switch data-veil="#0b2230" data-name="Horizon Distribution" data-font="&quot;Plus Jakarta Sans&quot;, sans-serif"><svg class="ico" aria-hidden="true"><use href="#i-truck"/></svg><span class="long">Groupe de distribution</span><span class="short">Groupe</span></a></nav>
+  <a class="db-cta" href="https://wa.me/237655282559" data-lead aria-label="Je veux ce site, écrire à SIPA sur WhatsApp"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span class="txt">Je veux ce site</span></a>
+</div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="logo" href="#accueil" aria-label="Atlas Conseil, haut de la page"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#1e3a8a"/><path d="M11 29 20 10l9 19M14.5 22h11" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="11" r="3.2" fill="#e3b341"/></svg><span class="logo-name">Atlas Conseil<small>Comptabilité, fiscalité, paie</small></span></a>
+    <nav class="nav" aria-label="Sections"><a href="#services">Services</a><a href="#honoraires">Honoraires</a><a href="#contacts">Contacts</a><a href="#infos">Accès</a></nav>
+    <a class="btn btn-main top-cta" href="#infos" data-req="rdv" aria-label="Prendre rendez-vous"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Prendre rendez-vous</span></a>
+    <button type="button" class="burger" data-burger aria-expanded="false" aria-controls="mnav" aria-label="Ouvrir le menu"><svg class="ico" aria-hidden="true"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+<div class="mnav" id="mnav" data-lenis-prevent>
+  <div class="mnav-head"><span class="logo-name">Atlas Conseil</span><button type="button" class="mnav-close" aria-label="Fermer le menu"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <nav aria-label="Sections"><a href="#services">Services</a><a href="#honoraires">Honoraires</a><a href="#contacts">Contacts</a><a href="#infos">Accès</a></nav>
+  <div class="mnav-cta">
+    <a class="btn btn-main btn-block" href="#infos" data-req="rdv"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Prendre rendez-vous</span></a>
+    <button type="button" class="btn btn-call btn-block" data-call><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Appeler l’accueil</button>
+  </div>
+</div>
+<main>
+<section class="hero hero--desk" id="accueil" aria-labelledby="heroTitle">
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <span class="status" data-status>Du lundi au samedi</span>
+      <h1 id="heroTitle"><span class="h1-line">Vos comptes à jour,</span> <span class="h1-line">vos impôts déclarés</span> <span class="h1-line">à temps.</span></h1>
+      <p class="hero-sub">Atlas Conseil tient la comptabilité, prépare les déclarations et la paie des PME. Vous gardez la tête à votre métier ; on vous prévient avant chaque échéance.</p>
+      <div class="hero-ctas"><a class="btn btn-main" href="#contacts" data-req="rdv"><svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg><span>Prendre rendez-vous</span></a><a class="btn btn-ghost" href="#honoraires"><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg><span>Estimer mes honoraires</span></a></div>
+    </div>
+    <div class="hero-visual">
+      <figure class="hv-photo"><img src="img/hero-560.webp" srcset="img/hero-560.webp 560w, img/hero-840.webp 840w, img/hero-1040.webp 1040w" sizes="(min-width: 900px) 520px, 88vw" alt="Une comptable du cabinet à son bureau, devant son ordinateur" width="560" height="700" fetchpriority="high" decoding="async"></figure>
+      <div class="ledger" aria-hidden="true">
+        <p class="lg-head"><b>Dossier d’exemple</b><small>Boulangerie Le Bon Pain</small></p>
+        <ul class="lg-rows">
+          <li class="lg-row ok"><span class="lg-tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Déclaration du mois</span><em>Envoyée</em></li>
+          <li class="lg-row ok"><span class="lg-tick"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span>Paie du mois</span><em>25 bulletins</em></li>
+          <li class="lg-row run"><span class="lg-tick"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg></span><span>Bilan annuel</span><em>En cours</em><i class="lg-bar"><i></i></i></li>
+        </ul>
+        <span class="lg-stamp">À jour</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="services" aria-labelledby="svcTitle">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Ce que fait le cabinet</p><h2 id="svcTitle" data-split>Tout le suivi d’une PME, au même endroit.</h2><p>Vous apportez vos pièces ; on tient les comptes, on déclare, on prépare la paie et on vous explique les chiffres.</p></div>
+    <div class="svc-grid" data-stagger><div class="svc"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><h3>Comptabilité</h3><p>Saisie de vos factures et reçus, rapprochement bancaire, tableau de bord chaque mois.</p></div><div class="svc"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><h3>Fiscalité</h3><p>Déclarations mensuelles et annuelles préparées, vérifiées et envoyées à temps.</p></div><div class="svc"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Paie et social</h3><p>Bulletins de paie, déclarations sociales, contrats et fins de contrat.</p></div><div class="svc"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Audit</h3><p>Revue de vos comptes annuels avant une banque, un associé ou un contrôle.</p></div><div class="svc"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg></span><h3>Création d’entreprise</h3><p>Choix de la forme, statuts, immatriculation et premier exercice.</p></div><div class="svc"><span class="svc-ico"><svg class="ico" aria-hidden="true"><use href="#i-graduation"/></svg></span><h3>Formation</h3><p>Vos équipes formées à la facturation, à la caisse et aux tableurs, sur site.</p></div></div>
+  </div>
+</section>
+<section class="sec dark" id="honoraires" aria-labelledby="feeTitle">
+  <div class="wrap tool-in">
+    <div class="sec-head">
+      <p class="kicker">Honoraires</p>
+      <h2 id="feeTitle" data-split>Combien coûte un cabinet ? Faites le calcul.</h2>
+      <p>Choisissez la forme de votre entreprise, le volume de pièces et les services : l’estimation se fait tout de suite, sans rendez-vous.</p>
+    </div>
+    <div class="tool" data-fees data-reveal>
+      <fieldset class="field"><legend>Votre entreprise</legend><div class="chips"><label class="chip"><input type="radio" name="feeForm" value="ei"><span>Entreprise individuelle</span></label><label class="chip"><input type="radio" name="feeForm" value="sarl" checked><span>SARL ou SAS</span></label><label class="chip"><input type="radio" name="feeForm" value="sa"><span>SA</span></label></div></fieldset>
+      <div class="rng">
+        <label class="field" for="feePieces"><span>Pièces par mois <small>(factures, reçus, relevés)</small></span></label>
+        <output data-fee-pieces-out for="feePieces">120 pièces</output>
+        <input type="range" id="feePieces" min="20" max="600" step="10" value="120" data-fee-pieces>
+      </div>
+      <div class="rng" data-fee-staff-box>
+        <label class="field" for="feeStaff"><span>Salariés</span></label>
+        <output data-fee-staff-out for="feeStaff">12 salariés</output>
+        <input type="range" id="feeStaff" min="1" max="150" step="1" value="12" data-fee-staff>
+      </div>
+      <div class="checks"><label class="check"><input type="checkbox" name="feeOpt" value="fisc" checked><span><b>Déclarations fiscales</b><small>Chaque mois, préparées et envoyées</small></span><span class="px" data-fee-px="fisc"></span></label><label class="check"><input type="checkbox" name="feeOpt" value="paie" checked><span><b>Paie et déclarations sociales</b><small>Bulletins et déclarations des salariés</small></span><span class="px" data-fee-px="paie"></span></label><label class="check"><input type="checkbox" name="feeOpt" value="bilan" checked><span><b>Bilan annuel</b><small>États financiers de fin d’exercice, lissés sur 12 mois</small></span><span class="px" data-fee-px="bilan"></span></label><label class="check"><input type="checkbox" name="feeOpt" value="audit"><span><b>Audit des comptes</b><small>Sur devis, selon la taille de l’entreprise</small></span><span class="px" data-fee-px="audit"></span></label></div>
+      <div class="tool-out" aria-live="polite">
+        <p class="tool-big"><small>Honoraires estimés</small><b data-fee-tot>151 500 F</b><span>par mois, hors taxes</span></p>
+        <div class="tool-rows" data-fee-rows><div data-fee-row="tenue"><span>Tenue de la comptabilité</span><b>70 500 F</b></div><div data-fee-row="fisc"><span>Déclarations fiscales</span><b>20 000 F</b></div><div data-fee-row="paie"><span>Paie et déclarations sociales</span><b>36 000 F</b></div><div data-fee-row="bilan"><span>Bilan annuel</span><b>25 000 F</b></div></div>
+        <p class="note">Prix d’exemple. Le devis final vient du cabinet, après le premier rendez-vous.</p>
+      </div>
+      <a class="btn btn-main btn-block" href="#contacts" data-req="devis" data-chan="mail"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Recevoir ce devis par e-mail</span></a>
+    </div>
+  </div>
+</section>
+<section class="sec stage" data-stage aria-labelledby="stageTitle">
+  <div class="wrap stage-in">
+    <div class="stage-copy">
+      <p class="kicker">Prendre rendez-vous</p>
+      <h2 id="stageTitle" data-split>Trois gestes, et le rendez-vous est dans l’agenda.</h2>
+      <p class="stage-lead">Voici ce que fait un dirigeant sur votre site : il choisit le sujet, puis le jour et l’heure. Le cabinet reçoit un e-mail complet, prêt à confirmer.</p>
+      <ol class="st-steps"><li class="st-step"><span class="st-n">1</span><span class="st-t"><b>Le sujet</b><small>Comptabilité, fiscalité, paie : il touche ce qui le concerne.</small></span><span class="st-bar"></span></li><li class="st-step"><span class="st-n">2</span><span class="st-t"><b>Le jour et l’heure</b><small>Seuls les créneaux libres du cabinet sont proposés.</small></span><span class="st-bar"></span></li><li class="st-step"><span class="st-n">3</span><span class="st-t"><b>Dans la boîte mail</b><small>La demande arrive au bon service, avec ses coordonnées.</small></span><span class="st-bar"></span></li></ol>
+      <button type="button" class="st-ctrl" data-st-ctrl hidden aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-pause"/></svg><span>Mettre en pause</span></button>
+    </div>
+    <div class="stage-dev" aria-hidden="true">
+      <span class="st-glow"></span>
+      <div class="sp"><div class="sp-scr" data-view="0">
+        <div class="ph-status"><b data-clock>12:00</b><span class="ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ph-bat" aria-hidden="true"><i></i></span></div>
+        <div class="sp-views" data-view="0">
+          <div class="sp-v sp-pick">
+            <div class="spc-head"><span class="spc-logo">AC</span><span><b>Atlas Conseil</b><small>Rendez-vous</small></span></div>
+            <p class="spc-k">Le sujet du rendez-vous</p>
+            <div class="spk-row" data-spk="0"><span class="spk-ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span><span><b>Comptabilité</b><small>Tenue, tableau de bord</small></span><span class="spr-radio"></span></div><div class="spk-row on" data-spk="1"><span class="spk-ico"><svg class="ico" aria-hidden="true"><use href="#i-scale"/></svg></span><span><b>Fiscalité</b><small>Déclarations, contrôle</small></span><span class="spr-radio"></span></div><div class="spk-row" data-spk="2"><span class="spk-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span><span><b>Paie et social</b><small>Bulletins, contrats</small></span><span class="spr-radio"></span></div><div class="spk-row" data-spk="3"><span class="spk-ico"><svg class="ico" aria-hidden="true"><use href="#i-building"/></svg></span><span><b>Création d’entreprise</b><small>Statuts, immatriculation</small></span><span class="spr-radio"></span></div>
+            <span class="sp-btn" data-sp-next>Continuer</span>
+          </div>
+          <div class="sp-v sp-form">
+            <div class="spc-head"><span class="spc-logo">AC</span><span><b>Atlas Conseil</b><small>Rendez-vous</small></span></div>
+            <p class="spc-k">Le jour et l’heure</p>
+            <div class="spf-list"><div class="spf-field"><small>Votre nom</small><span data-type="Ruth Ngo">Ruth Ngo</span></div><div class="spf-field"><small>Société</small><span data-type="Boulangerie Le Bon Pain">Boulangerie Le Bon Pain</span></div></div>
+            <p class="spf-k">Le jour</p><div class="spd-row"><span class="spd">Lun.</span><span class="spd">Mar.</span><span class="spd">Mer.</span><span class="spd on" data-press>Jeu.</span><span class="spd">Ven.</span></div><p class="spf-k">L’heure</p><div class="spd-row"><span class="spd">9 h</span><span class="spd on" data-press>10 h 30</span><span class="spd">14 h</span><span class="spd">15 h 30</span></div>
+            <span class="sp-btn" data-sp-go><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg>Confirmer le rendez-vous</span>
+          </div>
+          <div class="sp-v sp-ml">
+            <div class="spm-top"><span class="ph-av">AC</span><span><b>Boîte de réception</b><small>Atlas Conseil, service fiscal</small></span></div>
+            <div class="spm-row" data-sp-msg><span class="ml-av" style="--h:210">R</span><span><b>Ruth Ngo</b><span>Rendez-vous : fiscalité, jeudi à 10 h 30</span></span><time>18:20</time></div>
+            <div class="spm-open" data-sp-open><b>Rendez-vous : fiscalité, jeudi à 10 h 30</b><small>De Ruth Ngo, à 18:20</small><p>Bonjour,
+Je souhaite un rendez-vous au cabinet pour nos déclarations.
+Jeudi à 10 h 30, au cabinet.
+Ruth Ngo, Boulangerie Le Bon Pain</p></div>
+            <div class="spm-reply" data-sp-reply><small>Votre réponse</small><span>C’est noté pour jeudi à 10 h 30. Apportez vos relevés du trimestre.</span></div>
+          </div>
+        </div>
+        <span class="sp-tap"></span>
+      </div></div>
+      <div class="st-pop"><span class="st-pop-ico"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg></span><span><b>Rendez-vous demandé</b><small>Jeudi à 10 h 30, fiscalité</small></span></div>
+    </div>
+  </div>
+</section>
+<section class="sec method" aria-labelledby="mtTitle">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Comment ça se passe</p><h2 id="mtTitle" data-split>Quatre étapes, puis chaque mois la même routine.</h2></div>
+    <ol class="mt-steps" data-stagger><li class="mt-step"><span class="mt-n">1</span><h3>Premier rendez-vous</h3><p>On regarde vos pièces, votre activité et ce que vous attendez du cabinet.</p></li><li class="mt-step"><span class="mt-n">2</span><h3>Lettre de mission</h3><p>Le prix, le calendrier et qui fait quoi, écrits noir sur blanc.</p></li><li class="mt-step"><span class="mt-n">3</span><h3>Vos pièces chaque mois</h3><p>Photo sur WhatsApp, dépôt au cabinet ou passage chez vous.</p></li><li class="mt-step"><span class="mt-n">4</span><h3>Déclarations et bilan</h3><p>On déclare, on vous envoie les justificatifs et on explique les chiffres.</p></li></ol>
+  </div>
+</section>
+<section class="sec" id="contacts" aria-labelledby="deptTitle">
+  <div class="wrap">
+    <div class="sec-head"><p class="kicker">Contacts</p><h2 id="deptTitle" data-split>Le bon service, du premier coup.</h2><p>Chaque demande arrive directement à la personne qui la traite.</p></div>
+    <div class="depts" data-stagger><div class="dept">
+        <span class="dept-ico"><svg class="ico" aria-hidden="true"><use href="#i-handshake"/></svg></span>
+        <h3>Service commercial</h3>
+        <p>Devis, nouveaux clients</p>
+        <p class="dept-when"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>Lun. au ven., 8 h à 17 h 30</span></p>
+        <a class="btn btn-ghost dept-go" href="#infos" data-req="contact" data-dept="commercial"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Écrire au service</span></a>
+      </div><div class="dept">
+        <span class="dept-ico"><svg class="ico" aria-hidden="true"><use href="#i-file"/></svg></span>
+        <h3>Comptabilité clients</h3>
+        <p>Clients sous contrat, envoi de pièces</p>
+        <p class="dept-when"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>Lun. au ven., 8 h à 17 h</span></p>
+        <a class="btn btn-ghost dept-go" href="#infos" data-req="contact" data-dept="compta"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Écrire au service</span></a>
+      </div><div class="dept">
+        <span class="dept-ico"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>
+        <h3>Paie et social</h3>
+        <p>Bulletins, déclarations sociales</p>
+        <p class="dept-when"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>Lun. au ven., 8 h à 16 h</span></p>
+        <a class="btn btn-ghost dept-go" href="#infos" data-req="contact" data-dept="paie"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Écrire au service</span></a>
+      </div><div class="dept">
+        <span class="dept-ico"><svg class="ico" aria-hidden="true"><use href="#i-briefcase"/></svg></span>
+        <h3>Direction</h3>
+        <p>Partenariats, missions d’audit</p>
+        <p class="dept-when"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg><span>Sur rendez-vous</span></p>
+        <a class="btn btn-ghost dept-go" href="#infos" data-req="contact" data-dept="direction"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Écrire au service</span></a>
+      </div></div>
+  </div>
+</section>
+<section class="track-sec" aria-labelledby="galTitle">
+  <div class="sec-head track-head"><p class="kicker">Au cabinet</p><h2 id="galTitle">Un cabinet où l’on vous reçoit.</h2></div>
+  <div class="track"><div class="panel"><figure><img src="img/pan-accueil-560.webp" srcset="img/pan-accueil-560.webp 560w, img/pan-accueil-840.webp 840w" sizes="(min-width: 760px) 420px, 78vw" alt="Accueil du cabinet" width="560" height="700" loading="lazy" decoding="async"></figure><p class="bw-line"><span class="bw">L’accueil</span></p><p>On vous reçoit, même sans rendez-vous.</p></div><div class="panel"><figure><img src="img/pan-reunion-560.webp" srcset="img/pan-reunion-560.webp 560w, img/pan-reunion-840.webp 840w" sizes="(min-width: 760px) 420px, 78vw" alt="Réunion autour d’une table" width="560" height="700" loading="lazy" decoding="async"></figure><p class="bw-line"><span class="bw">La</span><span class="bw">salle</span><span class="bw">de réunion</span></p><p>Pour vos bilans, au calme.</p></div><div class="panel"><figure><img src="img/pan-dossiers-560.webp" srcset="img/pan-dossiers-560.webp 560w, img/pan-dossiers-840.webp 840w" sizes="(min-width: 760px) 420px, 78vw" alt="Documents comptables et calculatrice" width="560" height="700" loading="lazy" decoding="async"></figure><p class="bw-line"><span class="bw">Vos</span><span class="bw">dossiers</span></p><p>Rangés, classés, retrouvés en un instant.</p></div><div class="panel"><figure><img src="img/pan-formation-560.webp" srcset="img/pan-formation-560.webp 560w, img/pan-formation-840.webp 840w" sizes="(min-width: 760px) 420px, 78vw" alt="Une formation en petit groupe" width="560" height="700" loading="lazy" decoding="async"></figure><p class="bw-line"><span class="bw">La</span><span class="bw">formation</span></p><p>Vos équipes, chez vous ou au cabinet.</p></div></div>
+</section>
+<section class="sec" id="infos" aria-labelledby="infosTitle">
+  <div class="wrap infos-in">
+    <div>
+      <div class="sec-head"><p class="kicker">Infos pratiques</p><h2 id="infosTitle" data-split>Au cabinet, en visio ou chez vous.</h2></div>
+      <dl class="facts"><div><dt>Maintenant</dt><dd><span class="status" data-status>Horaires ci-dessous</span></dd></div><div><dt>Du lundi au vendredi</dt><dd>8 h à 17 h 30</dd></div><div><dt>Le samedi</dt><dd>9 h à 13 h</dd></div><div><dt>Rendez-vous</dt><dd>au cabinet, en visio ou chez vous</dd></div><div><dt>Paiement</dt><dd>virement, chèque ou Mobile Money</dd></div></dl>
+      <div class="contact-btns">
+        <a class="btn btn-wa" href="#infos" data-req="contact" data-chan="wa"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Écrire sur WhatsApp</span></a>
+        <button type="button" class="btn btn-call" data-call><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Appeler l’accueil</button>
+        <a class="btn btn-mail" href="#infos" data-req="contact" data-chan="mail"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg><span>Écrire un e-mail</span></a>
+      </div>
+      <p class="addr"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg><span>Adresse d’exemple : immeuble Les Arcades, 2e étage, face à la banque.</span></p>
+    </div>
+    <div class="amap" data-amap>
+  <div class="am-board">
+    <svg class="am-svg" viewBox="0 0 360 240" aria-hidden="true" focusable="false">
+      <defs><pattern id="amGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" class="am-grid"/></pattern></defs>
+      <rect width="360" height="240" fill="url(#amGrid)"/>
+      <path class="am-park" d="M250 150h80v60h-80Z"/><path class="am-road" d="M0 120H360"/><path class="am-road" d="M170 0V240"/><path class="am-road" d="M30 240 330 20"/>
+      <path class="am-road minor" d="M170 120Q209 120 232 88"/><path class="am-route is-on" d="M170 120Q209 120 232 88" pathLength="1"/><path class="am-road minor" d="M170 120Q134 71 74 70"/><path class="am-route" d="M170 120Q134 71 74 70" pathLength="1"/><path class="am-road minor" d="M170 120Q209 187 286 196"/><path class="am-route" d="M170 120Q209 187 286 196" pathLength="1"/><path class="am-road minor" d="M170 120Q104 127 70 184"/><path class="am-route" d="M170 120Q104 127 70 184" pathLength="1"/>
+      <g class="am-node is-on"><circle cx="232" cy="88" r="5"/><text x="243" y="92" text-anchor="start">La banque</text></g><g class="am-node"><circle cx="74" cy="70" r="5"/><text x="85" y="74" text-anchor="start">Le centre des impôts</text></g><g class="am-node"><circle cx="286" cy="196" r="5"/><text x="275" y="200" text-anchor="end">Le tribunal</text></g><g class="am-node"><circle cx="70" cy="184" r="5"/><text x="81" y="188" text-anchor="start">La mairie</text></g>
+      <g class="am-home"><circle cx="170" cy="120" r="15"/><circle class="am-dot" cx="170" cy="120" r="6"/><text x="170" y="100" text-anchor="middle">Atlas Conseil</text></g>
+      <g class="am-car" data-home="170 120" transform="translate(170 120)"><circle r="12" class="am-car-bg"/><g class="am-car-ico"><path d="M-6.5 2.5h13M-5.5 2.5l1.7-4.3h7.6l1.7 4.3M-4.2 2.5v2.2M4.2 2.5v2.2"/></g></g>
+    </svg>
+    <div class="am-card" aria-live="polite"><small>Atlas Conseil → <span data-am-name>La banque</span></small><b data-am-time>2 min</b><span data-am-how>à pied</span></div>
+  </div>
+  <div class="am-spots" role="group" aria-label="Lieux proches"><button type="button" class="am-spot" data-name="La banque" data-time="2 min" data-how="à pied" aria-pressed="true"><span>La banque</span><b>2 min</b></button><button type="button" class="am-spot" data-name="Le centre des impôts" data-time="6 min" data-how="en taxi" aria-pressed="false"><span>Le centre des impôts</span><b>6 min</b></button><button type="button" class="am-spot" data-name="Le tribunal" data-time="8 min" data-how="en taxi" aria-pressed="false"><span>Le tribunal</span><b>8 min</b></button><button type="button" class="am-spot" data-name="La mairie" data-time="5 min" data-how="à pied" aria-pressed="false"><span>La mairie</span><b>5 min</b></button></div>
+  <p class="note">Plan schématique et temps de trajet d’exemple. Touchez un lieu pour voir le trajet.</p>
+</div>
+  </div>
+</section>
+</main>
+<section class="offer" id="site" aria-labelledby="offerTitle">
+  <div class="wrap offer-in">
+    <div>
+      <p class="offer-from">Pour les cabinets, les consultants et les entreprises de services</p>
+      <h2 id="offerTitle">Votre cabinet peut avoir le sien.</h2>
+      <p>Vos services, vos honoraires, vos créneaux de rendez-vous. Les demandes arrivent dans la bonne boîte mail, ou sur WhatsApp.</p>
+      <ul class="offer-facts"><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>À partir de 150 000 FCFA</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Devis gratuit sous 24 h</span></li><li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span>Paiement Mobile Money en deux fois</span></li></ul>
+    </div>
+    <div class="offer-cta">
+      <a class="btn btn-wa btn-block" href="https://wa.me/237655282559" data-lead><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Je veux ce site pour mon cabinet</a>
+      <a class="btn btn-ghost btn-block" href="../../">Voir SIPA Tech Solutions</a>
+      <div class="offer-switch"><a href="../cabinet/" data-switch data-veil="#0f1b3d" data-name="Atlas Conseil" data-font="Newsreader, Georgia, serif" aria-current="page"><span>Cabinet conseil : Atlas Conseil<small>Comptabilité, fiscalité, paie : rendez-vous et devis</small></span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="../btp/" data-switch data-veil="#1c1917" data-name="Granit BTP" data-font="&quot;Big Shoulders Display&quot;, Impact, sans-serif"><span>Entreprise de BTP : Granit BTP<small>Estimation de projet, étapes du chantier, visite</small></span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a><a href="../groupe/" data-switch data-veil="#0b2230" data-name="Horizon Distribution" data-font="&quot;Plus Jakarta Sans&quot;, sans-serif"><span>Groupe de distribution : Horizon Distribution<small>Activités, revendeurs, carrières, contact par service</small></span><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+    </div>
+  </div>
+</section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p><b>Atlas Conseil</b> est un cabinet fictif, créé par <a href="../../">SIPA Tech Solutions</a> pour montrer un site d’entreprise. Les services, les honoraires, les horaires et l’adresse sont des exemples.</p>
+    <details class="credits"><summary>Crédits photos</summary><p>Autres photos : Pexels (licence Pexels), recadrées et compressées.</p></details>
+  </div>
+</footer>
+<dialog class="sheet" id="reqSheet" aria-labelledby="reqTitle">
+  <div class="sheet-in">
+    <div class="sheet-head"><h2 id="reqTitle" data-req-title>Votre demande</h2><button type="button" class="x" data-close-sheet aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="sheet-body">
+      <form id="reqForm" novalidate>
+        <div class="req-kind" data-kind="rdv" hidden><label class="field"><span>Le sujet</span><select class="inp" name="service" data-k="Sujet"><option value="comptabilite">Comptabilité</option><option value="fiscalite">Fiscalité</option><option value="paie">Paie et social</option><option value="audit">Audit</option><option value="creation">Création d’entreprise</option><option value="formation">Formation</option></select></label><fieldset class="field bk-sec req-cal" data-cal-box><legend>Le jour</legend><div data-cal></div><span class="err">Choisissez un jour.</span></fieldset><fieldset class="field bk-sec" data-slots-box><legend>L’heure</legend><div class="chips slots" data-slots></div><span class="err">Choisissez une heure.</span></fieldset><fieldset class="field" data-k="Lieu" data-chips="mode"><legend>Où</legend><div class="chips"><label class="chip"><input type="radio" name="mode" value="au cabinet" checked><span>Au cabinet</span></label><label class="chip"><input type="radio" name="mode" value="en visio"><span>En visio</span></label><label class="chip"><input type="radio" name="mode" value="chez vous"><span>Chez vous</span></label></div></fieldset></div><div class="req-kind" data-kind="devis" hidden><div class="field"><span>Votre estimation</span><div class="devis-sum" data-devis-sum><p class="note">Faites d’abord l’estimation sur la page : elle s’écrit ici.</p></div></div><label class="field"><span>Un mot pour nous</span><textarea class="inp" name="note" rows="3" placeholder="Votre activité, vos délais, vos questions…" data-k="Message"></textarea></label></div><div class="req-kind" data-kind="contact" hidden><label class="field"><span>Le service</span><select class="inp" name="service" data-k="Service"><option value="commercial" data-to="Atlas Conseil, service commercial" data-when="Lun. au ven., 8 h à 17 h 30">Service commercial</option><option value="compta" data-to="Atlas Conseil, comptabilité clients" data-when="Lun. au ven., 8 h à 17 h">Comptabilité clients</option><option value="paie" data-to="Atlas Conseil, paie et social" data-when="Lun. au ven., 8 h à 16 h">Paie et social</option><option value="direction" data-to="Atlas Conseil, direction" data-when="Sur rendez-vous">Direction</option></select></label><label class="field"><span>L’objet</span><input class="inp" type="text" name="objet" placeholder="En quelques mots" data-k="Objet" data-req><span class=err>Indiquez l’objet du message.</span></label><label class="field"><span>Votre message</span><textarea class="inp" name="message" rows="3" placeholder="Votre question, votre demande…" data-k="Message" data-req></textarea><span class=err>Écrivez votre message.</span></label></div>
+        <fieldset class="field bk-sec" id="rq-you"><legend>Vous</legend><div class="fields">
+          <label class="field"><span>Votre nom</span><input class="inp" type="text" name="name" placeholder="Prénom et nom" data-k="Nom" autocomplete="name" data-req><span class=err>Indiquez votre nom.</span></label>
+          <label class="field"><span>Société <small>(facultatif)</small></span><input class="inp" type="text" name="company" placeholder="Nom de l’entreprise" data-k="Société" autocomplete="organization"></label>
+          <label class="field" data-if-mail hidden><span>Votre e-mail</span><input class="inp" type="email" name="email" autocomplete="email" placeholder="vous@exemple.cm"><span class="err">Indiquez une adresse e-mail valide.</span></label>
+          <label class="field"><span>Votre téléphone <small>(facultatif)</small></span><input class="inp" type="tel" name="phone" placeholder="6 XX XX XX XX" data-k="Téléphone" autocomplete="tel"></label>
+        </div></fieldset>
+        <fieldset class="field" data-chan-box><legend>Envoyer la demande par</legend><div class="chan">
+          <label><input type="radio" name="chan" value="wa"><span><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</span></label>
+          <label><input type="radio" name="chan" value="mail" checked><span><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg>E-mail</span></label>
+        </div></fieldset>
+        <button type="submit" class="btn btn-block send btn-wa" data-send><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg><span>Envoyer la demande</span></button>
+        <p class="send-note" data-send-note>Démo : rien n’est envoyé.</p>
+      </form>
+      <div class="sheet-side">
+        <div class="phone-wrap" data-chan-pane="wa">
+  <p class="phone-label">Le message WhatsApp se remplit pendant que vous écrivez</p>
+  <div class="phone-tilt">
+  <div class="phone">
+    <div class="ph-face ph-front" aria-hidden="true">
+      <div class="ph-status"><b data-clock>12:00</b><span class="ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ph-bat" aria-hidden="true"><i></i></span></div>
+      <div class="ph-bar"><span class="ph-av">AC</span><span class="ph-who"><b>Atlas Conseil</b><small>en ligne</small></span></div>
+      <div class="ph-thread"><span class="ph-day">Aujourd’hui</span><div class="bub out is-draft" data-draft><p></p><span class="t"></span></div></div>
+      <div class="ph-input"><span>Message</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.02 6.5L15 12 3.42 13.9z"/></svg></i></div>
+    </div>
+    <div class="ph-face ph-back" aria-hidden="true">
+      <div class="ph-status"><b data-clock>12:00</b><span class="ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ph-bat" aria-hidden="true"><i></i></span></div>
+      <div class="ph-bar"><span class="ph-av">C</span><span class="ph-who"><b data-ph-who>Client</b><small>en ligne</small></span></div>
+      <div class="ph-notif"><span class="ph-av"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg></span><span><b data-n-title></b><span data-n-text></span></span></div>
+      <div class="ph-thread"><span class="ph-day">Aujourd’hui</span><div class="ph-typing"><i></i><i></i><i></i></div></div>
+      <div class="ph-input"><span>Répondre</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.02 6.5L15 12 3.42 13.9z"/></svg></i></div>
+    </div>
+  </div>
+  </div>
+</div>
+        <div class="phone-wrap" data-chan-pane="mail" hidden>
+  <p class="phone-label">L’e-mail se remplit pendant que vous écrivez</p>
+  <div class="phone-tilt">
+  <div class="phone">
+    <div class="ph-face ph-front is-mail" aria-hidden="true">
+      <div class="ph-status dark"><b data-clock>12:00</b><span class="ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ph-bat" aria-hidden="true"><i></i></span></div>
+      <div class="ml-compose">
+        <div class="mc-head"><span>Nouveau message</span><span class="mc-send"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.4 20.4 21 12 3.4 3.6l.02 6.5L15 12 3.42 13.9z"/></svg></span></div>
+        <div class="mc-line"><small>À :</small><span>Atlas Conseil</span></div>
+        <div class="mc-line"><small>Objet :</small><span data-mc-subj>…</span></div>
+        <div class="mc-body" data-mc-body></div>
+      </div>
+    </div>
+    <div class="ph-face ph-back is-mail" aria-hidden="true">
+      <div class="ph-status dark"><b data-clock>12:00</b><span class="ph-sig" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="ph-bat" aria-hidden="true"><i></i></span></div>
+      <div class="ph-notif is-mail"><span class="ph-av"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg></span><span><b data-n-title></b><span data-n-text></span></span></div>
+      <div class="ml">
+        <div class="ml-top"><span class="ph-av">AC</span><span><b>Boîte de réception</b><small>Atlas Conseil</small></span></div>
+        <div class="ml-list">
+          <div data-ml-rows><div class="ml-row"><span class="ml-av" style="--h:30">BP</span><span><b>Boulangerie Le Bon Pain</b><span>Relevés de novembre</span></span><time>08:12</time></div><div class="ml-row"><span class="ml-av" style="--h:225">DI</span><span><b>Direction</b><span>Planning de janvier</span></span><time>Hier</time></div></div>
+          <div class="ml-open" data-ml-open><div class="ml-open-head"><b data-mo-subj></b><small data-mo-from></small></div><div class="ml-body" data-mo-body></div><div class="ml-reply" data-mo-reply><small>Votre réponse</small><span></span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<div class="pop" id="pop" hidden role="status">
+  <button class="pop-close" type="button" data-pop-close aria-label="Fermer"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+  <h3 data-pop-title>Vos clients pourraient faire pareil.</h3>
+  <p data-pop-text></p>
+  <div class="pop-actions">
+    <a class="btn btn-wa btn-block" data-pop-cta href="https://wa.me/237655282559"><svg class="ico" aria-hidden="true"><use href="#i-wa"/></svg>Je veux ce site pour mon entreprise</a>
+    <a class="btn btn-ghost btn-block" href="../">Voir les autres démos d’entreprise</a>
+  </div>
+</div>
+<script type="application/json" id="demo-config">{"name": "Atlas Conseil", "initials": "AC", "callName": "Atlas Conseil, accueil", "callText": "Sur votre site, ce bouton appelle directement votre accueil. Le client n’a pas de numéro à recopier.", "sipa": "237655282559", "leadMsg": "Bonjour SIPA, j’ai essayé la démo d’entreprise « Atlas Conseil ». Je veux un site comme ça pour mon entreprise.", "leadShort": "Je veux ce site", "hours": {"1": [[480, 1050]], "2": [[480, 1050]], "3": [[480, 1050]], "4": [[480, 1050]], "5": [[480, 1050]], "6": [[540, 780]], "0": []}, "chan": "mail", "kinds": {"rdv": {"title": "Prendre rendez-vous", "wa": "Rendez-vous", "cal": true, "days": [1, 2, 3, 4, 5], "slots": ["8 h 30", "10 h", "11 h 30", "14 h", "15 h 30"], "subject": "Rendez-vous : {service}, {date} à {slot}", "intro": "Je souhaite un rendez-vous avec le cabinet.", "notif": "Rendez-vous, {service}", "to": "Atlas Conseil, secrétariat", "replyWa": "{salut} {prenom}, c’est noté : {date} à {slot}, {mode}. Pensez à apporter vos derniers relevés.", "replyMail": "Bonjour {nom},\n\nVotre rendez-vous est confirmé le {date} à {slot}, {mode}.\nApportez vos derniers relevés bancaires et vos factures du mois.\n\nLe secrétariat d’Atlas Conseil"}, "devis": {"title": "Recevoir ce devis", "wa": "Demande de devis", "cal": false, "subject": "Devis : {resume}", "intro": "Voici l’estimation faite sur votre site :", "notif": "Demande de devis", "to": "Atlas Conseil, service commercial", "replyWa": "{salut} {prenom}, merci ! Nous vous envoyons le devis détaillé aujourd’hui.", "replyMail": "Bonjour {nom},\n\nMerci pour votre demande. Le devis détaillé vous parvient aujourd’hui, avec la lettre de mission.\n\nLe service commercial"}, "contact": {"title": "Nous écrire", "wa": "Message", "cal": false, "subject": "{objet}", "intro": "", "notif": "{objet}", "to": "", "replyWa": "{salut} {prenom}, merci pour votre message. Le service vous répond dans la journée.", "replyMail": "Bonjour {nom},\n\nMerci pour votre message, il est bien arrivé au service. Nous vous répondons dans la journée.\n\n{service_nom}"}}, "pops": {"rdv": {"title": "Le rendez-vous est demandé.", "text": "Sur votre site, le client choisit le sujet, le jour et l’heure. Vous recevez une demande complète, prête à confirmer.", "test": "J’ai testé la prise de rendez-vous."}, "devis": {"title": "La demande de devis est arrivée.", "text": "Votre client a fait l’estimation lui-même : vous recevez les chiffres et ses coordonnées, prêts pour le devis.", "test": "J’ai testé l’estimation et la demande de devis."}, "contact": {"title": "Le message est au bon service.", "text": "Chaque service reçoit ses messages dans sa boîte mail. Plus rien ne se perd dans une boîte générale.", "test": "J’ai testé le contact par service."}}, "fees": {"forms": {"ei": 35000, "sarl": 60000, "sa": 120000}, "formNames": {"ei": "Entreprise individuelle", "sarl": "SARL ou SAS", "sa": "SA"}, "freePieces": 50, "perPiece": 150, "perStaff": 3000, "staffMin": 15000, "opts": {"fisc": {"name": "Déclarations fiscales", "price": 20000}, "paie": {"name": "Paie et déclarations sociales", "price": null}, "bilan": {"name": "Bilan annuel", "price": 25000}, "audit": {"name": "Audit des comptes", "price": 0}}}}</script>
+<script src="../../demos-commun/base.js?v=2" defer></script>
+<script src="../commun/entreprise.js?v=2" defer></script>
+<script src="../../assets/js/gsap.min.js?v=3.15.1" defer></script>
+<script src="../../assets/js/ScrollTrigger.min.js?v=3.15.1" defer></script>
+<script src="../../assets/js/SplitText.min.js?v=3.15.1" defer></script>
+<script src="../../assets/js/lenis.min.js?v=1.3.30" defer></script>
+<script src="../../demos-commun/anim.js?v=2" defer></script>
+</body>
+</html>

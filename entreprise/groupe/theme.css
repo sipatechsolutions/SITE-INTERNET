@@ -1,0 +1,24 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url(../../demos-commun/fonts/plus-jakarta-sans-400-800.woff2) format("woff2"); font-weight: 400 800; font-display: swap; }
+
+/* Horizon Distribution : bleu pétrole, orange lever de soleil. Une seule famille : Plus Jakarta Sans. */
+:root {
+  --bg: #f3f6f8; --bg-rgb: 243, 246, 248; --bg-2: #e3eaee; --ink: #0b1f2a; --ink-2: #4b5e6a; --line: #d3dde3; --chip: #e1e9ee;
+  --card: #fff; --card-shadow: 0 1px 0 rgba(11, 31, 42, .05), 0 20px 40px -28px rgba(11, 34, 48, .45);
+  --accent: #0b5e7a; --accent-ink: #fff; --accent-2: #0b5e7a; --sun: #ff7a1a;
+  --font-d: "Plus Jakarta Sans", system-ui, sans-serif; --font-t: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --d-weight: 800;
+  --r-btn: 12px; --r-card: 20px; --r-chip: 99px; --focus: #ff7a1a; --glow: rgba(255, 122, 26, .32);
+  --call-bg: #0b2230; --call-ink: #fff; --mail-bg: #ff7a1a; --mail-ink: #2b1200;
+  --map-bg: #f1f6f8; --map-grid: #dde7ec; --map-road: #fff; --map-water: #c4dfe8; --map-park: #d7e8dc; --map-node: #8fa3ad; --map-label: #4b5e6a;
+  --map-label-on: #0b1f2a; --map-home-halo: rgba(11, 94, 122, .22); --map-route: #ff7a1a; --map-car-ink: #fff;
+  --dark-bg: #0b2230; --dark-bg-rgb: 11, 34, 48; --dark-ink: #eef4f7; --dark-ink-2: #a9bcc6; --dark-line: rgba(255, 255, 255, .14); --dark-chip: rgba(255, 255, 255, .1); --dark-card: #123244;
+  --bw-bg: #ff7a1a; --bw-ink: #2b1200; --bw-bg-2: #0b5e7a; --bw-ink-2: #fff;
+  color-scheme: light;
+}
+.hero h1 { font-size: clamp(2.5rem, 8.6vw, 4.6rem); letter-spacing: -.035em; line-height: .98; }
+@media (max-width: 459px) { .logo-name { font-size: 1.06rem; letter-spacing: -.02em; } }
+.sec-head h2 { letter-spacing: -.03em; font-size: clamp(2rem, 6vw, 3.8rem); }
+.stage-copy h2 { letter-spacing: -.03em; font-size: clamp(1.9rem, 5.4vw, 3.4rem); }
+.bw-line { letter-spacing: -.03em; }
+.sec.dark .kicker { color: var(--sun); }
+.sec.dark { --focus: #ff7a1a; --accent: #ff7a1a; --accent-ink: #2b1200; --range: #ff7a1a; }
+.svc-ico { background: #e1eef3; color: var(--accent); }
