@@ -350,7 +350,28 @@ fieldset.field { min-width: 0; margin: 0; padding: 0; border: 0; }
 .sec-bg::after { content: ""; position: absolute; inset: 0; background: var(--bg-veil, linear-gradient(180deg, rgba(var(--bg-rgb), .25) 0%, rgba(var(--bg-rgb), .5) 32%, rgba(var(--bg-rgb), .88) 62%, var(--bg) 96%)); }
 .sec-bg.is-vis img { animation: kb 30s ease-in-out infinite alternate; }
 @keyframes kb { from { scale: 1.03; translate: 0 0; } to { scale: 1.15; translate: -1.6% -1.8%; } }
+/* Téléphone : la bande photo garde le cadrage 4:5 de l'image, nette et entière, au lieu d'un gros plan flou. */
+@media (max-width: 759.98px) { .sec-bg { height: min(100%, 125vw, 100svh); } }
+/* Ordinateur : sous les lignes d'horaires et d'adresse, la photo s'efface plus tôt pour garder le texte calme. */
+@media (min-width: 760px) { #infos { --bg-veil: linear-gradient(180deg, rgba(var(--bg-rgb), .25) 0%, rgba(var(--bg-rgb), .55) 26%, rgba(var(--bg-rgb), .9) 42%, var(--bg) 72%); } }
 .sec.dark { --bg: var(--dark-bg); --bg-rgb: var(--dark-bg-rgb); --ink: var(--dark-ink); --ink-2: var(--dark-ink-2); --line: var(--dark-line); --chip: var(--dark-chip); --card: var(--dark-card); background: var(--bg); color: var(--ink); }
+/* Titres posés sur une photo : un halo de la couleur de la section les détache de l'image. */
+.has-bg .sec-head > *, .has-bg .stage-copy > .kicker, .has-bg .stage-copy > h2, .has-bg .stage-lead { text-shadow: 0 0 1.5rem rgba(var(--bg-rgb), .9), 0 0 .35rem rgba(var(--bg-rgb), .55); }
+/* Bloc final : la photo du héros referme la page et se fond dans le bleu de SIPA. */
+.offer { position: relative; }
+.offer.has-bg { padding-top: clamp(9rem, 30svh, 15rem); }
+.offer .sec-bg::after { background: linear-gradient(180deg, rgba(14, 21, 48, .3) 0%, rgba(14, 21, 48, .62) 30%, rgba(14, 21, 48, .93) 58%, #0e1530 90%); }
+.offer.has-bg h2, .offer.has-bg .offer-from { text-shadow: 0 2px 20px rgba(8, 12, 29, .7); }
+
+/* ---------- Profondeur des cartes ---------- */
+/* Les cartes se posent sur la page avec une ombre ; au survol (souris), elles montent un peu. La propriété translate
+   est distincte de transform, que GSAP utilise pour les apparitions : les deux ne se gênent pas. */
+.svc, .mt-step { box-shadow: var(--card-shadow); }
+.sec.dark .svc { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 24px 44px -30px rgba(0, 0, 0, .85); }
+@media (hover: hover) {
+  .svc, .mt-step { transition: translate .35s cubic-bezier(.2, .8, .2, 1), box-shadow .35s; }
+  .svc:hover, .mt-step:hover { translate: 0 -5px; box-shadow: 0 2px 0 rgba(0, 0, 0, .03), 0 34px 54px -30px rgba(0, 0, 0, .5); }
+}
 
 /* ---------- Diaporama du héros ---------- */
 .slides { position: absolute; inset: 0; overflow: hidden; isolation: isolate; }

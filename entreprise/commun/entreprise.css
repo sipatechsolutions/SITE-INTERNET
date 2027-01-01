@@ -248,6 +248,7 @@
 
 /* ---------- Méthode du cabinet ---------- */
 .method { background: var(--bg-2); }
+.method .sec-bg::after { background: linear-gradient(180deg, rgba(var(--bg-rgb), .25) 0%, rgba(var(--bg-rgb), .5) 32%, rgba(var(--bg-rgb), .88) 62%, var(--bg-2) 96%); }
 .mt-steps { display: grid; gap: 1rem; }
 @media (min-width: 640px) { .mt-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1080px) { .mt-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
